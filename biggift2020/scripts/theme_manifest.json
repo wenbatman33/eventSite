@@ -1,0 +1,187 @@
+{
+	"common": "Polished commercial iGaming sportsbook cash rebate promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+	"people_common": "Photorealistic high-end commercial advertising photograph for a sports entertainment brand campaign, as if shot by a professional photographer on a full-frame camera with an 85mm lens. All people are East Asian (Chinese) adult models in their late twenties to thirties with natural, believable looks: real skin texture with fine pores, realistic individual hair strands, natural makeup, relaxed genuine expressions, natural body proportions. Every person has a clearly different face, hairstyle and build. Soft key light with a gentle rim light, realistic fabric with natural wrinkles and weight, accurate shadows, subtle film grain, true-to-life colours. Tasteful, modest styling. Avoid the typical AI-generated look: no waxy airbrushed skin, no doll-like or identical faces, no oversized eyes, no exaggerated body proportions, no painterly or illustrated rendering, no over-saturated colours, no glowing outlines. They are original fictional people who do not resemble any real person, athlete or celebrity. Correct anatomy, natural hands with five fingers. No watermark, no signature, no text, no logos.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Wide landscape background plate for a sports-betting cash rebate promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Tall portrait background plate for the mobile version of a sports-betting cash rebate promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Game logo lettering of the Simplified Chinese text「投注即送 超高返水」. Two centred lines: the first line is「投注即送」, the second line is「超高返水」and is clearly larger. It must contain exactly these characters in this order, each written correctly with standard strokes: 投 注 即 送 超 高 返 水. {title} Nothing else in the image: no subtitle, no other words, no objects. The lettering fills about 88% of the width, centred."
+		},
+		{
+			"id": "burst",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 520,
+				"ratio": "--burst-ratio"
+			},
+			"prompt": "One blank promotional starburst seal badge seen straight from the front, roughly circular with a spiky sunburst edge. {burst} Its centre is a completely empty smooth disc reserved for a number: absolutely no digits, no text, no symbols. Centred, filling about 80% of the canvas."
+		},
+		{
+			"id": "cast",
+			"size": "1536x1024",
+			"transparent": true,
+			"people": true,
+			"proc": {
+				"t": "trim",
+				"w": 1200
+			},
+			"prompt": "A group portrait for a sports entertainment campaign: three cheerful adults posing together as one compact group, centred, filling about 90% of the canvas, framed from about the knees up, looking toward the camera with big natural smiles. {cast} Plain clothing with no logos, no numbers and no readable letters anywhere."
+		},
+		{
+			"id": "icons",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"icon-sport",
+					"icon-lottery",
+					"icon-slot",
+					"icon-esport",
+					"icon-vip",
+					"icon-gift"
+				],
+				"square": 160
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a classic black-and-white football; (2) three numbered-style lottery balls with blank faces in a small cluster; (3) a compact slot machine with three blank reels and a lever; (4) a gaming headset with a microphone; (5) a blank shield-shaped VIP rank badge with small wings; (6) a red gift envelope with gold coins bursting out. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800,
+				"ratio": "--plaque-ratio"
+			},
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 1,
+				"rows": 2,
+				"names": [
+					"btn",
+					"btn2"
+				],
+				"w": 640,
+				"ratios": [
+					"--btn-ratio",
+					"--btn2-ratio"
+				]
+			},
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1920,
+				"ratio": "--footer-ratio"
+			},
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 2,
+				"thumb": 160,
+				"names": [
+					"fx/coin-1",
+					"fx/coin-2",
+					"fx/coin-3",
+					"fx/coin-4",
+					"fx/ribbon-1",
+					"fx/ribbon-2",
+					"fx/ribbon-3",
+					"fx/ribbon-4"
+				]
+			},
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "蔚藍球場",
+			"style": "Palette: bright sky blue and white, energetic orange, fresh green. Sunny match-day stadium mood, light and airy.",
+			"bg": "A bright daytime football stadium seen from pitch level with no people: curved white stands and floodlight towers under a clear blue sky with soft clouds at the top, confetti ribbons in orange and blue drifting at the two top corners; below it fades into clean pale sky-blue and white.",
+			"title": "Thick bold slanted sporty custom display lettering, bright orange-to-yellow gradient faces with a white outline, a deep blue extrusion below, two or three speed lines.",
+			"burst": "Glossy orange-red seal with a white rim and a bright yellow centre disc.",
+			"cast": "A young woman in a plain white-and-blue sports jersey holding a football under her arm, a man in a plain orange football jersey cheering with a raised fist, and a woman in a casual white hoodie holding a small plain blue pennant flag.",
+			"icon_style": "Rendered in bright blue, white and orange.",
+			"plaque": "A bright blue banner bar with a white bevelled border, slanted sporty ends and a small orange star ornament at the left end and the right end.",
+			"btn": "Glossy bright orange button face with a white-gold bevelled rim.",
+			"btn2": "Glossy sky-blue button face with a white bevelled rim.",
+			"footer": "The edge of a football pitch: fresh green grass, several footballs of different designs, a corner flag, orange training cones, a referee whistle, a golden trophy cup, sports drink bottles, blue and orange confetti piles at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed football pattern, no characters.",
+			"fx_b": "one small football, one orange confetti streamer, one blue confetti streamer, one white five-point star."
+		},
+		"v2": {
+			"name": "霓虹電競夜",
+			"style": "Palette: deep indigo and violet black, electric magenta, cyan neon, small gold accents. Night-time esports arena mood.",
+			"bg": "A futuristic esports arena at night with no people: a huge hexagonal stage frame with glowing magenta and cyan neon tubes at the top centre, laser beams fanning from the two top corners, haze; below it fades into deep indigo black.",
+			"title": "Thick bold angular futuristic custom display lettering, glossy white faces with a cyan-to-magenta neon edge glow, a deep violet extrusion below, two or three small sparkle glints.",
+			"burst": "Glossy magenta neon seal with a cyan rim and a dark indigo centre disc.",
+			"cast": "A young man in a plain black-and-magenta esports team jacket wearing a gaming headset around his neck, a woman in a plain cyan-trimmed bomber jacket holding a game controller, and a man in a plain violet hoodie with his arms crossed confidently.",
+			"icon_style": "Rendered in glossy violet and dark chrome with cyan and magenta neon accents.",
+			"plaque": "A dark indigo banner bar with a glowing cyan neon border, angular cut ends and a small magenta diamond ornament at the left end and the right end.",
+			"btn": "Glossy magenta-to-violet button face with a cyan neon bevelled rim.",
+			"btn2": "Glossy dark indigo button face with a magenta neon bevelled rim.",
+			"footer": "An esports stage floor: gaming keyboards, a gaming headset, game controllers, a glowing arcade cabinet, neon tube lights, a silver trophy cup, energy drink cans with blank labels, stacks of plain gold coins at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed lightning bolt, no characters.",
+			"fx_b": "one small game controller, one cyan confetti streamer, one magenta confetti streamer, one four-point cyan sparkle star."
+		},
+		"v3": {
+			"name": "金色頒獎台",
+			"style": "Palette: warm sunset orange and deep red, bright polished gold, cream white. Championship award ceremony mood.",
+			"bg": "A championship award ceremony stage with no people: a three-step winners podium silhouette far at the top centre backed by a huge golden sunburst, golden confetti rain, red-and-gold banners hanging at the two top corners; below it fades into deep warm red-brown.",
+			"title": "Thick heavy champion-style custom display lettering, polished gold faces with bright highlights, deep red outline and short extrusion below, a small laurel sprig at each side.",
+			"burst": "Polished gold seal with a laurel-leaf rim and a deep red centre disc.",
+			"cast": "A woman in a plain red tracksuit jacket holding a gold trophy cup, a man in a plain white polo shirt with a gold medal on a red ribbon around his neck giving a thumbs-up, and a woman in a plain cream blazer applauding.",
+			"icon_style": "Rendered in polished gold with red and cream accents.",
+			"plaque": "A deep red banner bar with a polished gold bevelled border, ribbon-fold ends and a small gold laurel ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy deep red button face with a polished gold bevelled rim.",
+			"footer": "An award stage edge: gold trophy cups of different shapes, gold medals with red ribbons, laurel wreaths, a winners podium corner, bouquets, piles of golden confetti, stacks of plain gold coins, red carpet folds at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed laurel wreath, no characters.",
+			"fx_b": "one small gold medal with a red ribbon, one small gold trophy cup, one gold confetti streamer, one red confetti streamer."
+		}
+	}
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>超高返水 · 金色颁奖台</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 7.41;
+				--btn-ratio: 3.22;
+				--btn2-ratio: 3.2;
+				--footer-ratio: 2.42;
+				--burst-ratio: 1.03;
+				--base: #3a0d08;
+				--ink: #ffffff;
+				--soft: rgba(255, 238, 214, 0.86);
+				--accent: #ffd27a;
+				--glow: rgba(255, 190, 90, 0.5);
+				--panel-a: rgba(140, 34, 20, 0.88);
+				--panel-b: rgba(58, 12, 8, 0.95);
+				--sticky: #5a160c;
+				--panel-line: rgba(255, 210, 122, 0.6);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(255, 255, 255, 0.04);
+				--tile: rgba(255, 255, 255, 0.07);
+				--tile-line: rgba(255, 210, 122, 0.25);
+				--tile-today: rgba(255, 210, 122, 0.2);
+				--plaque-ink: #fff0c2;
+				--plaque-shadow: 0 2px 0 #5a0d08, 0 0 12px rgba(255, 200, 90, 0.5);
+				--cta-ink: #6a1a06;
+				--cta-shadow: 0 1px 0 rgba(255, 244, 200, 0.8);
+				--cta2-ink: #fff0c2;
+				--cta2-shadow: 0 2px 0 #5a0d08;
+				--burst-ink: #ffe9a8;
+				--num-ink: #4a1a06;
+				--me-ink: #4a1a06;
+				--hero-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+				--img-bg: url(img/v3/bg.jpg);
+				--img-bg-h5: url(img/v3/bg-h5.jpg);
+				--img-plaque: url(img/v3/plaque.png);
+				--img-btn: url(img/v3/btn.png);
+				--img-btn2: url(img/v3/btn2.png);
+				--img-footer: url(img/v3/footer.png);
+				--img-coin: url(img/v3/fx/coin-1.png);
+				--img-burst: url(img/v3/burst.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="layout-mirror">
+		<div class="page">
+			<header class="hero">
+				<div class="hero__text">
+					<h1 class="sr-only">投注即送 1.2% 超高返水</h1>
+					<span class="hero__title shine" style="--mask: url(img/v3/title.png)"><img src="img/v3/title.png" alt="投注即送 超高返水" /></span>
+					<!-- 最高返水比例：底圖為生成的空白徽章，數字由程式依資料疊上 -->
+					<div class="burst">
+						<small>最高</small>
+						<b class="num"><span data-max>1.2</span><i>%</i></b>
+					</div>
+					<p class="hero__slogan">不计输赢，投注即送<b data-max-text>1.2%</b>超高返水<br />礼金无上限，投越多送越多！</p>
+				</div>
+				<img class="hero__art" src="img/v3/cast.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 返水試算 -->
+				<section class="panel calc">
+					<h2 class="plaque">返水试算</h2>
+					<p class="hint">选择游戏类型与 VIP 等级，拖动金币输入投注额，立即算出可得返水</p>
+
+					<div class="games" data-games></div>
+					<div class="rail" data-rail></div>
+
+					<div class="rb">
+						<div class="rb__main">
+							<p class="calc__label">有效投注额</p>
+							<p class="calc__amount num" data-amount></p>
+							<input class="range" type="range" min="0" max="1000" step="1" value="500" data-range aria-label="有效投注额" />
+							<ul class="ticks num" aria-hidden="true">
+								<li>0</li>
+								<li>1万</li>
+								<li>10万</li>
+								<li>100万</li>
+								<li>1000万</li>
+							</ul>
+							<div class="group">
+								<h3 class="group__title" data-bars-title>VIP 3 各类返水比例</h3>
+								<div class="rebates" data-bars></div>
+							</div>
+						</div>
+
+						<div class="rb__result">
+							<img class="rb__icon" data-result-icon src="img/v3/icon-sport.png" alt="" />
+							<p class="rb__rate"><span data-result-name>体育返水</span> <b class="num" data-result-rate>0.40%</b></p>
+							<p class="rb__label">可获返水</p>
+							<p class="rb__value num" data-result>¥0</p>
+							<p class="rb__tip" data-result-tip></p>
+							<div class="actions">
+								<button class="cta is-live" data-go>立即投注</button>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 返水比例總覽 -->
+				<section class="panel table-panel">
+					<h2 class="plaque">返水比例总览</h2>
+					<p class="hint">点击任一格，可在上方直接试算</p>
+					<div class="table-wrap">
+						<table class="vt num" data-table></table>
+					</div>
+				</section>
+
+				<!-- 活動細則（示意文案，正式版由 API 提供） -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">活动细则</h2>
+					<ol class="terms">
+						<li>返水依会员当前 VIP 等级与游戏类型对应的比例计算，不计输赢，有效投注即可获得。</li>
+						<li>返水每日结算一次，系统将于次日自动派发至会员账户，无需申请。</li>
+						<li>返水礼金无上限，投注越多返水越多；VIP 等级提升后，自次日起按新等级比例计算。</li>
+						<li>仅对已结算并产生输赢结果的投注额进行计算，任何走盘、取消的赛事或无效注单不计入有效投注。</li>
+						<li>任何玩家、团体、组织以不诚实的方式参与活动，包括对赌、对冲、同装置多账号、软件下注、刷水、合谋套利等，一经核实将自动取消获奖资格，并不事先作任何通知。</li>
+						<li>为避免文字的理解差异，新利将保留该优惠活动的最终解释权。</li>
+					</ol>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意：我的等级</span>
+			<button data-my="0">VIP0</button>
+			<button data-my="3">VIP3</button>
+			<button data-my="7">VIP7</button>
+			<button data-my="10">VIP10</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v3"};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/rebate.js"></script>
+	</body>
+</html>

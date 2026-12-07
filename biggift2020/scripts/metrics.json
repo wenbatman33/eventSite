@@ -1,0 +1,23 @@
+{
+	"img/v1": {
+		"--burst-ratio": "1.01",
+		"--plaque-ratio": "8.42",
+		"--btn-ratio": "2.82",
+		"--btn2-ratio": "2.78",
+		"--footer-ratio": "3.01"
+	},
+	"img/v2": {
+		"--burst-ratio": "1.0",
+		"--plaque-ratio": "7.41",
+		"--btn-ratio": "3.2",
+		"--btn2-ratio": "3.18",
+		"--footer-ratio": "2.57"
+	},
+	"img/v3": {
+		"--burst-ratio": "1.03",
+		"--plaque-ratio": "7.41",
+		"--btn-ratio": "3.22",
+		"--btn2-ratio": "3.2",
+		"--footer-ratio": "2.42"
+	}
+}
