@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>老虎机捕鱼返利 · 赌城金红</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 7.08;
+				--btn-ratio: 3.32;
+				--btn2-ratio: 3.28;
+				--footer-ratio: 2.55;
+				--screen-ratio: 3.53;
+				--base: #2a0508;
+				--ink: #ffffff;
+				--soft: rgba(255, 236, 214, 0.86);
+				--accent: #ffd27a;
+				--glow: rgba(255, 190, 90, 0.55);
+				--panel-a: rgba(132, 18, 26, 0.88);
+				--panel-b: rgba(48, 6, 12, 0.95);
+				--sticky: #4a0a12;
+				--panel-line: rgba(255, 210, 122, 0.62);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 4px rgba(255, 255, 255, 0.04);
+				--tile: rgba(255, 255, 255, 0.07);
+				--tile-line: rgba(255, 210, 122, 0.25);
+				--tile-today: rgba(255, 210, 122, 0.2);
+				--plaque-ink: #fff0c2;
+				--plaque-shadow: 0 2px 0 #5a0810, 0 0 12px rgba(255, 200, 90, 0.5);
+				--cta-ink: #6a1a06;
+				--cta-shadow: 0 1px 0 rgba(255, 244, 200, 0.8);
+				--cta2-ink: #fff0c2;
+				--cta2-shadow: 0 2px 0 #5a0810;
+				--screen-ink: #ffe08a;
+				--screen-glow: rgba(255, 170, 40, 0.9);
+				--me-ink: #4a1a06;
+				--img-bg: url(img/v2/bg.jpg);
+				--img-bg-h5: url(img/v2/bg-h5.jpg);
+				--img-plaque: url(img/v2/plaque.png);
+				--img-btn: url(img/v2/btn.png);
+				--img-btn2: url(img/v2/btn2.png);
+				--img-footer: url(img/v2/footer.png);
+				--img-coin: url(img/v2/fx/coin-1.png);
+				--img-screen: url(img/v2/screen.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="layout-center">
+		<div class="page">
+			<header class="hero hero--flip">
+				<div class="hero__text">
+					<h1 class="sr-only">老虎机捕鱼返利</h1>
+					<span class="hero__title shine" style="--mask: url(img/v2/title.png)"><img src="img/v2/title.png" alt="老虎机捕鱼返利" /></span>
+					<p class="hero__slogan">天天投注 · 天天返利<br />最高 <b class="num" data-max>1.2%</b> 自动派发</p>
+				</div>
+				<img class="hero__art hero__art--still" src="img/v2/hero.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 返利試算：選遊戲、選等級、拉桿輸入投注額，顯示幕滾出返利金額 -->
+				<section class="panel calc">
+					<h2 class="plaque">返利试算</h2>
+					<p class="hint">选择游戏与 VIP 等级，拖动金币输入今日投注额，再拉一下看看能返多少</p>
+
+					<div class="sl">
+						<div class="picks" data-picks>
+							<button class="pick" data-game="slot">
+								<img src="img/v2/mascot-slot.png" alt="" />
+								<span>老虎机返利</span>
+								<b class="num" data-rate="slot"></b>
+							</button>
+							<button class="pick" data-game="fish">
+								<img src="img/v2/mascot-fish.png" alt="" />
+								<span>捕鱼返利</span>
+								<b class="num" data-rate="fish"></b>
+							</button>
+						</div>
+
+						<div class="sl__main">
+							<div class="rail" data-rail></div>
+
+							<!-- 顯示幕：外框為生成圖，數字由程式滾動 -->
+							<div class="screen" data-screen>
+								<span class="screen__unit">₱</span>
+								<span class="reels num" data-reels aria-hidden="true"></span>
+								<span class="sr-only" data-reels-text></span>
+							</div>
+							<p class="sl__note" data-note></p>
+
+							<p class="calc__label">今日有效投注额 <b class="num" data-amount></b></p>
+							<input class="range" type="range" min="0" max="1000" step="1" value="560" data-range aria-label="今日有效投注额" />
+							<ul class="ticks num" aria-hidden="true">
+								<li>0</li>
+								<li>1万</li>
+								<li>10万</li>
+								<li>100万</li>
+								<li>1000万</li>
+							</ul>
+
+							<div class="cap">
+								<span>每日返利上限 <b class="num" data-cap></b></span>
+								<div class="cap__bar"><i data-cap-bar></i></div>
+							</div>
+
+							<div class="actions">
+								<button class="cta is-live" data-pull>拉一下试算</button>
+								<button class="cta cta--alt" data-go>立即游戏</button>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 返利流程 -->
+				<section class="panel flow-panel">
+					<h2 class="plaque">返利流程</h2>
+					<div class="flow">
+						<div class="flow__step">
+							<img src="img/v2/icon-calendar.png" alt="" />
+							<h3>当日投注</h3>
+							<p>返利计算周期<br /><b class="num">00:00:00 ~ 23:59:59</b></p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="img/v2/icon-clock.png" alt="" />
+							<h3>次日派发</h3>
+							<p>返利分发时间为<br /><b>次日下午 4:00</b></p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="img/v2/icon-turnover.png" alt="" />
+							<h3>完成流水</h3>
+							<p>提款前需要<br /><b>1 倍投注额</b></p>
+						</div>
+					</div>
+					<p class="flow__eg" data-eg></p>
+				</section>
+
+				<!-- 返利比例 -->
+				<section class="panel table-panel">
+					<h2 class="plaque">返利比例</h2>
+					<p class="hint">点击任一等级，可在上方直接试算</p>
+					<div class="table-wrap">
+						<table class="vt num" data-table></table>
+					</div>
+				</section>
+
+				<!-- 條款 -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">条款和条件</h2>
+					<ol class="terms">
+						<li>返利计算周期：00:00:00 ~ 23:59:59。</li>
+						<li>老虎机和捕鱼返利每两天自动分发一次，提款前需要1倍投注额。老虎机每天最大返利金额为50,000比索，捕鱼为10,000比索。</li>
+						<li>返利分发时间为次日下午4:00。例如：如果您在2023年9月25日下注，则投注额将在2023年9月26日下午4:00分发。</li>
+						<li>新利体育保留随时修改、取消、收回或拒绝任何优惠活动的权利。</li>
+						<li>在争议情况下，新利体育的决定将为最终决定。</li>
+					</ol>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意：我的等级</span>
+			<button data-my="0">VIP0</button>
+			<button data-my="3">VIP3</button>
+			<button data-my="8">VIP8</button>
+			<button data-my="10">VIP10</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v2"};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/rebate.js"></script>
+	</body>
+</html>

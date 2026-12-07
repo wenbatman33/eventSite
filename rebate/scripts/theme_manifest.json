@@ -1,0 +1,204 @@
+{
+	"common": "Polished commercial iGaming slot machine and fishing arcade game rebate promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Wide landscape background plate for a slot machine and fishing game rebate promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Tall portrait background plate for the mobile version of a slot machine and fishing game rebate promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Game logo lettering of the Simplified Chinese text「老虎机捕鱼返利」. One horizontal line. It must contain exactly these characters in this order, each written correctly with standard strokes: 老 虎 机 捕 鱼 返 利. {title} Nothing else in the image: no subtitle, no other words, no objects. The lettering fills about 88% of the width, centred."
+		},
+		{
+			"id": "hero",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Key visual illustration for a slot machine and fishing game rebate promotion, one compact dynamic composition, centred, filling about 88% of the canvas. {hero} The only glyphs allowed are the three big digits 7 7 7 on the slot reels; no other text or letters anywhere."
+		},
+		{
+			"id": "screen",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 900,
+				"ratio": "--screen-ratio"
+			},
+			"prompt": "One blank wide slot-machine style display panel seen straight from the front, a horizontal rounded rectangle about 3.2:1. {screen} Its window is one completely empty, flat, dark glass surface reserved for digits: absolutely no digits, no reels, no divider lines, no text, no symbols. Centred, filling about 88% of the image width."
+		},
+		{
+			"id": "mascots",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 2,
+				"rows": 1,
+				"names": [
+					"mascot-slot",
+					"mascot-fish"
+				],
+				"w": 460
+			},
+			"prompt": "Two separate full-body cartoon game mascots side by side in a strict grid of 2 columns and 1 row, each fully inside the centre of its own half with a wide empty gap between them, never touching, same scale, both facing the viewer with a happy confident expression. {mascots} Left: a lively lucky cat character pulling the lever of a small slot machine it is hugging. Right: a friendly grinning shark character standing upright and holding a fan of banknotes in one fin. No text, no letters, no digits."
+		},
+		{
+			"id": "icons",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"icon-slot",
+					"icon-fish",
+					"icon-clock",
+					"icon-calendar",
+					"icon-turnover",
+					"icon-shield"
+				],
+				"square": 160
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a compact slot machine with three blank reels and a lever; (2) a plump tropical fish with a gold coin; (3) a round wall clock; (4) a wall calendar page with a curved arrow jumping to the next page; (5) a stack of gold coins circled by a curved return arrow; (6) a shield with a check mark. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800,
+				"ratio": "--plaque-ratio"
+			},
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 1,
+				"rows": 2,
+				"names": [
+					"btn",
+					"btn2"
+				],
+				"w": 640,
+				"ratios": [
+					"--btn-ratio",
+					"--btn2-ratio"
+				]
+			},
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1920,
+				"ratio": "--footer-ratio"
+			},
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 2,
+				"thumb": 160,
+				"names": [
+					"fx/coin-1",
+					"fx/coin-2",
+					"fx/coin-3",
+					"fx/coin-4",
+					"fx/ribbon-1",
+					"fx/ribbon-2",
+					"fx/ribbon-3",
+					"fx/ribbon-4"
+				]
+			},
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "深海霓虹",
+			"style": "Palette: deep ocean blue and navy, electric cyan neon, bright gold. Underwater neon arcade mood.",
+			"bg": "A deep-sea neon arcade world with no people and no animals in the centre: glowing cyan light rings and rising bubbles at the top centre, coral and sunken neon signs with no letters at the two top corners, light shafts from above; below it fades into deep navy blue.",
+			"title": "Thick bold rounded arcade custom display lettering, glossy white-to-cyan gradient faces with a neon cyan edge glow, a deep navy extrusion below, a few small bubbles.",
+			"hero": "A glowing holographic slot machine with three reels showing 7 7 7 surrounded by cyan energy rings, a grinning cartoon shark leaping out beside it clutching banknotes, gold coins and bubbles flying outward, a few gold streamers.",
+			"screen": "Chunky neon-blue metal frame with glowing cyan edge lights and small gold corner bolts.",
+			"mascots": "Both rendered in a glossy 3D cartoon style with blue, cyan and gold colours.",
+			"icon_style": "Rendered in glossy blue and cyan with gold accents.",
+			"plaque": "A deep navy banner bar with a glowing cyan neon border, rounded ends and a small gold seashell ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy cyan-blue button face with a white neon bevelled rim.",
+			"footer": "A sea floor scene: coral clusters, an open sunken treasure chest of plain gold coins, seashells, starfish, a half-buried slot machine, sea plants, glowing jellyfish, bubbles, rocks at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed fish shape, no characters.",
+			"fx_b": "one small cute tropical fish, one clear bubble, one cyan confetti streamer, one gold confetti streamer."
+		},
+		"v2": {
+			"name": "賭城金紅",
+			"style": "Palette: rich casino red and burgundy, bright polished gold, warm bulb-light white. Classic casino marquee showtime mood.",
+			"bg": "A classic casino show stage with no people: a grand arched marquee frame of warm glowing light bulbs at the top centre, heavy red velvet curtains with gold ropes at the two top corners, golden spotlights crossing; below it fades into deep burgundy.",
+			"title": "Thick heavy marquee-style custom display lettering, polished gold faces studded with tiny warm light bulbs along the strokes, deep red outline and short extrusion below.",
+			"hero": "A classic red-and-gold slot machine with three reels showing 7 7 7 and a jackpot of gold coins pouring from its tray, a golden fishing reel and rod leaning beside it with a hooked golden fish jumping, casino chips and gold coins flying.",
+			"screen": "Polished gold frame with a row of small warm light bulbs around it and red enamel corners.",
+			"mascots": "Both rendered in a glossy 3D cartoon style with red, gold and cream colours.",
+			"icon_style": "Rendered in polished gold with casino red and cream accents.",
+			"plaque": "A casino-red banner bar with a polished gold bevelled border dotted with tiny light bulbs, rounded ends and a small gold star ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy casino-red button face with a polished gold bevelled rim.",
+			"footer": "A casino floor arrangement: red-and-gold slot machines at different angles, stacks of casino chips, plain gold coins in piles, dice, a roulette wheel edge, a gold fishing reel, red velvet ropes with gold posts at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed star, no characters.",
+			"fx_b": "one red casino chip, one small golden fish, one red confetti streamer, one gold confetti streamer."
+		},
+		"v3": {
+			"name": "珊瑚晴海",
+			"style": "Palette: turquoise and teal sea, coral pink and orange, sunny yellow, white. Bright cheerful tropical lagoon mood in daylight.",
+			"bg": "A sunny tropical lagoon with no people: clear turquoise water with gentle waves and sun sparkles, a few palm leaves and coral-pink flowers at the two top corners, a bright sky with soft clouds at the top, a wooden pier far away; below it fades into calm deep teal water.",
+			"title": "Thick bouncy rounded cartoon custom display lettering, sunny yellow-to-orange gradient faces with a white outline, a deep teal extrusion below, a few small water droplets.",
+			"hero": "A cheerful beach-style slot machine painted turquoise and coral with three reels showing 7 7 7, a happy cartoon shark in sunglasses surfing a wave beside it holding banknotes, colourful tropical fish and gold coins splashing out of the water.",
+			"screen": "Chunky turquoise frame trimmed with coral-pink and a rope border, small seashell corners.",
+			"mascots": "Both rendered in a bright glossy 3D cartoon style with turquoise, coral and yellow colours.",
+			"icon_style": "Rendered in turquoise, coral pink and sunny yellow.",
+			"plaque": "A turquoise wooden-plank banner bar with a white rope border, rounded ends and a small coral starfish ornament at the left end and the right end.",
+			"btn": "Glossy sunny orange button face with a white-gold bevelled rim.",
+			"btn2": "Glossy turquoise button face with a white bevelled rim.",
+			"footer": "A tropical shoreline: sand with seashells and starfish, coral clusters, a wooden treasure chest of plain gold coins, a beach-style slot machine, a fishing net and rod, colourful fish jumping from small waves, palm leaves at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed seashell, no characters.",
+			"fx_b": "one small orange clownfish, one pink starfish, one turquoise confetti streamer, one coral confetti streamer."
+		}
+	}
+}
