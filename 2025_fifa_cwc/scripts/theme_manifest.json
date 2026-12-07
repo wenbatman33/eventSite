@@ -1,0 +1,212 @@
+{
+	"common": "Polished commercial sports entertainment international club football tournament promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+	"people_common": "Photorealistic high-end commercial advertising photograph for an international club football tournament campaign, as if shot by a professional photographer on a full-frame camera with an 85mm lens. All people are East Asian (Chinese) adult models in their late twenties to thirties with natural, believable looks: real skin texture with fine pores, realistic individual hair strands, natural makeup, relaxed genuine expressions, natural body proportions. Every person has a clearly different face, hairstyle and build. Soft key light with a gentle rim light, realistic fabric with natural wrinkles and weight, accurate shadows, subtle film grain, true-to-life colours. Tasteful, modest styling. Avoid the typical AI-generated look: no waxy airbrushed skin, no doll-like or identical faces, no oversized eyes, no exaggerated body proportions, no painterly or illustrated rendering, no over-saturated colours, no glowing outlines. They are original fictional people who do not resemble any real person, athlete or celebrity. Correct anatomy, natural hands with five fingers. No watermark, no signature, no text, no logos.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Wide landscape background plate for an international club football tournament hub web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Tall portrait background plate for the mobile version of an international club football tournament hub web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Game logo lettering in two centred lines. The first line is the four digits「2025」, large. The second line is the Simplified Chinese text「世俱杯专区」, which must contain exactly these five characters in this order, each written correctly with standard strokes: 世 俱 杯 专 区. {title} Nothing else in the image: no other words, no English, no emblem, no objects. The lettering fills about 85% of the width, centred."
+		},
+		{
+			"id": "cast",
+			"size": "1536x1024",
+			"transparent": true,
+			"people": true,
+			"proc": {
+				"t": "trim",
+				"w": 1200
+			},
+			"prompt": "A dynamic group portrait of four professional footballers celebrating together as one compact group, centred, filling about 90% of the canvas, framed from about the knees up. {cast} Their kits are completely plain designs invented for this picture: no club crests, no sponsor logos, no brand marks, no numbers and no letters anywhere."
+		},
+		{
+			"id": "trophy",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 520
+			},
+			"prompt": "One original fictional football championship trophy standing upright, centred, filling about 85% of the canvas height. {trophy} It is an invented design that does not copy any real tournament trophy. No text, no letters, no engraving."
+		},
+		{
+			"id": "crests",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 3,
+				"names": [
+					"crest-1",
+					"crest-2",
+					"crest-3",
+					"crest-4",
+					"crest-5",
+					"crest-6",
+					"crest-7",
+					"crest-8",
+					"crest-9",
+					"crest-10",
+					"crest-11",
+					"crest-12"
+				],
+				"square": 140
+			},
+			"prompt": "12 separate game UI icons arranged in a strict grid of 4 columns and 3 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: twelve different invented football club crest badges, each a different shield or roundel shape and a different two-colour scheme (red and white, royal blue, sky blue, black and gold, green and white, claret, orange, navy and red, purple, yellow and black, teal, burgundy and gold), each with a simple abstract emblem such as a star, a stripe pattern, a ball, a tower, a wave, a geometric bird silhouette, a crown or a chevron. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "icons",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"icon-ball",
+					"icon-whistle",
+					"icon-calendar",
+					"icon-podium",
+					"icon-news",
+					"icon-ticket"
+				],
+				"square": 160
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a football with motion lines; (2) a referee whistle on a cord; (3) a wall calendar page with a small football on it; (4) a three-step winners podium with a star; (5) a megaphone with sound waves; (6) a blank match ticket with a gold coin. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800,
+				"ratio": "--plaque-ratio"
+			},
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 1,
+				"rows": 2,
+				"names": [
+					"btn",
+					"btn2"
+				],
+				"w": 640,
+				"ratios": [
+					"--btn-ratio",
+					"--btn2-ratio"
+				]
+			},
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1920,
+				"ratio": "--footer-ratio"
+			},
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 2,
+				"thumb": 160,
+				"names": [
+					"fx/coin-1",
+					"fx/coin-2",
+					"fx/coin-3",
+					"fx/coin-4",
+					"fx/ribbon-1",
+					"fx/ribbon-2",
+					"fx/ribbon-3",
+					"fx/ribbon-4"
+				]
+			},
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "黑金之夜",
+			"style": "Palette: deep black, polished gold and champagne, warm amber light. Prestigious night-time final mood.",
+			"bg": "A night-time city skyline of skyscrapers with no people behind a huge stadium bowl glowing with warm golden floodlights at the top centre, fine curved gold lines radiating outward like a sunburst at the two top corners, gold dust; below it fades into pure black.",
+			"title": "Thick heavy condensed custom display lettering, brushed silver-to-white faces with a polished gold outline, short black extrusion below, a thin gold underline stroke.",
+			"cast": "Night stadium floodlights behind them. One in a plain black kit with gold trim pointing forward and shouting with joy, one in a plain white kit with arms spread wide, one in a plain deep red kit clenching both fists, one in a plain sky-blue kit laughing with a hand on a team-mate's shoulder.",
+			"trophy": "A polished gold cup with a spiralling ribbon-like body rising from a black marble base to hold a golden sphere.",
+			"icon_style": "Rendered in polished gold and black.",
+			"plaque": "A black banner bar with a polished gold bevelled border, chevron-cut ends and a small gold star ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy black button face with a polished gold bevelled rim.",
+			"footer": "A night pitch edge: dark grass under floodlights, several footballs of different designs, a gold champion cup, gold medals, a captain's armband, football boots, a corner flag, heaps of gold confetti and streamers at both sides.",
+			"fx_a": "a small football with a black-and-gold panel design, no characters.",
+			"fx_b": "one small gold star, one gold confetti streamer, one white confetti streamer, one four-point gold sparkle star."
+		},
+		"v2": {
+			"name": "綠茵晴空",
+			"style": "Palette: fresh pitch green, bright sky blue, white, sunny yellow accents. Bright daytime kick-off mood, light and energetic.",
+			"bg": "A sunlit football stadium from pitch level with no people: mown striped green grass stretching to a white goal far away at the top centre, curved stands under a bright blue sky with soft clouds, pennant bunting in many colours at the two top corners; below it fades into clean deep green grass.",
+			"title": "Thick bold slanted sporty custom display lettering, white faces with a sunny yellow outline, a deep green extrusion below, two or three speed lines.",
+			"cast": "Bright daylight on a green pitch behind them. One in a plain yellow kit sliding forward on one knee with a raised fist, one in a plain white kit jumping with an arm in the air, one in a plain royal blue kit cheering, one in a plain green goalkeeper kit with gloves holding a football.",
+			"trophy": "A polished silver-and-gold cup with two sweeping handles like wings on a green enamel base, a golden football on top.",
+			"icon_style": "Rendered in fresh green, white and sunny yellow.",
+			"plaque": "A pitch-green banner bar with a white painted-line border, slanted sporty ends and a small yellow star ornament at the left end and the right end.",
+			"btn": "Glossy sunny yellow button face with a white-gold bevelled rim.",
+			"btn2": "Glossy pitch-green button face with a white bevelled rim.",
+			"footer": "A sunny pitch sideline: striped green grass, footballs of different designs, orange training cones, a white goal net corner, water bottles with blank labels, a tactics board, football boots, corner flags and colourful confetti at both sides.",
+			"fx_a": "a small classic white football with coloured panels, no characters.",
+			"fx_b": "one yellow confetti streamer, one green confetti streamer, one blue confetti streamer, one white five-point star."
+		},
+		"v3": {
+			"name": "藍紅電光",
+			"style": "Palette: electric royal blue and deep navy, hot red, white light streaks. High-energy broadcast graphics mood.",
+			"bg": "A dramatic broadcast-style arena with no people: electric blue and hot red light beams crossing in an X shape at the top centre over a dark stadium bowl, smoke and sparks, diagonal speed streaks at the two top corners; below it fades into deep navy.",
+			"title": "Thick bold italic broadcast-style custom display lettering, white faces with a split blue-and-red outline, a deep navy extrusion below, a few lightning-like streaks.",
+			"cast": "Blue and red stage smoke behind them. One in a plain royal blue kit roaring with both arms flexed, one in a plain red kit pointing to the sky, one in a plain white kit running forward smiling, one in a plain navy kit with a captain's armband clapping.",
+			"trophy": "A sleek chrome cup shaped like a rising flame holding a faceted crystal football, on a navy base with a thin red band.",
+			"icon_style": "Rendered in glossy royal blue, red and chrome.",
+			"plaque": "A navy banner bar with a split blue-and-red glowing border, angular cut ends and a small white lightning ornament at the left end and the right end.",
+			"btn": "Glossy hot red button face with a chrome bevelled rim.",
+			"btn2": "Glossy royal blue button face with a chrome bevelled rim.",
+			"footer": "An arena floor at night: footballs of different designs with blue and red glow, pyrotechnic spark fountains, a chrome trophy, stage lights, broadcast cameras, cables, smoke, blue and red confetti heaps at both sides.",
+			"fx_a": "a small football with a blue-and-red panel design, no characters.",
+			"fx_b": "one blue confetti streamer, one red confetti streamer, one white lightning bolt, one four-point white sparkle star."
+		}
+	}
+}

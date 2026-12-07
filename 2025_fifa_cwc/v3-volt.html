@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>2025 世俱杯专区 · 蓝红电光</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 6.25;
+				--btn-ratio: 2.86;
+				--btn2-ratio: 2.86;
+				--footer-ratio: 2.73;
+				--base: #040a24;
+				--ink: #ffffff;
+				--soft: rgba(220, 230, 255, 0.86);
+				--accent: #ff4a52;
+				--glow: rgba(255, 74, 82, 0.5);
+				--panel-a: rgba(18, 40, 120, 0.88);
+				--panel-b: rgba(6, 12, 44, 0.96);
+				--sticky: #0c1a52;
+				--panel-line: rgba(110, 160, 255, 0.6);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 4px rgba(255, 255, 255, 0.04);
+				--tile: rgba(255, 255, 255, 0.07);
+				--tile-line: rgba(110, 160, 255, 0.28);
+				--tile-today: rgba(255, 74, 82, 0.2);
+				--plaque-ink: #ffffff;
+				--plaque-shadow: 0 2px 0 #040a24, 0 0 10px rgba(80, 140, 255, 0.8);
+				--cta-ink: #ffffff;
+				--cta-shadow: 0 2px 0 #8a0a12;
+				--cta2-ink: #ffffff;
+				--cta2-shadow: 0 2px 0 #0a1a5a;
+				--me-ink: #ffffff;
+				--img-bg: url(img/v3/bg.jpg);
+				--img-bg-h5: url(img/v3/bg-h5.jpg);
+				--img-plaque: url(img/v3/plaque.png);
+				--img-btn: url(img/v3/btn.png);
+				--img-btn2: url(img/v3/btn2.png);
+				--img-footer: url(img/v3/footer.png);
+				--img-coin: url(img/v3/fx/coin-1.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="layout-mirror">
+		<div class="page">
+			<header class="hero">
+				<div class="hero__text">
+					<h1 class="sr-only">2025 世俱杯专区</h1>
+					<span class="hero__title shine" style="--mask: url(img/v3/title.png)"><img src="img/v3/title.png" alt="2025 世俱杯专区" /></span>
+					<p class="hero__en">FIFA CLUB WORLD CUP 2025</p>
+					<!-- 下一場比賽：隊名、時間與倒數都由程式依賽程資料繪製 -->
+					<div class="next" data-next></div>
+				</div>
+				<div class="hero__stage">
+					<img class="hero__art" src="img/v3/cast.png" alt="" />
+					<img class="hero__trophy" src="img/v3/trophy.png" alt="" />
+				</div>
+			</header>
+
+			<main class="content">
+				<!-- 賽事前瞻 -->
+				<section class="panel news">
+					<h2 class="plaque">老司机带路不迷路</h2>
+					<p class="hint">&lt;点击卡片即可前往投注&gt;</p>
+					<div class="news__list" data-news></div>
+				</section>
+
+				<!-- 賽程 -->
+				<section class="panel sched">
+					<h2 class="plaque">2025年世俱杯赛程</h2>
+					<div class="tabs" data-stages>
+						<button class="tab" data-stage="group">小组赛</button>
+						<button class="tab" data-stage="ko">淘汰赛</button>
+					</div>
+					<div class="chips" data-chips></div>
+					<p class="hint">&lt;点击卡片即可前往投注&gt;　点击球队可设为<b>我的主队</b></p>
+					<div class="matches" data-matches></div>
+					<button class="more" data-more><img src="img/v3/icon-whistle.png" alt="" /><span>显示全部赛事</span></button>
+				</section>
+
+				<!-- 積分榜 -->
+				<section class="panel board">
+					<h2 class="plaque">小组积分榜</h2>
+					<div class="chips" data-board-chips></div>
+					<div class="table-wrap">
+						<table class="bt num" data-board></table>
+					</div>
+				</section>
+
+				<!-- 底部號召 -->
+				<section class="panel cta-panel">
+					<img class="cta-panel__trophy" src="img/v3/trophy.png" alt="" />
+					<div>
+						<p class="cta-panel__title">谁能捧起冠军奖杯？</p>
+						<p class="hint" data-fav-text>选一支主队，赛程与积分榜会为你标出它的每一场比赛</p>
+						<div class="actions">
+							<button class="cta is-live" data-go>前往体育投注</button>
+							<button class="cta cta--alt" data-top>回到顶部</button>
+						</div>
+					</div>
+				</section>
+				<p class="copyright">© 2008-2025 新利18Luck</p>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿（賽程、比分與積分皆為示意資料，正式版由 API 提供） -->
+		<div class="demo-bar">
+			<span>示意赛况</span>
+			<button data-phase="group">小组赛进行中</button>
+			<button data-phase="ko">淘汰赛进行中</button>
+			<button data-phase="none">暂无赛程</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v3"};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/cwc.js"></script>
+	</body>
+</html>
