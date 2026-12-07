@@ -27,18 +27,13 @@ function buildPrompt(theme, item) {
 	const bg = item.transparent
 		? '背景必須是透明的（PNG 要有 alpha 通道，主體以外完全透明，不可有白底、棋盤格或色塊），不要陰影、不要地面。'
 		: '不需要透明背景，畫面要填滿整張圖。';
-	// 人物圖：把共用提示裡「不要人物」那句換成人物的要求
-	const common = item.people
-		? manifest.common.replace(
-				'No people, no faces, no hands.',
-				'All characters are original fictional adults who do not resemble any real person or celebrity, with correct anatomy, natural hands with five fingers and well-drawn faces.'
-			)
-		: manifest.common;
+	// 人物圖用自己的一套共用提示（寫實攝影），不套插畫風的共用提示與主題配色說明
+	const common = item.people ? manifest.people_common : manifest.common;
 	const subject = item.prompt.replace(/\{(\w+)\}/g, (_, k) => theme[k] || '');
 	return [
 		`請用內建 image_gen 工具產一張 ${item.size} 的 PNG。`,
 		`主題：${subject}`,
-		theme.style,
+		item.people ? '' : theme.style,
 		common,
 		bg,
 		'只需生成圖片，不要寫入或修改任何檔案，回報 OK 即可。',

@@ -72,14 +72,14 @@
 			"size": "1536x1024",
 			"transparent": true,
 			"people": true,
-			"prompt": "Key visual character group illustration for a VIP club promotion: four glamorous, attractive, confident adult characters posing together as one compact group, centred, filling about 90% of the canvas, shown from about the knees up, all looking toward the viewer with charming smiles. {cast} High-end mobile game character key art quality: beautifully painted faces with clear eyes, elegant natural poses, detailed fabric and jewellery, flattering rim lighting. Tasteful and classy evening styling. No text and no readable letters anywhere."
+			"prompt": "A group portrait for a VIP club campaign: four confident, good-looking adults posing together as one compact group, centred, filling about 90% of the canvas, framed from about the knees up, looking toward the camera with natural warm smiles. {cast} No text and no readable letters anywhere."
 		},
 		{
 			"id": "host",
 			"size": "1024x1536",
 			"transparent": true,
 			"people": true,
-			"prompt": "One single full-body character illustration, standing, centred, filling about 90% of the canvas height, facing the viewer with a warm welcoming smile and one hand making a graceful presenting gesture to the side. {host} High-end mobile game character key art quality: beautifully painted face with clear eyes, elegant natural pose, detailed fabric, flattering rim lighting. Tasteful and classy. Only this one character, nothing else in the image, no text."
+			"prompt": "One single full-body portrait of a standing person, centred, filling about 90% of the canvas height, facing the camera with a warm welcoming smile and one hand making a graceful presenting gesture to the side. {host} Only this one person, nothing else in the image, no text."
 		}
 	],
 	"themes": {
@@ -98,8 +98,8 @@
 			"footer": "A luxurious still life on a dark marble surface: champagne bottles and crystal glasses, black-and-gold gift boxes, a golden crown, stacks of casino chips, plain gold coins and gold bars, a cigar box, burgundy velvet drapery at both sides.",
 			"fx_a": "a plain shiny gold coin with a simple embossed crown, no characters.",
 			"fx_b": "one black-and-gold casino chip, one gold confetti streamer, one burgundy confetti streamer, one four-point gold sparkle star.",
-			"cast": "A suave man in a black tuxedo with a bow tie adjusting his cuff, a woman in a deep burgundy evening gown holding a champagne flute, a cool man in a dark suit and sunglasses, and a woman in a gold sequin cocktail dress; two of them are seated on the arms of a tufted leather sofa, with champagne and gold chips on a small table in front.",
-			"host": "An elegant VIP club hostess with dark hair in a neat updo, wearing a fitted black blazer with gold trim over a burgundy dress, holding a small gold tray with a black membership card on it."
+			"cast": "A man in a well-tailored black tuxedo with a bow tie adjusting his cuff, a woman in an elegant deep burgundy evening gown with a modest neckline holding a champagne flute, a man in a dark suit with an open collar, and a woman in a champagne-gold evening dress; two of them sit on the arms of a tufted brown leather sofa, a small table with a champagne bucket in front.",
+			"host": "A VIP club hostess with dark hair in a neat low bun, wearing a fitted black blazer with subtle gold piping over a burgundy knee-length dress and black heels, holding a small gold tray with a black membership card on it."
 		},
 		"v2": {
 			"name": "皇家紫晶宮殿",
@@ -116,8 +116,8 @@
 			"footer": "A royal treasury arrangement on purple carpet: jewelled crowns, a sceptre, amethyst crystal clusters, open jewellery chests, purple gift boxes with gold bows, golden goblets, plain gold coins, purple velvet cushions with gold tassels at both sides.",
 			"fx_a": "a plain shiny gold coin with a simple embossed fleur-de-lis, no characters.",
 			"fx_b": "one cut amethyst crystal, one cut clear diamond, one small gold crown, one purple confetti streamer.",
-			"cast": "A royal masquerade ball: a handsome man in a purple-and-gold formal coat holding an ornate mask, a woman in a flowing violet ball gown wearing a crystal tiara, a woman in a white-and-gold gown with amethyst jewellery raising a goblet, and a dashing man in a dark velvet suit with a gold sash; amethyst crystals and gold confetti around them.",
-			"host": "A graceful royal court lady with long wavy hair and a small crystal tiara, wearing a violet-and-gold gown, holding a purple velvet cushion with a golden crown on it."
+			"cast": "Guests at an elegant gala ball: a man in a deep purple velvet dinner jacket holding an ornate gold mask, a woman in a flowing violet evening gown with a small crystal tiara, a woman in an ivory-and-gold gown with amethyst earrings raising a glass, and a man in a black velvet suit with a gold pocket square.",
+			"host": "A gala hostess with long dark hair in soft waves and a small crystal hair ornament, wearing a floor-length violet evening gown with gold embroidery and long sleeves, holding a purple velvet cushion with a golden crown on it."
 		},
 		"v3": {
 			"name": "蔚藍雲端頭等艙",
@@ -134,8 +134,9 @@
 			"footer": "A sea of soft night clouds with a first-class travel arrangement resting on it: luxury navy suitcases with gold fittings, a model private jet, a champagne bottle and glasses, blank black membership cards, a captain's hat, a gold wing pin, plain gold coins.",
 			"fx_a": "a plain shiny gold coin with a simple embossed wing, no characters.",
 			"fx_b": "one small paper plane in platinum silver, one cut blue diamond, one four-point silver sparkle star, one sky-blue confetti streamer.",
-			"cast": "A jet-set first-class crew and travellers: a confident airline captain in a navy uniform with gold stripes holding his cap, a flight attendant in a navy-and-gold uniform with a neck scarf, a stylish man in a white suit with a navy suitcase, and a chic woman in a sky-blue dress with sunglasses pushed up on her head; clouds and a private jet tail behind them.",
-			"host": "A friendly first-class flight attendant with her hair in a sleek bun, wearing a navy uniform with gold buttons and a sky-blue neck scarf, holding a blank boarding pass."
+			"cast": "A first-class crew and travellers: an airline captain in a navy uniform with gold sleeve stripes holding his cap under his arm, a flight attendant in a navy uniform with a sky-blue neck scarf, a man in a light linen suit with a navy suitcase beside him, and a woman in a sky-blue midi dress with sunglasses pushed up on her head.",
+			"host": "A first-class flight attendant with her hair in a sleek bun, wearing a navy uniform jacket with gold buttons, a knee-length skirt and a sky-blue neck scarf, holding a blank boarding pass."
 		}
-	}
+	},
+	"people_common": "Photorealistic high-end commercial advertising photograph for a luxury VIP club campaign, as if shot by a professional fashion photographer on a full-frame camera with an 85mm lens. All people are East Asian (Chinese) adult models in their late twenties to thirties with natural, believable looks: real skin texture with fine pores, realistic individual hair strands, natural makeup, relaxed genuine expressions, natural body proportions. Every person has a clearly different face, hairstyle and build. Soft studio key light with a gentle warm rim light, realistic fabric with natural wrinkles and weight, accurate shadows, subtle film grain, true-to-life colours. Elegant, tasteful, modest styling. Avoid the typical AI-generated look: no waxy airbrushed skin, no doll-like or identical faces, no oversized eyes, no exaggerated body proportions, no painterly or illustrated rendering, no over-saturated colours, no glowing outlines. They are original fictional people who do not resemble any real person or celebrity. Correct anatomy, natural hands with five fingers. No watermark, no signature, no text."
 }

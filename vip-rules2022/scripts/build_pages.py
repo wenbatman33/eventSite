@@ -25,7 +25,6 @@ THEMES = [
         'layout': '',
         'hero': '',
         'vars': {
-            '--host-flip': '-1',
             '--base': '#0d0907',
             '--ink': '#ffffff',
             '--soft': 'rgba(245, 232, 208, 0.84)',
