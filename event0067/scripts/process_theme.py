@@ -7,7 +7,7 @@ import json
 import os
 import sys
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -26,17 +26,62 @@ def trim(im, maxw=None):
     return im
 
 
-def cells(im, cols, rows, inset=0.03):
-    # 依網格切開，每格內縮一點避免切到隔壁，再裁掉透明邊
+def cells(im, cols, rows, scale=4, inset=0.03):
+    # 依「實際連在一起的圖形」切開，而不是照格線硬切：
+    # 生成的物件常常比格子大，照格線切會把超出的部分切掉，還會混進隔壁伸過來的碎片。
+    # 做法：縮小後找出每塊相連的不透明區域，依重心歸到對應的格子，再只取屬於該格的像素。
     w, h = im.size
+    sw, sh = w // scale, h // scale
+    alpha = im.getchannel('A')
+    small = alpha.resize((sw, sh), Image.BOX).point(lambda v: 255 if v > 20 else 0)
+    px = small.load()
+    label = [[0] * sw for _ in range(sh)]
+    comps = []  # 每塊：[面積, x 總和, y 總和]
+    for y0 in range(sh):
+        for x0 in range(sw):
+            if not px[x0, y0] or label[y0][x0]:
+                continue
+            idx = len(comps) + 1
+            label[y0][x0] = idx
+            stack, area, sx, sy = [(x0, y0)], 0, 0, 0
+            while stack:
+                x, y = stack.pop()
+                area += 1
+                sx += x
+                sy += y
+                for nx in (x - 1, x, x + 1):
+                    for ny in (y - 1, y, y + 1):
+                        if 0 <= nx < sw and 0 <= ny < sh and px[nx, ny] and not label[ny][nx]:
+                            label[ny][nx] = idx
+                            stack.append((nx, ny))
+            comps.append((area, sx / area, sy / area))
     out = []
     for r in range(rows):
         for c in range(cols):
-            mx, my = round(w / cols * inset), round(h / rows * inset)
-            cell = im.crop((c * w // cols + mx, r * h // rows + my, (c + 1) * w // cols - mx, (r + 1) * h // rows - my))
-            out.append(cell.crop(content_box(cell)))
+            mine = [i + 1 for i, (a, cx, cy) in enumerate(comps) if int(cx * cols / sw) == c and int(cy * rows / sh) == r]
+            biggest = max((comps[i - 1][0] for i in mine), default=0)
+            # 太小的雜點不要
+            keep = {i for i in mine if comps[i - 1][0] >= biggest * 0.004}
+            if not keep:
+                # 找不到獨立圖形（例如兩個物件黏在一起）時退回照格線切
+                mx, my = round(w / cols * inset), round(h / rows * inset)
+                cell = im.crop((c * w // cols + mx, r * h // rows + my, (c + 1) * w // cols - mx, (r + 1) * h // rows - my))
+                print(f'  注意：第 {r + 1} 列第 {c + 1} 格找不到獨立圖形，改照格線切')
+                out.append(cell.crop(content_box(cell)))
+                continue
+            mask = Image.new('L', (sw, sh), 0)
+            mp = mask.load()
+            for y in range(sh):
+                row = label[y]
+                for x in range(sw):
+                    if row[x] in keep:
+                        mp[x, y] = 255
+            # 稍微外擴再放大回原尺寸，邊緣的半透明像素才不會被吃掉
+            mask = mask.filter(ImageFilter.MaxFilter(5)).resize((w, h), Image.BILINEAR)
+            piece = im.copy()
+            piece.putalpha(ImageChops.darker(alpha, mask))
+            out.append(piece.crop(content_box(piece)))
     return out
-
 
 def same_canvas(images, size):
     # 把同一道具的各狀態放到同樣大小的正方形畫布（水平置中、貼底），切換狀態時大小才一致

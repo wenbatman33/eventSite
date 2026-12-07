@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>VIP 规则 · 皇家紫晶宫殿</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 8.25;
+				--btn-ratio: 2.96;
+				--btn2-ratio: 2.91;
+				--footer-ratio: 2.77;
+				--base: #1a0838;
+				--ink: #ffffff;
+				--soft: rgba(238, 226, 255, 0.86);
+				--accent: #ffd98a;
+				--glow: rgba(214, 130, 255, 0.55);
+				--panel-a: rgba(78, 32, 140, 0.84);
+				--panel-b: rgba(30, 10, 66, 0.94);
+				--sticky: #2b1160;
+				--panel-line: rgba(255, 217, 138, 0.62);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(255, 255, 255, 0.05);
+				--tile: rgba(255, 255, 255, 0.07);
+				--tile-line: rgba(255, 217, 138, 0.24);
+				--tile-today: rgba(255, 217, 138, 0.2);
+				--plaque-ink: #ffe7a8;
+				--plaque-shadow: 0 2px 0 #2a0b55, 0 0 12px rgba(255, 200, 90, 0.5);
+				--cta-ink: #4a2a05;
+				--cta-shadow: 0 1px 0 rgba(255, 244, 200, 0.8);
+				--cta2-ink: #ffffff;
+				--cta2-shadow: 0 2px 0 rgba(40, 8, 80, 0.9);
+				--img-bg: url(img/v2/bg.jpg);
+				--img-bg-h5: url(img/v2/bg-h5.jpg);
+				--img-plaque: url(img/v2/plaque.png);
+				--img-btn: url(img/v2/btn.png);
+				--img-btn2: url(img/v2/btn2.png);
+				--img-footer: url(img/v2/footer.png);
+				--img-coin: url(img/v2/fx/coin-1.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="layout-center">
+		<div class="page">
+			<header class="hero hero--flip">
+				<div class="hero__text">
+					<h1 class="sr-only">新利VIP俱乐部 超级豪华大礼</h1>
+					<span class="hero__title shine" style="--mask: url(img/v2/title.png)"><img src="img/v2/title.png" alt="VIP俱乐部" /></span>
+					<img class="hero__prize" src="img/v2/prize.png" alt="超级豪华大礼" />
+				</div>
+				<img class="hero__art" src="img/v2/cast.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 等級探索器 -->
+				<section class="panel explorer">
+					<h2 class="plaque">VIP晋级条件&amp;专属礼金</h2>
+					<p class="hint">点击徽章或左右滑动，查看每个等级的专属礼遇</p>
+					<div class="rail" data-rail></div>
+
+					<div class="stage">
+						<div class="stage__left">
+							<div class="stage__row">
+								<button class="nav" data-prev aria-label="上一级">‹</button>
+								<div class="stage__badge" data-stage-badge></div>
+								<button class="nav" data-next aria-label="下一级">›</button>
+							</div>
+							<p class="stage__name num" data-name>VIP 0</p>
+							<p class="stage__state" data-state></p>
+						</div>
+
+						<div class="card">
+							<div class="group">
+								<h3 class="group__title">晋级条件</h3>
+								<div class="stats">
+									<div class="stat">
+										<div>
+											<p class="stat__label">累计有效投注额</p>
+											<p class="stat__value num" data-k="need"></p>
+										</div>
+									</div>
+									<div class="stat">
+										<div>
+											<p class="stat__label">保级有效投注额</p>
+											<p class="stat__value num" data-k="keep"></p>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="group">
+								<h3 class="group__title">专属礼金</h3>
+								<div class="stats">
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-upgrade.png" alt="" /><img class="stat__lock" src="img/v2/lock.png" alt="" /></div>
+										<div>
+											<p class="stat__label">VIP晋级礼金</p>
+											<p class="stat__value num" data-k="upgrade"></p>
+										</div>
+									</div>
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-anniv.png" alt="" /><img class="stat__lock" src="img/v2/lock.png" alt="" /></div>
+										<div>
+											<p class="stat__label">VIP周年礼金</p>
+											<p class="stat__value num" data-k="anniv"></p>
+										</div>
+									</div>
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-month.png" alt="" /><img class="stat__lock" src="img/v2/lock.png" alt="" /></div>
+										<div>
+											<p class="stat__label">VIP月度礼金</p>
+											<p class="stat__value num" data-k="month"></p>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="group">
+								<h3 class="group__title">返水比例</h3>
+								<div class="rebates">
+									<div class="rebate">彩票<span class="rebate__bar"><i></i></span><b class="num" data-k="lottery"></b></div>
+									<div class="rebate">体育<span class="rebate__bar"><i></i></span><b class="num" data-k="sport"></b></div>
+									<div class="rebate">电竞<span class="rebate__bar"><i></i></span><b class="num" data-k="esport"></b></div>
+									<div class="rebate">老虎机<span class="rebate__bar"><i></i></span><b class="num" data-k="slot"></b></div>
+								</div>
+							</div>
+
+							<div class="group">
+								<h3 class="group__title">提款特权</h3>
+								<div class="stats">
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-withdraw.png" alt="" /></div>
+										<div>
+											<p class="stat__label">单日提款额度上限</p>
+											<p class="stat__value num" data-k="wdAmount"></p>
+										</div>
+									</div>
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-rebate.png" alt="" /></div>
+										<div>
+											<p class="stat__label">单日提款次数上限</p>
+											<p class="stat__value num" data-k="wdTimes"></p>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="group">
+								<h3 class="group__title">尊享服务</h3>
+								<div class="stats">
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-birthday.png" alt="" /><img class="stat__lock" src="img/v2/lock.png" alt="" /></div>
+										<div>
+											<p class="stat__label">专属生日好礼</p>
+											<p class="stat__value num" data-k="birthday"></p>
+										</div>
+									</div>
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-butler.png" alt="" /><img class="stat__lock" src="img/v2/lock.png" alt="" /></div>
+										<div>
+											<p class="stat__label">私人客服管家</p>
+											<p class="stat__value" data-k="butler"></p>
+										</div>
+									</div>
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-domain.png" alt="" /><img class="stat__lock" src="img/v2/lock.png" alt="" /></div>
+										<div>
+											<p class="stat__label">私人订制域名</p>
+											<p class="stat__value" data-k="domain"></p>
+										</div>
+									</div>
+									<div class="stat">
+										<div class="stat__icon"><img src="img/v2/icon-invite.png" alt="" /><img class="stat__lock" src="img/v2/lock.png" alt="" /></div>
+										<div>
+											<p class="stat__label">新利品牌特邀</p>
+											<p class="stat__value" data-k="invite"></p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 升級試算 -->
+				<section class="panel calc">
+					<h2 class="plaque">升级试算</h2>
+					<p class="hint">拖动金币，专属接待为您试算可以到达哪个等级</p>
+					<div class="calc__body">
+						<div class="calc__badge num" data-calc-badge></div>
+						<img class="calc__host" src="img/v2/host.png" alt="" />
+						<div class="calc__main">
+							<p class="calc__label">累计有效投注额</p>
+							<p class="calc__amount num" data-amount></p>
+							<input class="range" type="range" min="0" max="1000" step="1" value="0" data-range aria-label="累计有效投注额" />
+							<ul class="ticks num" data-ticks aria-hidden="true"></ul>
+							<p class="calc__msg" data-calc-msg></p>
+							<div class="actions">
+								<button class="cta" data-calc-go>查看礼遇</button>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 完整對照表 -->
+				<section class="panel table-panel">
+					<h2 class="plaque">等级礼遇总览</h2>
+					<p class="hint">点击任一等级，可在上方查看详细礼遇</p>
+					<p class="table-hint">← 左右滑动查看全部等级 →</p>
+					<div class="table-wrap">
+						<table class="vt num" data-table></table>
+					</div>
+				</section>
+
+				<!-- 活動細則（示意文案，正式版由 API 提供） -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">活动细则</h2>
+					<ol class="terms">
+						<li>会员累计有效投注额达到对应等级的晋级标准后，系统将自动晋升等级，并发放对应的 VIP 晋级礼金，每个等级的晋级礼金仅可领取一次。</li>
+						<li>会员在每个保级周期内的有效投注额须达到当前等级的保级标准，未达标者将自动降一级，降级后对应的礼遇随之调整。</li>
+						<li>VIP 周年礼金于会员注册满周年当月发放，VIP 月度礼金于每月固定日期发放，以发放当时的 VIP 等级为准。</li>
+						<li>各类返水比例依会员当前 VIP 等级计算，返水每日结算并自动派发至会员账户。</li>
+						<li>专属生日好礼需于生日当月联系在线客服申请，并完成账户实名认证后发放。</li>
+						<li>所有礼金须完成对应的流水要求后方可申请提款；若发现任何以不正当方式套取优惠的行为，本平台有权取消其资格并收回已发放的礼金。</li>
+						<li>本平台保留对本活动的修改、暂停及最终解释权。</li>
+					</ol>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意：我的等级</span>
+			<button data-my="0">VIP0</button>
+			<button data-my="3">VIP3</button>
+			<button data-my="7">VIP7</button>
+			<button data-my="10">VIP10</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = { img: 'img/v2', badges: [[50, 47.9, 71.2], [50, 47.3, 55.0], [50, 46.7, 52.5], [50, 47.3, 47.5], [50, 47.3, 57.5], [50, 50.8, 51.2], [50, 49.2, 48.8], [50, 51.7, 48.8], [50, 51.7, 50.0], [50, 51.7, 48.8], [50, 52.3, 45.0]] };
+		</script>
+		<script src="assets/glow.js"></script>
+		<script src="assets/vip.js"></script>
+	</body>
+</html>

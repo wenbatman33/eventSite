@@ -1,0 +1,141 @@
+{
+	"common": "Polished commercial iGaming / casino VIP club promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, luxurious and exciting mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No people, no faces, no hands. No watermark, no signature, no extra text.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"prompt": "Wide landscape background plate for a VIP club membership web page. {bg} The lower half is calm, dark, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"prompt": "Tall portrait background plate for the mobile version of a VIP club membership page. {bg} From the middle downward it becomes calm, dark, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "Game logo lettering of the text「VIP俱乐部」on one horizontal line. It must contain exactly the three Latin capital letters V I P followed by exactly these three Simplified Chinese characters in this order, each written correctly with standard strokes: 俱 乐 部. {title} Nothing else in the image: no subtitle, no other words, no objects. The lettering fills about 88% of the width, centred."
+		},
+		{
+			"id": "prize",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "A single horizontal banner label carrying the Simplified Chinese text「超级豪华大礼」on one line. It must contain exactly these six characters in this order, each written correctly with standard strokes: 超 级 豪 华 大 礼. {prize} Nothing else. The banner is centred and fills about 85% of the width."
+		},
+		{
+			"id": "hero",
+			"size": "1024x1024",
+			"transparent": true,
+			"prompt": "Key visual illustration for a VIP club membership promotion, one compact luxurious composition, centred, filling about 85% of the canvas. {hero} No text and no readable letters anywhere."
+		},
+		{
+			"id": "badges",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "Twelve separate game UI sprites arranged in a strict grid of 4 columns and 3 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all seen straight from the front at the same scale. The first eleven are VIP rank medal badges that get progressively more precious and more ornate from first to last, read left to right, top to bottom. Every medal has a smooth round centre disc that is completely empty (reserved for a number): absolutely no digits, no letters, no symbols on any medal. {badge_shape} Row 1: (1) plain dull bronze medal with no ornaments; (2) bronze medal with one small pair of wings; (3) polished bronze medal with wings and a small red ribbon; (4) rich bronze medal with larger red-enamel wings. Row 2: (5) silver medal with small blue-enamel wings; (6) silver medal with wider blue wings and one small star on top; (7) bright silver medal with layered blue wings and a small blue gem on top; (8) gold medal with purple-enamel wings and a small crown on top. Row 3: (9) gold medal with larger wings, a crown and two gems; (10) radiant gold medal with grand layered wings, a jewelled crown and laurel leaves; (11) the ultimate medal of platinum and gold set with diamonds, the grandest wings, a big jewelled crown and a sunburst behind it; (12) not a medal: a single small golden padlock icon, closed."
+		},
+		{
+			"id": "icons",
+			"size": "1024x1024",
+			"transparent": true,
+			"prompt": "Nine separate game UI icons arranged in a strict 3x3 grid, each icon fully inside the centre of its own cell with clear empty gaps between icons and from the edges, never touching, same scale and same three-quarter viewing angle, chunky readable shapes. {icon_style} Row 1: (1) a gift box with an upward arrow badge; (2) an anniversary trophy ribbon rosette with a laurel wreath; (3) a wall calendar page with a gold coin on it. Row 2: (4) a stack of gold coins circled by a curved return arrow; (5) a leather wallet with a bank card and banknotes sticking out; (6) a birthday cake with one candle and a small gift beside it. Row 3: (7) a customer-service headset resting on a silver service bell; (8) a globe with a luxury name tag hanging on it; (9) a sealed luxury invitation envelope with a wax seal and a golden ticket. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "One blank horizontal section-heading plaque for a VIP club page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a VIP club web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		},
+		{
+			"id": "cast",
+			"size": "1536x1024",
+			"transparent": true,
+			"people": true,
+			"prompt": "Key visual character group illustration for a VIP club promotion: four glamorous, attractive, confident adult characters posing together as one compact group, centred, filling about 90% of the canvas, shown from about the knees up, all looking toward the viewer with charming smiles. {cast} High-end mobile game character key art quality: beautifully painted faces with clear eyes, elegant natural poses, detailed fabric and jewellery, flattering rim lighting. Tasteful and classy evening styling. No text and no readable letters anywhere."
+		},
+		{
+			"id": "host",
+			"size": "1024x1536",
+			"transparent": true,
+			"people": true,
+			"prompt": "One single full-body character illustration, standing, centred, filling about 90% of the canvas height, facing the viewer with a warm welcoming smile and one hand making a graceful presenting gesture to the side. {host} High-end mobile game character key art quality: beautifully painted face with clear eyes, elegant natural pose, detailed fabric, flattering rim lighting. Tasteful and classy. Only this one character, nothing else in the image, no text."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "黑金私人會所",
+			"style": "Palette: deep black and espresso brown, warm polished gold, champagne, small burgundy-red velvet accents. Exclusive private members' club mood.",
+			"bg": "The interior of an opulent private club lounge with no people: dark panelled walls with gold mouldings, a grand crystal chandelier glowing at the top centre, heavy burgundy velvet curtains at the two top corners, warm spot lights; below it fades into near-black.",
+			"title": "Thick heavy elegant custom display lettering, polished gold faces with bright highlights, fine bevelled edges, a short dark bronze extrusion below, two or three small sparkle glints.",
+			"prize": "A burgundy velvet ribbon banner with gold trim and folded ends; the characters are bold polished gold lettering.",
+			"hero": "A tufted leather club armchair beside a small gilded table holding a champagne bottle in an ice bucket and two crystal glasses, a golden crown on a velvet cushion, a black-and-gold gift box, stacks of gold chips and coins, warm golden sparkles.",
+			"badge_shape": "All medals share a pentagonal shield-like silhouette.",
+			"icon_style": "Icons are rendered in polished gold and black with small burgundy accents.",
+			"plaque": "A black lacquer banner bar with a polished gold bevelled border, slightly pointed ends and a small gold crown ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy black button face with a polished gold bevelled rim.",
+			"footer": "A luxurious still life on a dark marble surface: champagne bottles and crystal glasses, black-and-gold gift boxes, a golden crown, stacks of casino chips, plain gold coins and gold bars, a cigar box, burgundy velvet drapery at both sides.",
+			"fx_a": "a plain shiny gold coin with a simple embossed crown, no characters.",
+			"fx_b": "one black-and-gold casino chip, one gold confetti streamer, one burgundy confetti streamer, one four-point gold sparkle star.",
+			"cast": "A suave man in a black tuxedo with a bow tie adjusting his cuff, a woman in a deep burgundy evening gown holding a champagne flute, a cool man in a dark suit and sunglasses, and a woman in a gold sequin cocktail dress; two of them are seated on the arms of a tufted leather sofa, with champagne and gold chips on a small table in front.",
+			"host": "An elegant VIP club hostess with dark hair in a neat updo, wearing a fitted black blazer with gold trim over a burgundy dress, holding a small gold tray with a black membership card on it."
+		},
+		"v2": {
+			"name": "皇家紫晶宮殿",
+			"style": "Palette: royal purple and deep violet, magenta glow, polished gold, sparkling white crystal. Regal fairy-tale palace mood.",
+			"bg": "A grand royal palace hall with no people: tall purple marble columns with gold capitals at both sides, a sweeping staircase with a purple carpet rising toward a glowing arched window at the top centre, floating crystal lights; below it fades into deep violet.",
+			"title": "Thick heavy regal custom display lettering, polished gold faces with a soft violet reflection, jewelled bevelled edges, a short deep purple extrusion below, two or three small crystal sparkles.",
+			"prize": "A royal purple silk ribbon banner with gold fringe and scrolled ends; the characters are bold polished gold lettering.",
+			"hero": "A golden royal throne with purple velvet upholstery, a jewelled crown and sceptre resting on its seat, an open jewellery chest of amethyst crystals and gold coins beside it, purple gift boxes with gold bows, sparkling crystals floating around.",
+			"badge_shape": "All medals share a round rosette silhouette with a pointed lower tip.",
+			"icon_style": "Icons are rendered in polished gold and royal purple with amethyst crystal accents.",
+			"plaque": "A royal purple banner bar with a polished gold bevelled border, slightly pointed ends and a small amethyst gem ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy royal purple button face with a polished gold bevelled rim.",
+			"footer": "A royal treasury arrangement on purple carpet: jewelled crowns, a sceptre, amethyst crystal clusters, open jewellery chests, purple gift boxes with gold bows, golden goblets, plain gold coins, purple velvet cushions with gold tassels at both sides.",
+			"fx_a": "a plain shiny gold coin with a simple embossed fleur-de-lis, no characters.",
+			"fx_b": "one cut amethyst crystal, one cut clear diamond, one small gold crown, one purple confetti streamer.",
+			"cast": "A royal masquerade ball: a handsome man in a purple-and-gold formal coat holding an ornate mask, a woman in a flowing violet ball gown wearing a crystal tiara, a woman in a white-and-gold gown with amethyst jewellery raising a goblet, and a dashing man in a dark velvet suit with a gold sash; amethyst crystals and gold confetti around them.",
+			"host": "A graceful royal court lady with long wavy hair and a small crystal tiara, wearing a violet-and-gold gown, holding a purple velvet cushion with a golden crown on it."
+		},
+		"v3": {
+			"name": "蔚藍雲端頭等艙",
+			"style": "Palette: deep navy and midnight blue, bright sky blue, platinum silver, polished gold accents. First-class private jet and sky lounge mood.",
+			"bg": "A breathtaking night sky above a sea of clouds with no people: a sleek private jet silhouette flying near the top right, a glowing city skyline of towers far below at the horizon near the top third, soft blue searchlight beams, stars; below it fades into deep navy.",
+			"title": "Thick heavy sleek modern custom display lettering, brushed platinum faces with a bright sky-blue reflection, thin polished gold outline, a short deep navy extrusion below, two or three small sparkle glints.",
+			"prize": "A sleek navy boarding-pass style banner with platinum trim and a gold wing emblem at each end; the characters are bold polished gold lettering.",
+			"hero": "A sleek white-and-navy private jet angled upward over clouds, a luxury navy suitcase with gold fittings, a blank black-and-gold membership card, a first-class champagne glass, a gold wing pin, gold coins trailing behind like a comet.",
+			"badge_shape": "All medals share a round aviation-wing pin silhouette.",
+			"icon_style": "Icons are rendered in platinum silver and navy blue with gold accents.",
+			"plaque": "A deep navy banner bar with a brushed platinum bevelled border, slightly pointed ends and a small gold wing ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy sky-blue button face with a brushed platinum bevelled rim.",
+			"footer": "A sea of soft night clouds with a first-class travel arrangement resting on it: luxury navy suitcases with gold fittings, a model private jet, a champagne bottle and glasses, blank black membership cards, a captain's hat, a gold wing pin, plain gold coins.",
+			"fx_a": "a plain shiny gold coin with a simple embossed wing, no characters.",
+			"fx_b": "one small paper plane in platinum silver, one cut blue diamond, one four-point silver sparkle star, one sky-blue confetti streamer.",
+			"cast": "A jet-set first-class crew and travellers: a confident airline captain in a navy uniform with gold stripes holding his cap, a flight attendant in a navy-and-gold uniform with a neck scarf, a stylish man in a white suit with a navy suitcase, and a chic woman in a sky-blue dress with sunglasses pushed up on her head; clouds and a private jet tail behind them.",
+			"host": "A friendly first-class flight attendant with her hair in a sleek bun, wearing a navy uniform with gold buttons and a sky-blue neck scarf, holding a blank boarding pass."
+		}
+	}
+}
