@@ -1,0 +1,61 @@
+{
+	"style": "Art direction: polished commercial iGaming / casino promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable metallic materials and controlled lighting. Palette: deep royal purple, warm polished gold, accents of lucky red. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text.",
+	"items": [
+		{
+			"id": "bg",
+			"file": "bg.png",
+			"transparent": false,
+			"size": "1536x1024",
+			"prompt": "Wide landscape background plate for a lucky-wheel promotion web page. Deep violet to indigo stage, soft spotlight rays fanning out from the upper centre, gentle bokeh light dots, a few gold confetti ribbons drifting near the two top corners only. The lower half is darker, calm and uncluttered so that white body text stays readable on top of it. Absolutely no text, no letters, no wheel, no coins, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"file": "bg-h5.png",
+			"transparent": false,
+			"size": "1024x1536",
+			"prompt": "Tall portrait background plate for the mobile version of a lucky-wheel promotion page. Deep violet to indigo stage, soft spotlight rays fanning out from the upper centre, gentle bokeh light dots, a few gold confetti ribbons near the two top corners only. From the middle downward it becomes darker, calm and uncluttered so that white body text stays readable. Absolutely no text, no letters, no wheel, no coins, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"file": "title.png",
+			"transparent": true,
+			"size": "1536x1024",
+			"prompt": "Game logo lettering of the Simplified Chinese text「幸运大转盘」on one horizontal line. It must contain exactly these five characters in this order, each written correctly with standard strokes: 幸 运 大 转 盘. Thick heavy custom display lettering, 3D bevelled polished gold faces with warm highlights, deep maroon-purple outline and short extrusion below, very slight upward arc, two or three small star sparkles. Nothing else in the image: no subtitle, no English, no wheel, no coins. The lettering fills about 90% of the width, centred."
+		},
+		{
+			"id": "prize",
+			"file": "prize.png",
+			"transparent": true,
+			"size": "1536x1024",
+			"prompt": "A single horizontal lucky-red ribbon banner with gold trim and folded swallow-tail ends, carrying the Simplified Chinese text「最高奖金 1888」on one line. The four characters 最高奖金 are cream-white bold lettering; the digits 1888 are noticeably larger, bold, polished gold with a dark outline. Exactly this text, written correctly, nothing else. The ribbon is centred and fills about 85% of the width."
+		},
+		{
+			"id": "wheel",
+			"file": "wheel.png",
+			"transparent": true,
+			"size": "1024x1024",
+			"prompt": "Top-down, perfectly front-facing, perfectly circular prize wheel FRAME with NO numbers and NO text. Thick ornate polished gold outer ring with 24 evenly spaced round warm-white glowing light bulbs set into it, and a thin darker gold inner bevel. Everything inside the ring is one completely flat, empty, uniform deep royal purple disc: no sector lines, no segments, no pattern, no numbers, no centre hub, no button, no pointer, no arrow, no stand. The wheel is centred and nearly fills the square canvas with a small even margin."
+		},
+		{
+			"id": "go",
+			"file": "go.png",
+			"transparent": true,
+			"size": "1024x1024",
+			"prompt": "Top-down front-facing centre hub button for a prize wheel, shaped like a round button with a short triangular pointer tip rising from its top edge and pointing straight up (a rounded map-pin silhouette pointing up). Glossy lucky-red dome with a polished gold bevelled rim, the pointer tip is gold. In the middle of the dome the bold capital letters GO in cream-gold with a dark red outline. Exactly the two letters G and O, nothing else. Centred, fills about 80% of the canvas height."
+		},
+		{
+			"id": "coins",
+			"file": "coins.png",
+			"transparent": true,
+			"size": "1536x1024",
+			"prompt": "A wide heap of shiny gold coins piled along the bottom edge, spanning the full width of the image from the left edge to the right edge, with an uneven mound silhouette that is taller near the left and right sides and lower in the middle. A few coins are embossed with the ¥ symbol; mixed in are two or three gold yuanbao ingots and two red envelopes. The upper half of the image is completely empty. The heap is cut off flat by the bottom edge of the image."
+		},
+		{
+			"id": "side-left",
+			"file": "side-left.png",
+			"transparent": true,
+			"size": "1024x1024",
+			"prompt": "A small decorative cluster for the corner of a promotion page: an open lucky-red gift box with gold ribbon, gold coins bursting upward out of it, one red envelope and a few sparkles. Compact composition, centred, no text."
+		}
+	]
+}

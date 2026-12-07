@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>活動頁改版 · 設計稿總覽</title>
+		<style>
+			/* 活動頁改版總覽：之後每個活動新增一個 <section class="event"> 即可 */
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			body {
+				font-family: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+				background: #f4f2ee;
+				color: #1d1b18;
+				line-height: 1.6;
+				padding: 48px 20px 80px;
+			}
+			.wrap {
+				width: min(1040px, 100%);
+				margin-inline: auto;
+			}
+			h1 {
+				font-size: 32px;
+				font-weight: 800;
+			}
+			.lead {
+				margin-top: 6px;
+				color: #6f6a62;
+			}
+			.event {
+				margin-top: 40px;
+			}
+			.event h2 {
+				font-size: 20px;
+			}
+			.event h2 code {
+				margin-right: 8px;
+				padding: 2px 8px;
+				border-radius: 6px;
+				background: #1d1b18;
+				color: #fff;
+				font-size: 14px;
+			}
+			.event > p {
+				color: #6f6a62;
+				font-size: 14px;
+			}
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+				gap: 16px;
+				margin-top: 16px;
+			}
+			.card {
+				display: block;
+				overflow: hidden;
+				border-radius: 16px;
+				background: #fff;
+				color: inherit;
+				text-decoration: none;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+				transition: transform 0.15s, box-shadow 0.15s;
+			}
+			.card:hover {
+				transform: translateY(-3px);
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+			}
+			.swatch {
+				height: 120px;
+				display: grid;
+				place-items: center;
+				font-size: 26px;
+				font-weight: 900;
+				letter-spacing: 0.08em;
+			}
+			.card div:last-child {
+				padding: 16px 18px 18px;
+			}
+			.card h3 {
+				font-size: 17px;
+			}
+			.card p {
+				margin-top: 4px;
+				font-size: 14px;
+				color: #6f6a62;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<h1>活動頁改版 · 設計稿總覽</h1>
+			<p class="lead">每個活動一個資料夾，內含數個靜態方案供挑選。頁面右下角可切換示意狀態。</p>
+
+			<section class="event">
+				<h2><code>event0061</code>每日轉盤（幸運大轉盤）</h2>
+				<p>原頁：/event/event0061　·　三個版本內容與功能相同，素材皆為生成圖，含桌機與手機 RWD</p>
+				<div class="cards">
+					<a class="card" href="event0061/index.html">
+						<div class="swatch" style="background: #2a0d52 url(event0061/img/title.png) center / 80% auto no-repeat"></div>
+						<div>
+							<h3>版本 1 · 紫金舞台</h3>
+							<p>紫色舞台配金色，左轉盤右說明。</p>
+						</div>
+					</a>
+					<a class="card" href="event0061/v2-red.html">
+						<div class="swatch" style="background: #7a0c12 url(event0061/img/v2/title.png) center / 80% auto no-repeat"></div>
+						<div>
+							<h3>版本 2 · 紅金喜慶</h3>
+							<p>大紅配金、燈籠祥雲，轉盤置中在上，說明區並排在下。</p>
+						</div>
+					</a>
+					<a class="card" href="event0061/v3-black.html">
+						<div class="swatch" style="background: #0d0d10 url(event0061/img/v3/title.png) center / 80% auto no-repeat"></div>
+						<div>
+							<h3>版本 3 · 黑金尊爵</h3>
+							<p>黑金配祖母綠的精品感，說明在左、轉盤在右。</p>
+						</div>
+					</a>
+				</div>
+			</section>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>每日转盘 · {{NAME}}</title>
+		<link rel="stylesheet" href="assets/wheel.css" />
+		<link rel="stylesheet" href="page.css" />
+		<style>
+			/* 主題：{{NAME}} */
+			:root {
+{{VARS}}
+			}
+		</style>
+	</head>
+	<body data-state="available" class="{{LAYOUT}}">
+		<div class="page">
+			<header class="hero">
+				<h1 class="sr-only">幸运大转盘 · 每日签到转现金，最高奖金 1888</h1>
+				<img class="hero__title" src="{{IMG}}/title.png" alt="" />
+				<img class="hero__prize" src="{{IMG}}/prize.png" alt="" />
+			</header>
+
+			<main class="content">
+				<div class="play">
+					<div class="wheel">
+						<div class="wheel__disc"><canvas data-wheel aria-label="奖项转盘：8、18、38、58、88、888、1888 元"></canvas></div>
+						<button class="wheel__go" data-spin aria-label="开始抽奖">GO</button>
+					</div>
+
+					<p class="status" data-when="available">今日还有<b class="num">1</b>次抽奖机会</p>
+					<p class="status" data-when="used">今日已抽奖，距离刷新<b class="num" data-countdown>00:00:00</b></p>
+					<p class="status" data-when="locked">完成手机及银行卡绑定后即可参加</p>
+
+					<button class="cta" data-spin data-when="available">立即抽奖</button>
+					<button class="cta cta--off" data-spin data-when="used">明日再来</button>
+					<button class="cta cta--off" data-spin data-when="locked">尚未符合资格</button>
+
+					<button class="wallet" data-fake-link data-to="现金券">查看我的现金券</button>
+				</div>
+
+				<div class="info">
+					<section class="panel">
+						<h2 class="plaque">参加资格</h2>
+						<ul class="reqs">
+							<li class="req" data-req="days">
+								<img src="{{IMG}}/icon-calendar.png" alt="" />注册满 7 日
+								<span class="req__ok">已达成</span>
+							</li>
+							<li class="req" data-req="phone">
+								<img src="{{IMG}}/icon-phone.png" alt="" />手机绑定
+								<span class="req__ok">已完成</span>
+								<button class="req__btn" data-to="绑定手机号">去绑定</button>
+							</li>
+							<li class="req" data-req="bank">
+								<img src="{{IMG}}/icon-bank.png" alt="" />银行卡绑定
+								<span class="req__ok">已完成</span>
+								<button class="req__btn" data-to="绑定银行卡">去绑定</button>
+							</li>
+						</ul>
+					</section>
+					<section class="panel">
+						<h2 class="plaque">活动玩法</h2>
+						<div class="steps">
+							<div class="step"><img src="{{IMG}}/icon-checkin.png" alt="" /><span><small>STEP</small>每日登入</span></div>
+							<i class="steps__arrow"></i>
+							<div class="step"><img src="{{IMG}}/icon-wheel.png" alt="" /><span><small>STEP</small>转动转盘</span></div>
+							<i class="steps__arrow"></i>
+							<div class="step"><img src="{{IMG}}/icon-voucher.png" alt="" /><span><small>STEP</small>领取现金券</span></div>
+						</div>
+						<p>活动期间，会员每日登入即可获得一次抽奖机会，<br />每人每日最多一次，最高可获 <b class="num">1888</b> 元。</p>
+					</section>
+				</div>
+
+				<div class="more">
+					<section class="panel">
+						<h2 class="plaque">我的中奖记录</h2>
+						<ul class="log" data-log></ul>
+					</section>
+					<section class="panel">
+						<h2 class="plaque">活动条款</h2>
+						<ol class="terms">
+							<li>会员可通过登入获得抽奖次数，每日最多一次。</li>
+							<li>活动奖励将于每日 0 点刷新，未领取视同自愿放弃不补发。</li>
+							<li>老虎机 10 倍流水可转至中心钱包，提领上限等同当笔活动赠金。</li>
+							<li>奖励有效日期皆为领取后 7 天内使用完毕，若未使用完毕视为自动放弃不补发。</li>
+							<li>活动奖励转存至中心钱包后，用户需有存款纪录，并完成存款面额的一倍流水，才可进行提款。</li>
+							<li>任何玩家、团体、组织以不诚实的方式参与活动，包括对赌、对冲、同装置多账号、软件下注、刷水、合谋套利等，一经核实将自动取消获奖资格，并不事先作任何通知。</li>
+							<li>为避免文字的理解差异，新利将保留该优惠活动的最终解释权。</li>
+						</ol>
+					</section>
+				</div>
+			</main>
+
+			<footer class="footer">
+			</footer>
+		</div>
+
+		<div class="modal" data-modal hidden>
+			<div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<p class="modal__title" id="modal-title">恭喜获得</p>
+				<p class="modal__amount num">¥<span data-modal-amount>0</span></p>
+				<p class="modal__note">奖励已存入现金券，请于 7 天内使用</p>
+				<button class="modal__btn" data-modal-close>知道了</button>
+			</div>
+		</div>
+
+		<script>
+			window.WHEEL_THEME = {{WHEEL}};
+		</script>
+		<script src="assets/wheel.js"></script>
+		<script src="assets/fall.js"></script>
+	</body>
+</html>

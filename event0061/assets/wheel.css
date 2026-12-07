@@ -1,0 +1,291 @@
+/* event0061 每日轉盤 — 三個方案共用的結構樣式（配色由各方案用 CSS 變數覆寫） */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+}
+body {
+	font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	border: 0;
+	background: none;
+}
+ul,
+ol {
+	list-style: none;
+	padding: 0;
+}
+.num {
+	font-family: 'DIN Alternate', 'Bahnschrift', 'Avenir Next Condensed', 'Arial Narrow', sans-serif;
+	font-variant-numeric: tabular-nums;
+}
+
+/* 依狀態顯示：data-when="available used locked" */
+body[data-state='available'] [data-when]:not([data-when~='available']),
+body[data-state='used'] [data-when]:not([data-when~='used']),
+body[data-state='locked'] [data-when]:not([data-when~='locked']) {
+	display: none !important;
+}
+
+/* 轉盤 */
+.wheel {
+	position: relative;
+	width: min(100%, var(--wheel-size, 420px));
+	aspect-ratio: 1;
+	margin-inline: auto;
+	border-radius: 50%;
+	background: var(--rim);
+	box-shadow: var(--rim-shadow);
+	container-type: inline-size;
+}
+.wheel__disc {
+	position: absolute;
+	inset: 7.5%;
+	border-radius: 50%;
+	overflow: hidden;
+	box-shadow: 0 0 0 3px var(--disc-ring, rgba(0, 0, 0, 0.35));
+	transition: filter 0.4s;
+}
+.wheel__disc canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	will-change: transform;
+}
+.wheel__disc::after {
+	/* 盤面高光 */
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.22), transparent 55%);
+	pointer-events: none;
+}
+body:not([data-state='available']) .wheel__disc {
+	filter: grayscale(0.9) brightness(0.7);
+}
+.wheel__bulbs {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.wheel__bulbs i {
+	position: absolute;
+	inset: 0;
+	transform: rotate(var(--a));
+}
+.wheel__bulbs i::before {
+	content: '';
+	position: absolute;
+	top: 2.2%;
+	left: 50%;
+	width: 2.8%;
+	aspect-ratio: 1;
+	translate: -50% 0;
+	border-radius: 50%;
+	background: var(--bulb);
+	box-shadow: 0 0 10px var(--bulb);
+	animation: bulb-blink 1.2s steps(1) infinite;
+}
+.wheel__bulbs i:nth-child(even)::before {
+	animation-delay: 0.6s;
+}
+@keyframes bulb-blink {
+	50% {
+		background: var(--bulb-off);
+		box-shadow: none;
+	}
+}
+.wheel__pointer {
+	position: absolute;
+	top: -2.5%;
+	left: 50%;
+	z-index: 3;
+	width: 11%;
+	aspect-ratio: 3 / 4;
+	translate: -50% 0;
+	background: var(--pointer);
+	clip-path: polygon(50% 100%, 0 32%, 10% 8%, 50% 0, 90% 8%, 100% 32%);
+}
+.wheel__go {
+	position: absolute;
+	inset: 36.5%;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--hub);
+	color: var(--hub-fg);
+	box-shadow: var(--hub-shadow);
+	font-weight: 900;
+	font-size: 9cqw;
+	line-height: 1.1;
+	letter-spacing: 0.02em;
+	transition: transform 0.15s;
+}
+.wheel__go:hover {
+	transform: scale(1.05);
+}
+.wheel__go:active {
+	transform: scale(0.96);
+}
+.wheel__go:focus-visible,
+.cta:focus-visible,
+.req__btn:focus-visible,
+.modal__btn:focus-visible {
+	outline: 3px solid var(--focus, #fff);
+	outline-offset: 3px;
+}
+.wheel__go span[data-when~='used'],
+.wheel__go span[data-when~='locked'] {
+	font-size: 4.6cqw;
+	font-weight: 700;
+}
+body:not([data-state='available']) .wheel__go {
+	background: var(--hub-off, #4a4a55);
+	color: var(--hub-off-fg, #d0d0d8);
+	box-shadow: none;
+}
+body.is-spinning .wheel__go {
+	pointer-events: none;
+}
+
+/* 資格清單：未完成才顯示綁定按鈕 */
+.req:not(.todo) .req__btn {
+	display: none;
+}
+
+/* 中獎彈窗 */
+.modal {
+	position: fixed;
+	inset: 0;
+	z-index: 60;
+	display: grid;
+	place-items: center;
+	padding: 20px;
+	background: rgba(0, 0, 0, 0.7);
+	backdrop-filter: blur(6px);
+}
+.modal[hidden] {
+	display: none;
+}
+.modal__card {
+	width: min(360px, 100%);
+	padding: 36px 24px 24px;
+	border-radius: var(--modal-radius, 20px);
+	background: var(--modal-bg);
+	color: var(--modal-fg);
+	border: var(--modal-border, 0);
+	box-shadow: var(--modal-shadow, 0 30px 80px rgba(0, 0, 0, 0.5));
+	text-align: center;
+	animation: modal-pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes modal-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.8);
+	}
+}
+.modal__title {
+	font-size: 18px;
+	font-weight: 600;
+	opacity: 0.85;
+}
+.modal__amount {
+	margin: 8px 0 4px;
+	font-size: 72px;
+	font-weight: 900;
+	line-height: 1.1;
+	color: var(--modal-accent);
+}
+.modal__note {
+	font-size: 13px;
+	opacity: 0.7;
+}
+.modal__btn {
+	width: 100%;
+	margin-top: 24px;
+	padding: 14px;
+	border-radius: var(--btn-radius, 12px);
+	background: var(--btn-bg);
+	color: var(--btn-fg);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+/* 提示訊息 */
+.toast {
+	position: fixed;
+	left: 50%;
+	bottom: 96px;
+	z-index: 70;
+	translate: -50% 0;
+	max-width: calc(100vw - 32px);
+	padding: 10px 18px;
+	border-radius: 999px;
+	background: rgba(20, 20, 28, 0.92);
+	color: #fff;
+	font-size: 14px;
+	opacity: 0;
+	transition: opacity 0.25s;
+	pointer-events: none;
+}
+.toast.show {
+	opacity: 1;
+}
+
+/* 示意用狀態切換列（正式版不會有） */
+.demo-bar {
+	position: fixed;
+	right: 12px;
+	bottom: 12px;
+	z-index: 80;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	max-width: calc(100vw - 24px);
+	padding: 6px;
+	border-radius: 12px;
+	background: rgba(15, 15, 22, 0.92);
+	color: #cfd2e0;
+	font-size: 12px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.demo-bar span {
+	padding: 0 6px;
+	opacity: 0.6;
+}
+.demo-bar button,
+.demo-bar a {
+	padding: 6px 10px;
+	border-radius: 8px;
+	color: inherit;
+	text-decoration: none;
+}
+.demo-bar button[aria-pressed='true'] {
+	background: #fff;
+	color: #111;
+	font-weight: 700;
+}
+.demo-bar a {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wheel__bulbs i::before,
+	.modal__card {
+		animation: none;
+	}
+}
