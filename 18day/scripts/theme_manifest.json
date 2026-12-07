@@ -1,0 +1,242 @@
+{
+	"common": "Polished commercial iGaming members-day gold giveaway promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Wide landscape background plate for a members-day gold prize wheel promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Tall portrait background plate for the mobile version of a members-day gold prize wheel promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Game logo lettering of the Simplified Chinese text「尊享黄金万两」. One horizontal line. It must contain exactly these characters in this order, each written correctly with standard strokes: 尊 享 黄 金 万 两. {title} Nothing else in the image: no subtitle, no other words, no objects. The lettering fills about 88% of the width, centred."
+		},
+		{
+			"id": "prize",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800
+			},
+			"prompt": "A single horizontal banner label carrying the Simplified Chinese text「新利会员日」on one line. It must contain exactly these five characters in this order, each written correctly with standard strokes: 新 利 会 员 日. {prize} Nothing else. The banner is centred and fills about 80% of the width."
+		},
+		{
+			"id": "hero",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 760
+			},
+			"prompt": "Key visual illustration for a gold giveaway promotion, one compact luxurious composition, centred, filling about 85% of the canvas. {hero} No text and no readable letters anywhere."
+		},
+		{
+			"id": "tile",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 300,
+				"ratio": "--tile-ratio"
+			},
+			"prompt": "One single blank flip-calendar date tile seen straight from the front, a slightly tall rounded rectangle with a thin horizontal split line across its middle and two small ring binders on top. {tile} Its face is a completely empty smooth surface reserved for a number: absolutely no digits, no text, no symbols. Centred, filling about 70% of the canvas height."
+		},
+		{
+			"id": "wheel",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "wheel"
+			},
+			"prompt": "Top-down, perfectly front-facing, perfectly circular prize wheel FRAME with NO numbers and NO text. {wheel} Everything inside the ring is one completely flat, empty, uniform disc: no sector lines, no segments, no pattern, no numbers, no centre hub, no button, no pointer, no arrow, no stand. The wheel is centred and nearly fills the square canvas with a small even margin."
+		},
+		{
+			"id": "go",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "go"
+			},
+			"prompt": "Top-down front-facing centre hub button for a prize wheel, shaped like a round button with a short triangular pointer tip rising from its top edge and pointing straight up (a rounded map-pin silhouette pointing up). {go} In the middle of the dome the bold capital letters GO. Exactly the two letters G and O, nothing else. Centred, fills about 80% of the canvas height."
+		},
+		{
+			"id": "prizes",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"prize-cash",
+					"prize-ingot",
+					"prize-gourd",
+					"prize-necklace",
+					"prize-brick",
+					"prize-gift"
+				],
+				"square": 220
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a plump cloth money pouch tied with a cord, overflowing with gold coins; (2) a classic Chinese gold yuanbao boat-shaped ingot; (3) a gold double-gourd pendant charm on a short red cord; (4) a slim gold bar pendant hanging on a fine gold necklace chain; (5) a heavy thick rectangular solid gold brick; (6) a closed gift box with a ribbon bow. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "icons",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"icon-deposit",
+					"icon-calendar",
+					"icon-wheel",
+					"icon-gold",
+					"icon-clock",
+					"icon-parcel"
+				],
+				"square": 160
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a leather wallet with gold coins dropping into it; (2) a wall calendar page with a gold star on it; (3) a small prize wheel on a stand with plain coloured sectors; (4) a gold ingot resting on a velvet cushion; (5) a stopwatch with a gold coin beside it; (6) a sealed parcel box tied with a ribbon. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800,
+				"ratio": "--plaque-ratio"
+			},
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 1,
+				"rows": 2,
+				"names": [
+					"btn",
+					"btn2"
+				],
+				"w": 640,
+				"ratios": [
+					"--btn-ratio",
+					"--btn2-ratio"
+				]
+			},
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1920,
+				"ratio": "--footer-ratio"
+			},
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 2,
+				"thumb": 160,
+				"names": [
+					"fx/coin-1",
+					"fx/coin-2",
+					"fx/coin-3",
+					"fx/coin-4",
+					"fx/ribbon-1",
+					"fx/ribbon-2",
+					"fx/ribbon-3",
+					"fx/ribbon-4"
+				]
+			},
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "朱紅金殿",
+			"style": "Palette: vermilion and deep crimson red, warm polished gold, cream accents. Grand Chinese golden-hall celebration mood.",
+			"bg": "A grand Chinese palace treasure hall with no people: red lacquered columns with gold capitals at both sides, a huge round gold coin-shaped window glowing at the top centre, red silk drapes and hanging gold tassels at the two top corners, warm light rays; below it fades into deep maroon.",
+			"title": "Thick heavy custom display lettering, 3D bevelled polished gold faces with bright warm highlights, dark maroon outline and short extrusion below, very slight upward arc, two or three small star sparkles.",
+			"prize": "A polished gold framed plaque banner with a deep crimson enamel centre and small auspicious-cloud ends; the characters are bold cream-gold lettering.",
+			"hero": "A mountain of treasure: stacked gold bars, boat-shaped gold yuanbao ingots, a red lacquer chest overflowing with plain gold coins, a gold abacus, red silk ribbons, warm golden sparkles.",
+			"tile": "Polished gold frame with a cream-white upper face and lower face, red ring binders.",
+			"wheel": "Thick ornate polished gold outer ring decorated with a narrow lucky-red enamel band, with 24 evenly spaced round warm-white glowing light bulbs set into it, and a thin darker gold inner bevel. The inner disc is flat deep crimson red.",
+			"go": "Polished gold dome with a darker gold bevelled rim and gold pointer tip; the letters GO are bold deep red with a thin cream outline.",
+			"icon_style": "Rendered in polished gold with lucky-red and cream accents.",
+			"plaque": "A lucky-red satin banner bar with a polished gold bevelled border and a small gold auspicious-cloud flourish at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy lucky-red button face with a polished gold bevelled rim.",
+			"footer": "A treasure heap on a red carpet: gold bars in uneven stacks, boat-shaped gold ingots, red lacquer chests, strings of plain gold coins, red silk-wrapped gift boxes, gold vases, folded red paper fans at both sides.",
+			"fx_a": "a plain shiny round gold coin with a square hole in the centre, no characters.",
+			"fx_b": "one small boat-shaped gold ingot, one small gold bar, one red confetti streamer, one gold confetti streamer."
+		},
+		"v2": {
+			"name": "午夜金庫",
+			"style": "Palette: deep midnight navy and steel blue-black, bright polished gold, cool white light. High-security bank vault heist-movie mood.",
+			"bg": "The inside of a vast bank vault with no people: a giant round steel vault door standing open at the top centre with cool white light pouring through, walls of brushed steel safe-deposit drawers at both sides, soft gold reflections; below it fades into deep navy black.",
+			"title": "Thick heavy modern custom display lettering, 3D bevelled polished gold faces with sharp cool highlights, deep navy outline and short steel extrusion below, two or three small sparkle glints.",
+			"prize": "A brushed steel plaque banner with rivets and a polished gold bevelled border; the characters are bold polished gold lettering.",
+			"hero": "An open round steel vault door revealing neat pallets of stacked gold bars, a steel briefcase full of gold bars in front, plain gold coins spilling out, cool spotlights and gold reflections.",
+			"tile": "Brushed steel frame with a dark navy upper face and lower face, gold ring binders.",
+			"wheel": "Thick brushed-steel outer ring shaped like a vault door rim with a polished gold band, with 24 evenly spaced round cool-white glowing light bulbs set into it, and a thin gold inner bevel. The inner disc is flat deep navy blue.",
+			"go": "Polished gold dome with a brushed steel bevelled rim and gold pointer tip; the letters GO are bold deep navy with a thin white outline.",
+			"icon_style": "Rendered in polished gold and brushed steel with navy accents.",
+			"plaque": "A deep navy banner bar with a brushed steel riveted border, slightly pointed ends and a small gold bar ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy navy-blue button face with a brushed steel bevelled rim.",
+			"footer": "The floor of a bank vault: pallets of gold bars in uneven stacks, open steel briefcases of gold bars, steel safe-deposit boxes, canvas coin sacks spilling plain gold coins, a hand truck, velvet ropes at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed star, no characters.",
+			"fx_b": "one small gold bar, one cut clear diamond, one steel-blue confetti streamer, one four-point gold sparkle star."
+		},
+		"v3": {
+			"name": "翡翠金樓",
+			"style": "Palette: rich emerald and jade green, warm polished gold, ivory. Elegant heritage jewellery house mood.",
+			"bg": "The interior of a refined heritage gold jewellery house with no people: emerald-green silk wall panels with gold lattice screens at both sides, a round moon-gate display alcove glowing softly at the top centre, hanging jade-green lanterns at the two top corners; below it fades into deep forest green.",
+			"title": "Thick elegant custom display lettering with a slight brush-calligraphy feel, 3D bevelled polished gold faces with soft highlights, deep emerald outline and short extrusion below, two or three small sparkle glints.",
+			"prize": "A jade-green enamel plaque banner with a polished gold lattice border and small ruyi-shaped ends; the characters are bold polished gold lettering.",
+			"hero": "A jewellery display: a tiered emerald velvet stand holding gold yuanbao ingots, gold bars, a gold necklace with a bar pendant, a gold double-gourd charm, jade bangles, an open green lacquer jewellery box, soft golden sparkles.",
+			"tile": "Polished gold frame with a jade-green upper face and lower face, gold ring binders.",
+			"wheel": "Thick ornate polished gold outer ring with a carved jade-green band, with 24 evenly spaced round warm-white glowing light bulbs set into it, and a thin darker gold inner bevel. The inner disc is flat deep emerald green.",
+			"go": "Glossy jade-green gem-like dome with a polished gold bevelled rim and gold pointer tip; the letters GO are bold polished gold with a dark outline.",
+			"icon_style": "Rendered in polished gold with jade-green and ivory accents.",
+			"plaque": "An emerald-green silk banner bar with a polished gold lattice border and a small gold ruyi flourish at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy jade-green button face with a polished gold bevelled rim.",
+			"footer": "A jewellery house counter arrangement on emerald velvet: gold ingots and gold bars on small stands, open green lacquer jewellery boxes, gold necklaces, jade bangles, a gold teapot set, peony flowers, folded green silk at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed flower, no characters.",
+			"fx_b": "one small boat-shaped gold ingot, one polished jade bead, one green confetti streamer, one gold confetti streamer."
+		}
+	}
+}

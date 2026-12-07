@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>新利会员日 · {{NAME}}</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+{{VARS}}
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="{{LAYOUT}}" data-state="ready">
+		<div class="page">
+			<header class="hero {{HERO}}">
+				<div class="hero__text">
+					<h1 class="sr-only">新利会员日 尊享黄金万两</h1>
+					<img class="hero__prize hero__prize--top" src="{{IMG}}/prize.png" alt="新利会员日" />
+					<span class="hero__title shine" style="--mask: url({{IMG}}/title.png)"><img src="{{IMG}}/title.png" alt="尊享黄金万两" /></span>
+					<p class="hero__slogan">每月会员日 · 周大福黄金无限送</p>
+					<!-- 會員日日期牌：底圖為生成的空白日曆牌，日期由程式疊上 -->
+					<ul class="days num" data-days>
+						<li class="day" data-day="8"><b>8</b></li>
+						<li class="day" data-day="18"><b>18</b></li>
+						<li class="day" data-day="28"><b>28</b></li>
+					</ul>
+					<p class="hero__next" data-next></p>
+				</div>
+				<img class="hero__art hero__art--still" src="{{IMG}}/hero.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 活動內容 -->
+				<section class="panel intro">
+					<h2 class="plaque">活动内容</h2>
+					<p class="lead">每月8号、18号、28号为新利会员日，当天符合资格会员转动幸运转盘，即可抽取礼金或周大福黄金大奖，每人每日最多可参与抽奖次数为10次。</p>
+					<div class="steps">
+						<div class="step"><img src="{{IMG}}/icon-deposit.png" alt="" /><span><small>STEP 1</small>累计存款</span></div>
+						<i class="steps__arrow"></i>
+						<div class="step"><img src="{{IMG}}/icon-calendar.png" alt="" /><span><small>STEP 2</small>会员日登入</span></div>
+						<i class="steps__arrow"></i>
+						<div class="step"><img src="{{IMG}}/icon-wheel.png" alt="" /><span><small>STEP 3</small>转动转盘</span></div>
+						<i class="steps__arrow"></i>
+						<div class="step"><img src="{{IMG}}/icon-gold.png" alt="" /><span><small>STEP 4</small>赢取黄金</span></div>
+					</div>
+				</section>
+
+				<!-- 轉盤 + 抽獎次數階梯 -->
+				<section class="panel play">
+					<h2 class="plaque">幸运转盘</h2>
+					<div class="play__body">
+						<div class="play__wheel">
+							<div class="wheel">
+								<div class="wheel__disc"><canvas data-wheel aria-label="奖项转盘：礼金与周大福黄金大奖"></canvas></div>
+								<button class="wheel__go" data-spin aria-label="开始抽奖"></button>
+							</div>
+							<p class="status" data-status></p>
+							<div class="actions">
+								<button class="cta is-live" data-spin data-cta>立即抽奖</button>
+							</div>
+						</div>
+
+						<div class="play__side">
+							<h3 class="group__title">累计存款 · 抽奖次数</h3>
+							<p class="ladder__mine" data-mine></p>
+							<div class="ladder__bar"><i data-ladder-bar></i></div>
+							<ul class="ladder num" data-ladder></ul>
+							<p class="ladder__tip" data-ladder-tip></p>
+
+							<h3 class="group__title">转盘奖品</h3>
+							<ul class="prizes">
+								<li><img src="{{IMG}}/prize-ingot.png" alt="" />周大福<br />金元宝</li>
+								<li><img src="{{IMG}}/prize-gourd.png" alt="" />周大福<br />福禄双全</li>
+								<li><img src="{{IMG}}/prize-necklace.png" alt="" />周大福<br />金条项链</li>
+								<li><img src="{{IMG}}/prize-brick.png" alt="" />周大福<br />传承金砖</li>
+								<li><img src="{{IMG}}/prize-cash.png" alt="" />会员日<br />礼金</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+				<!-- 抽獎記錄 -->
+				<section class="panel records">
+					<h2 class="plaque">抽奖记录</h2>
+					<div class="rec__head"><span>日期</span><span>奖励</span></div>
+					<ul class="rec" data-rec></ul>
+					<div class="rec__empty" data-rec-empty></div>
+					<ul class="pages num" data-pages></ul>
+				</section>
+
+				<!-- 活動條款 -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">活动条款</h2>
+					<ol class="terms">
+						<li>
+							<div>
+								关于每个月计算存款时间与抽奖时间请参考如下。
+								<ul class="periods">
+									<li><img src="{{IMG}}/icon-calendar.png" alt="" /><span>a. 计算存款时间：28号~7号</span><b>参与抽奖时间：8号</b></li>
+									<li><img src="{{IMG}}/icon-calendar.png" alt="" /><span>b. 计算存款时间：8号~17号</span><b>参与抽奖时间：18号</b></li>
+									<li><img src="{{IMG}}/icon-calendar.png" alt="" /><span>c. 计算存款时间：18号~27号</span><b>参与抽奖时间：28号</b></li>
+								</ul>
+							</div>
+						</li>
+						<li>符合资格的会员若当日未参加，或者当前阶段未参加，都将视为自动放弃，不进行任何形式的补偿。</li>
+						<li>抽中会员日礼金将在2小时内派发至会员钱包，任意平台3倍流水申请提款。</li>
+						<li>会员中奖实物礼品后，将于7个工作内安排VIP专员联络会员进行邮寄，届时请注意电话接听。</li>
+						<li>任何玩家、团体、组织以不诚实的方式参与活动，包括对赌、对冲、同装置多账号、软件下注、刷水、合谋套利等，一经核实将自动取消获奖资格，并不事先作任何通知。</li>
+						<li>为避免文字的理解差异，新利将保留该优惠活动的最终解释权。</li>
+					</ol>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 彈窗：確認抽獎、中獎結果、提示共用 -->
+		<div class="modal" data-modal hidden>
+			<div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<img class="modal__art" data-modal-art src="{{IMG}}/prize-gift.png" alt="" />
+				<p class="modal__title" id="modal-title" data-modal-title></p>
+				<p class="modal__amount" data-modal-amount></p>
+				<p class="modal__note" data-modal-note></p>
+				<div class="modal__actions">
+					<button class="cta" data-modal-ok></button>
+					<button class="cta cta--alt" data-modal-close>关闭</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-s="guest">未登录</button>
+			<button data-s="ready">可抽奖</button>
+			<button data-s="empty">次数用完</button>
+			<button data-s="wait">非会员日</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {{CONFIG}};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/wheel.js"></script>
+	</body>
+</html>
