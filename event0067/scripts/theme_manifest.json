@@ -1,0 +1,133 @@
+{
+	"common": "Polished commercial iGaming / casino promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, playful and lively mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No people, no faces, no hands. No watermark, no signature, no extra text.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"prompt": "Wide landscape background plate for a daily check-in reward promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no calendar, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"prompt": "Tall portrait background plate for the mobile version of a daily check-in reward promotion page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no calendar, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "Game logo lettering of the Simplified Chinese text「新人礼遇」on one horizontal line. It must contain exactly these four characters in this order, each written correctly with standard strokes: 新 人 礼 遇. {title} Nothing else in the image: no subtitle, no English, no objects. The lettering fills about 88% of the width, centred."
+		},
+		{
+			"id": "prize",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "A single horizontal banner label carrying the Simplified Chinese text「签到领奖金 100」on one line. It must contain exactly the five characters 签 到 领 奖 金 followed by the number 100, written correctly. {prize} The digits 100 are noticeably larger than the characters. Nothing else. The banner is centred and fills about 85% of the width."
+		},
+		{
+			"id": "hero",
+			"size": "1024x1024",
+			"transparent": true,
+			"prompt": "Key visual illustration for a daily check-in reward promotion, one compact lively composition, centred, filling about 85% of the canvas. {hero} No text and no readable letters anywhere."
+		},
+		{
+			"id": "days",
+			"size": "1024x1024",
+			"transparent": true,
+			"prompt": "Four separate game UI sprites arranged in a strict 2x2 grid, each sprite fully inside the centre of its own quadrant with clear empty gaps between sprites and from the edges, never touching. They are three states of the same daily check-in reward item plus one stamp, all drawn at the same scale and viewing angle. Top-left (waiting state): {day_closed} Top-right (ready-to-claim state): {day_ready} Bottom-left (claimed state): {day_open} Bottom-right: a round rubber-stamp seal mark with a slightly rough inked edge, tilted about 12 degrees, containing exactly the two Simplified Chinese characters「已签」written correctly and nothing else. {seal}"
+		},
+		{
+			"id": "chest",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "Two separate game UI sprites side by side in a strict grid of 2 columns and 1 row, each fully inside the centre of its own half with a clear empty gap between them, never touching, same scale and viewing angle. Left (locked state): {chest_closed} Right (claimed state): {chest_open} No text."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a promotion web page. {footer} The heap spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "紅金禮物派對",
+			"style": "Palette: lucky red, warm polished gold, cream and soft peach, small pink accents. Bright, airy, cheerful celebration party mood.",
+			"bg": "A bright and airy celebration backdrop: soft warm cream fading to pale peach, red and gold balloons with curling ribbons clustered at the two top corners only, a light scatter of small gold and red confetti near the top, very soft warm light.",
+			"title": "Thick heavy rounded custom display lettering, glossy lucky-red faces with a bright highlight, thick polished gold outline and short darker red extrusion below, slight playful bounce between characters, two or three small gold star sparkles.",
+			"prize": "A polished gold ribbon banner with folded swallow-tail ends; the characters are bold deep red lettering and the digits are bold glossy red with a cream outline.",
+			"hero": "A big tear-off wall calendar with red header and a few red check marks on its day squares, surrounded by a lively pile of red gift boxes with gold bows, a red envelope, stacks of gold coins, red and gold balloons and flying confetti.",
+			"day_closed": "A cute chunky red gift box with a gold ribbon bow, lid closed, sitting still.",
+			"day_ready": "The same red gift box with gold bow, lid closed, tilted as if bouncing, surrounded by a warm golden glow and small sparkle stars.",
+			"day_open": "The same red gift box with its lid flipped open and gold coins popping up out of it.",
+			"seal": "The stamp is lucky red ink.",
+			"chest_closed": "A large luxurious red treasure gift chest with polished gold trim and a big gold bow, lid firmly closed with a gold lock.",
+			"chest_open": "The same large red and gold treasure gift chest with its lid wide open, overflowing with gold coins and red envelopes, confetti bursting upward.",
+			"plaque": "A lucky-red satin banner bar with a polished gold bevelled border, slightly pointed ends and a small gold bow ornament at the left end and the right end.",
+			"btn": "Glossy lucky-red button face with a polished gold bevelled rim.",
+			"btn2": "Glossy cream-white button face with a polished gold bevelled rim.",
+			"footer": "A generous festive heap of red gift boxes with gold bows in several sizes, red and gold balloons lying at the sides, red envelopes, curled gold and red ribbons, party poppers, scattered plain gold coins and confetti.",
+			"fx_a": "a plain shiny gold coin with a simple embossed star, no characters.",
+			"fx_b": "curled party streamers and confetti pieces: one red, one gold, one pink, one cream."
+		},
+		"v2": {
+			"name": "星夜尋寶",
+			"style": "Palette: deep navy and indigo night blue, teal glow, warm polished gold, small coral-red accents. Magical treasure-hunt adventure mood.",
+			"bg": "A magical night sky: deep navy at the top fading to dark indigo below, many small twinkling stars, a glowing crescent moon near the top right, soft teal aurora glow, small floating rocky islands with palm silhouettes at the two top corners only.",
+			"title": "Thick heavy adventurous custom display lettering, polished gold faces with warm highlights, deep navy outline and short extrusion below, slight upward arc, two or three small star sparkles.",
+			"prize": "A weathered parchment treasure-map scroll banner with curled ends and a thin gold border; the characters are bold dark navy lettering and the digits are bold polished gold with a dark outline.",
+			"hero": "An unrolled treasure map with a dotted trail and a red X mark, a brass compass, a glowing lantern, a small wooden treasure chest spilling gold coins and a few gems, with star sparkles around.",
+			"day_closed": "A small cute wooden treasure chest with brass bands, lid closed, sitting still.",
+			"day_ready": "The same small wooden treasure chest, lid closed but rattling at a slight tilt, golden light leaking from under the lid with a teal-gold glow and sparkle stars around it.",
+			"day_open": "The same small wooden treasure chest with its lid open, gold coins and one blue gem popping out.",
+			"seal": "The stamp is warm gold ink.",
+			"chest_closed": "A large ornate royal treasure chest of dark wood with polished gold fittings and blue gems, lid firmly closed with a big gold padlock.",
+			"chest_open": "The same large royal treasure chest with its lid wide open, overflowing with gold coins, gems and a golden crown, bright golden light and sparkles bursting upward.",
+			"plaque": "A deep navy banner bar with a polished gold bevelled border, slightly pointed ends and a small gold compass-star ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy deep teal-blue button face with a polished gold bevelled rim.",
+			"footer": "A pirate treasure hoard on dark rocky ground: open wooden chests of plain gold coins, blue and teal gems, a golden crown, pearl strings, a brass compass, a rolled map, a glowing lantern, a golden goblet, small palm leaves at the sides.",
+			"fx_a": "a plain shiny gold doubloon coin with a simple embossed compass star, no characters.",
+			"fx_b": "one four-point gold sparkle star, one cut blue gem, one cut teal gem, one small gold crescent moon."
+		},
+		"v3": {
+			"name": "綠茵冠軍",
+			"style": "Palette: football pitch green, deep forest green, clean white, polished gold, small red accents. Energetic football stadium match-day mood.",
+			"bg": "A football stadium at night seen from the pitch: bright floodlight beams and soft stands with tiny crowd lights across the top, a striped green pitch receding below with white line markings only near the top third, drifting gold confetti near the top corners; the lower half is a calm dark forest green.",
+			"title": "Thick heavy sporty italic custom display lettering, clean white faces with a subtle green shadow gradient, thick polished gold outline and short dark green extrusion below, dynamic forward slant, two or three small star sparkles.",
+			"prize": "A football-scarf style banner in green and white stripes with gold fringe at both ends and a dark green centre panel; the characters are bold white lettering and the digits are bold polished gold with a dark outline.",
+			"hero": "A golden champion trophy cup standing on a patch of pitch grass, a classic black-and-white football, a referee whistle, a green-and-white fan scarf, stacks of gold coins and gold confetti flying.",
+			"day_closed": "A classic black-and-white football resting on a small tuft of grass, still.",
+			"day_ready": "The same football lifted off the grass mid-kick with motion streaks, surrounded by a golden glow and small sparkle stars.",
+			"day_open": "A small goal with white posts and net, the same football bulging in the back of the net (a goal scored), with a few gold coins flying out.",
+			"seal": "The stamp is polished gold ink.",
+			"chest_closed": "A large golden champion trophy cup with two handles on a dark green base, standing alone, slightly dim, wrapped with a small red ribbon lock around the cup.",
+			"chest_open": "The same golden champion trophy cup gleaming brightly and overflowing with gold coins, gold confetti and streamers bursting upward.",
+			"plaque": "A deep green banner bar with a polished gold bevelled border, slightly pointed ends and a small gold star ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy white button face with a polished gold bevelled rim and a thin green inner line.",
+			"footer": "A lively strip of football pitch turf with tufts of grass, several classic footballs, a golden trophy cup, a pair of football boots, a referee whistle, green-and-white fan scarves, a corner flag, scattered plain gold coins and gold confetti.",
+			"fx_a": "a plain shiny gold coin with a simple embossed football pattern, no characters.",
+			"fx_b": "one small classic black-and-white football, one gold confetti streamer, one green confetti streamer, one white confetti streamer."
+		}
+	}
+}

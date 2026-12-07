@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>每日签到领现金券 · 红金礼物派对</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 7.34;
+				--btn-ratio: 3.05;
+				--btn2-ratio: 3.02;
+				--footer-ratio: 2.91;
+				--base: #ffe9d2;
+				--ink: #5a1a10;
+				--soft: #8a4530;
+				--accent: #d81e2c;
+				--glow: rgba(255, 168, 40, 0.65);
+				--panel-a: rgba(255, 253, 247, 0.92);
+				--panel-b: rgba(255, 238, 214, 0.95);
+				--panel-line: rgba(214, 150, 40, 0.75);
+				--panel-shadow: 0 16px 40px rgba(170, 70, 20, 0.18), inset 0 0 0 4px rgba(255, 255, 255, 0.6);
+				--tile: rgba(255, 222, 186, 0.55);
+				--tile-line: rgba(214, 150, 40, 0.4);
+				--tile-today: #fff6cf;
+				--plaque-ink: #fff0c2;
+				--plaque-shadow: 0 2px 0 #8a0f14, 0 0 10px rgba(120, 10, 5, 0.5);
+				--cta-ink: #fff6dc;
+				--cta-shadow: 0 2px 0 #8a120c, 0 0 10px rgba(120, 10, 5, 0.6);
+				--cta2-ink: #b3151c;
+				--cta2-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+				--modal-bg: #fffaf0;
+				--modal-fg: #4a1a12;
+				--modal-accent: #d81e2c;
+				--img-bg: url(img/v1/bg.jpg);
+				--img-bg-h5: url(img/v1/bg-h5.jpg);
+				--img-plaque: url(img/v1/plaque.png);
+				--img-btn: url(img/v1/btn.png);
+				--img-btn2: url(img/v1/btn2.png);
+				--img-footer: url(img/v1/footer.png);
+				--img-coin: url(img/v1/fx/coin-1.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body>
+		<div class="page">
+			<header class="hero">
+				<div class="hero__text">
+					<h1 class="sr-only">新人礼遇 每日签到领现金券</h1>
+					<img class="hero__title" src="img/v1/title.png" alt="新人礼遇" />
+					<img class="hero__prize" src="img/v1/prize.png" alt="签到领奖金 100" />
+				</div>
+				<img class="hero__art" src="img/v1/hero.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 每日簽到獎 -->
+				<section class="panel checkin">
+					<h2 class="plaque">每日签到奖</h2>
+					<p class="hint">每日完成100元存款即可点击领取奖励</p>
+					<ol class="days" data-days></ol>
+					<p class="status" data-status></p>
+					<div class="actions">
+						<button class="cta" data-sign>立即签到</button>
+						<button class="cta cta--alt" data-voucher>查看现金券</button>
+					</div>
+				</section>
+
+				<!-- 積極參與獎 -->
+				<section class="panel bonus">
+					<h2 class="plaque">积极参与奖</h2>
+					<p class="hint">累计完成5日「每日签到」即可领取</p>
+					<div class="bonus__body">
+						<button class="chest" data-chest aria-label="领取积极参与奖">
+							<img class="chest__closed" src="img/v1/chest-closed.png" alt="" />
+							<img class="chest__open" src="img/v1/chest-open.png" alt="" />
+						</button>
+						<div class="bonus__info">
+							<p class="bonus__amount num">¥<b data-bonus-amount>58</b></p>
+							<p class="bonus__label">已签到次数<b class="num" data-count>0/5</b></p>
+							<ul class="tokens" data-tokens aria-hidden="true"></ul>
+						</div>
+					</div>
+					<div class="actions">
+						<button class="cta" data-claim>领取</button>
+						<button class="cta cta--alt" data-voucher>查看现金券</button>
+					</div>
+				</section>
+
+				<!-- 活動條款（示意文案，正式版由 API 提供） -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">活动条款</h2>
+					<ol class="terms">
+						<li>本活动仅限新注册会员参与，每位会员、每个手机号码、每张银行卡及每个 IP 地址仅可参与一次。</li>
+						<li>活动期间每日存款累计满 100 元，即可点击「立即签到」领取当日现金券；当日未签到视为放弃，不可补签。</li>
+						<li>活动周期内累计完成 5 日签到，即可额外领取「积极参与奖」现金券一张。</li>
+						<li>现金券领取后请于 7 天内使用，逾期将自动失效；使用规则以现金券页面说明为准。</li>
+						<li>若发现任何以不正当方式套取活动优惠的行为，本平台有权取消其参与资格并收回已发放的奖励。</li>
+						<li>本平台保留对本活动的修改、暂停及最终解释权。</li>
+					</ol>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 彈窗：內容由 checkin.js 填入 -->
+		<div class="modal" data-modal hidden>
+			<div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<img class="modal__art" data-modal-art alt="" />
+				<p class="modal__title" id="modal-title" data-modal-title></p>
+				<p class="modal__amount num" data-modal-amount></p>
+				<p class="modal__note" data-modal-note></p>
+				<div class="modal__actions" data-modal-actions></div>
+			</div>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-scenario="new">新用户</button>
+			<button data-scenario="mid">进行中</button>
+			<button data-scenario="nodeposit">未存款</button>
+			<button data-scenario="bonus">可领累计奖</button>
+			<button data-scenario="done">已领完</button>
+			<button data-next>▶ 下一天</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = { img: 'img/v1', dayAmount: 8, bonusAmount: 58, need: 5, total: 7 };
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/checkin.js"></script>
+	</body>
+</html>
