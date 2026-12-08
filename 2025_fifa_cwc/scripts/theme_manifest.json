@@ -160,6 +160,62 @@
 				]
 			},
 			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		},
+		{
+			"id": "aura",
+			"size": "1536x1024",
+			"transparent": false,
+			"themes": [
+				"v1",
+				"v3"
+			],
+			"proc": {
+				"t": "glow",
+				"w": 1300
+			},
+			"prompt": "A light-effect backdrop layer that will be composited behind a group of athletes. {aura} The effect is centred, fills about 80% of the canvas and is brightest behind the centre. The background is pure solid black (#000000) everywhere outside the effect, and the effect fades smoothly into the black before reaching the image edges. Only light, smoke, energy and particles: no solid objects, no ground, no text."
+		},
+		{
+			"id": "fore",
+			"size": "1536x1024",
+			"transparent": false,
+			"themes": [
+				"v1",
+				"v3"
+			],
+			"proc": {
+				"t": "glow",
+				"w": 1300
+			},
+			"prompt": "A foreground effect layer that will be composited in front of the legs of a group of athletes. {fore} The effect lies as a wide horizontal band across the full width in the bottom third of the canvas, densest at the bottom edge; the top half of the canvas is completely empty pure black. The background is pure solid black (#000000) everywhere outside the effect, and the effect fades smoothly into the black before reaching the image edges. Only light, smoke, energy and particles: no solid objects, no ground, no text."
+		},
+		{
+			"id": "aura-cut",
+			"size": "1536x1024",
+			"transparent": true,
+			"themes": [
+				"v2"
+			],
+			"proc": {
+				"t": "trim",
+				"w": 1300,
+				"out": "aura"
+			},
+			"prompt": "A celebration burst layer that will be composited behind a group of athletes. {aura} Everything explodes outward from the centre in a wide fan filling about 85% of the canvas, and the very centre is left empty. No people, no text, no letters."
+		},
+		{
+			"id": "fore-cut",
+			"size": "1536x1024",
+			"transparent": true,
+			"themes": [
+				"v2"
+			],
+			"proc": {
+				"t": "trim",
+				"w": 1300,
+				"out": "fore"
+			},
+			"prompt": "A foreground strip layer that will be composited in front of the legs of a group of athletes. {fore} A wide, low composition spanning the full width along the bottom of the canvas; the upper half of the canvas is empty. No people, no text, no letters."
 		}
 	],
 	"themes": {
@@ -176,7 +232,9 @@
 			"btn2": "Glossy black button face with a polished gold bevelled rim.",
 			"footer": "A night pitch edge: dark grass under floodlights, several footballs of different designs, a gold champion cup, gold medals, a captain's armband, football boots, a corner flag, heaps of gold confetti and streamers at both sides.",
 			"fx_a": "a small football with a black-and-gold panel design, no characters.",
-			"fx_b": "one small gold star, one gold confetti streamer, one white confetti streamer, one four-point gold sparkle star."
+			"fx_b": "one small gold star, one gold confetti streamer, one white confetti streamer, one four-point gold sparkle star.",
+			"aura": "A huge glowing golden ring of light with fine golden rays radiating outward like a sunburst, swirling gold dust and a few bright sparkles.",
+			"fore": "Warm golden sparks rising like firework embers above a low layer of thin warm golden haze."
 		},
 		"v2": {
 			"name": "綠茵晴空",
@@ -191,7 +249,9 @@
 			"btn2": "Glossy pitch-green button face with a white bevelled rim.",
 			"footer": "A sunny pitch sideline: striped green grass, footballs of different designs, orange training cones, a white goal net corner, water bottles with blank labels, a tactics board, football boots, corner flags and colourful confetti at both sides.",
 			"fx_a": "a small classic white football with coloured panels, no characters.",
-			"fx_b": "one yellow confetti streamer, one green confetti streamer, one blue confetti streamer, one white five-point star."
+			"fx_b": "one yellow confetti streamer, one green confetti streamer, one blue confetti streamer, one white five-point star.",
+			"aura": "Colourful paper streamers, curling ribbons and confetti in yellow, white, green, blue and red, with a few simple stylised white sun-ray wedges behind them.",
+			"fore": "A band of lush green grass tufts with torn-up grass blades, small clods and confetti flying upward, plus one football of an invented design resting in the grass at the far left and another at the far right."
 		},
 		"v3": {
 			"name": "藍紅電光",
@@ -206,7 +266,9 @@
 			"btn2": "Glossy royal blue button face with a chrome bevelled rim.",
 			"footer": "An arena floor at night: footballs of different designs with blue and red glow, pyrotechnic spark fountains, a chrome trophy, stage lights, broadcast cameras, cables, smoke, blue and red confetti heaps at both sides.",
 			"fx_a": "a small football with a blue-and-red panel design, no characters.",
-			"fx_b": "one blue confetti streamer, one red confetti streamer, one white lightning bolt, one four-point white sparkle star."
+			"fx_b": "one blue confetti streamer, one red confetti streamer, one white lightning bolt, one four-point white sparkle star.",
+			"aura": "Two massive energy beams, one electric blue from the left and one hot red from the right, colliding in the centre in a white-hot burst with branching lightning bolts and shockwave rings.",
+			"fore": "Thick rolling stage smoke lit electric blue on the left and hot red on the right, with flying sparks."
 		}
 	}
 }

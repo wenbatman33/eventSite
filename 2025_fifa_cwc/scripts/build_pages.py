@@ -17,7 +17,11 @@ COMMON = {
     '--footer-ratio': '3.4',
 }
 # 以圖片當底的變數：變數名 → 檔名
-IMAGES = {'bg': 'bg.jpg', 'bg-h5': 'bg-h5.jpg', 'plaque': 'plaque.png', 'btn': 'btn.png', 'btn2': 'btn2.png', 'footer': 'footer.png', 'coin': 'fx/coin-1.png'}
+IMAGES = {'bg': 'bg.jpg', 'bg-h5': 'bg-h5.jpg', 'plaque': 'plaque.png', 'btn': 'btn.png', 'btn2': 'btn2.png', 'footer': 'footer.png', 'coin': 'fx/coin-1.png', 'aura': 'aura.png', 'fore': 'fore.png'}
+
+# 主視覺人物：以原合照編輯四位球員姿勢；原照保留於 img/cast-official.png。
+# 編輯提示詞與原圖記錄於 scripts/player-poses.json，並非實拍的新姿勢。
+CAST = 'img/cast-celebration.png'
 
 THEMES = [
     {
@@ -129,6 +133,7 @@ for theme in THEMES:
     html = (
         template.replace('{{NAME}}', theme['name'])
         .replace('{{VARS}}', lines)
+        .replace('{{CAST}}', theme.get('cast', CAST))
         .replace('{{IMG}}', img)
         .replace('{{LAYOUT}}', theme['layout'])
         .replace('{{HERO}}', theme['hero'])

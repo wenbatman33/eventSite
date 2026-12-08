@@ -103,7 +103,8 @@ const queue = [];
 for (const [key, theme] of Object.entries(manifest.themes)) {
 	if (only.length && !only.includes(key)) continue;
 	// 主題可用 only 指定只生部分項目
-	for (const item of manifest.items) if (!theme.only || theme.only.includes(item.id)) queue.push({ key, theme, item });
+	// 項目也可用 themes 指定只給部分主題生
+	for (const item of manifest.items) if ((!theme.only || theme.only.includes(item.id)) && (!item.themes || item.themes.includes(key))) queue.push({ key, theme, item });
 }
 let failed = 0;
 async function worker() {

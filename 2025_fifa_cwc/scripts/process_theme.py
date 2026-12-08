@@ -127,9 +127,28 @@ def process(key):
         im = Image.open(src).convert('RGBA')
         if t == 'trim':
             im = trim(im, p.get('w'))
-            save(im, f"{item['id']}.png")
+            save(im, f"{p.get('out', item['id'])}.png")
             if p.get('ratio'):
                 m[p['ratio']] = str(round(im.width / im.height, 2))
+        elif t == 'glow':
+            # 黑底光效：用亮度當透明度、顏色還原成未乘透明度的值，疊在任何背景上都像發光
+            rgb = im.convert('RGB')
+            if p.get('w') and rgb.width > p['w']:
+                rgb = rgb.resize((p['w'], round(rgb.height * p['w'] / rgb.width)), Image.LANCZOS)
+            r, g, b = rgb.split()
+            a = ImageChops.lighter(ImageChops.lighter(r, g), b)
+            # 壓掉接近全黑的雜訊，避免整張圖罩一層灰
+            a = a.point(lambda v: 0 if v < 10 else min(255, round((v - 10) * 255 / 245)))
+            un = [Image.eval(c, lambda v: v) for c in (r, g, b)]
+            px = [c.load() for c in un]
+            ap = a.load()
+            for y in range(rgb.height):
+                for x in range(rgb.width):
+                    k = ap[x, y]
+                    if k and k < 255:
+                        for c in px:
+                            c[x, y] = min(255, c[x, y] * 255 // k)
+            save(Image.merge('RGBA', (*un, a)), f"{item['id']}.png")
         elif t == 'grid':
             # 多個小物件一次生成，依連通區域切開
             pieces = cells(im, p['cols'], p['rows'])

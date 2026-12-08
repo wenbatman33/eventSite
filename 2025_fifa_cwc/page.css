@@ -1231,15 +1231,16 @@ button:focus-visible {
 }
 .hero__trophy {
 	position: absolute;
-	right: -4%;
-	bottom: 4%;
-	width: 24%;
+	/* 放在人物群像外側，不可蓋到球員 */
+	right: -15%;
+	bottom: 0;
+	width: 17%;
 	filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
 	animation: pop-in 0.8s cubic-bezier(0.2, 1.5, 0.4, 1) 0.5s both, float 3.4s ease-in-out 1.3s infinite;
 }
 .hero--flip .hero__trophy {
 	right: auto;
-	left: -4%;
+	left: -15%;
 }
 .next {
 	width: min(100%, 440px);
@@ -1746,6 +1747,14 @@ button.team:hover {
 		width: min(100%, 420px);
 		margin-top: 8px;
 	}
+	/* 手機沒有外側空間，獎盃縮小收在角落 */
+	.hero__trophy {
+		right: -2%;
+		width: 14%;
+	}
+	.hero--flip .hero__trophy {
+		left: -2%;
+	}
 	.hero__en {
 		font-size: 12px;
 	}
@@ -1825,5 +1834,143 @@ button.team:hover {
 		font-size: 13px;
 		line-height: 1.25;
 		word-break: break-all;
+	}
+}
+
+/* ---------- 球員為首屏主軸：人物約佔七成，標題退居側邊 ---------- */
+.hero {
+	align-items: flex-end;
+	width: min(1440px, calc(100% - 48px));
+	gap: 0;
+	padding-top: 48px;
+}
+.hero__text {
+	align-self: center;
+	flex: 0 0 30%;
+	min-width: 0;
+}
+.hero__stage {
+	flex: 1 1 70%;
+	/* 內容區上方留白 56px，往下多伸 6px 讓平切的下緣藏到面板後面 */
+	margin-bottom: -62px;
+}
+.hero__stage .hero__art {
+	display: block;
+	/* 往頁面外側多佔一些寬度，視窗夠寬才放大 */
+	width: 100%;
+	max-width: none;
+	-webkit-mask-image: none;
+	mask-image: none;
+}
+.hero--flip .hero__art {
+	margin-left: 0;
+}
+@media (max-width: 1023px) {
+	.hero,
+	.hero--flip {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		width: min(640px, calc(100% - 24px));
+		padding-top: 20px;
+	}
+	.hero__text {
+		/* 拆開文字容器，讓球員排在標題之後、下一場資訊之前。 */
+		display: contents;
+	}
+	.hero__title {
+		grid-row: 1;
+		width: min(64%, 280px);
+	}
+	.hero__en {
+		grid-row: 2;
+		margin: 8px 0 0;
+		font-size: 10px;
+	}
+	.hero__stage {
+		grid-row: 3;
+		/* 球員使用完整視窗寬度，四人的臉與手勢完整保留。 */
+		width: calc(100% + 24px);
+		margin: 16px -12px 0;
+	}
+	.hero__stage .hero__art {
+		width: 100%;
+		margin-left: 0;
+	}
+	.hero .next {
+		grid-row: 4;
+		width: min(100%, 440px);
+		margin-top: 16px;
+	}
+}
+
+/* ---------- 主視覺周邊特效：人物後方的光效（aura）與前景的煙霧、裝飾（fore），各版本各自生成 ---------- */
+.hero {
+	/* 人物往頁面外側多佔的寬度 */
+	--cast-out: clamp(0px, (100vw - 1120px) / 2, 170px);
+}
+.hero__text {
+	position: relative;
+	z-index: 3;
+}
+.hero__stage .hero__art {
+	position: relative;
+	z-index: 1;
+}
+.hero__stage::before,
+.hero__stage::after {
+	content: '';
+	position: absolute;
+	pointer-events: none;
+}
+.hero__stage::before {
+	z-index: 0;
+	top: -34%;
+	bottom: -6%;
+	left: -24%;
+	right: calc(-24% - var(--cast-out));
+	background: var(--img-aura) center / contain no-repeat;
+	/* 外圍淡出，避免露出圖的矩形邊界 */
+	-webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+	mask-image: radial-gradient(closest-side, #000 72%, transparent);
+	animation: aura-pulse 4.5s ease-in-out infinite;
+}
+.hero__stage::after {
+	z-index: 2;
+	/* 只蓋到人物下緣一小段，不可遮住臉與上半身；上緣與左右淡出，看不到圖的邊界 */
+	height: var(--fore-h, 42%);
+	bottom: 0;
+	left: -16%;
+	right: calc(-16% - var(--cast-out));
+	background: var(--img-fore) center bottom / 100% 100% no-repeat;
+	opacity: var(--fore-alpha, 0.9);
+	-webkit-mask-image: linear-gradient(transparent, #000 45%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+	mask-image: linear-gradient(transparent, #000 45%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+	-webkit-mask-composite: source-in;
+	mask-composite: intersect;
+	animation: fore-drift 7s ease-in-out infinite;
+}
+.hero--flip .hero__stage::before {
+	left: calc(-24% - var(--cast-out));
+	right: -24%;
+}
+.hero--flip .hero__stage::after {
+	left: calc(-16% - var(--cast-out));
+	right: -16%;
+}
+@keyframes aura-pulse {
+	50% {
+		opacity: 0.82;
+		scale: 1.04;
+	}
+}
+@keyframes fore-drift {
+	50% {
+		translate: 1.5% 0;
+	}
+}
+@media (max-width: 1023px) {
+	.hero {
+		--cast-out: 0px;
 	}
 }

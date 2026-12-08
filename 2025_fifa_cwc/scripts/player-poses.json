@@ -1,0 +1,8 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Edit target: supplied transparent group photograph of FOUR football players, left to right Harry Kane in red Bayern shirt, Julian Alvarez in red-white Atletico shirt, Lionel Messi in pink Inter Miami shirt in front centre, Erling Haaland in sky-blue Manchester City shirt on right. Preserve each player's recognisable identity, facial structure, hairstyle, exact club shirt colors and existing shirt logos as far as possible, photorealism and natural photographic texture. User wants varied POSES for a football website. Variant 1: triumphant celebration. Kane left raises one clenched fist beside his shoulder; Alvarez behind centre-left claps with both hands at chest height; Messi front centre smiles with his right fist held beside chest and left arm relaxed; Haaland right celebrates with both forearms raised slightly in a victorious flex. Keep four distinct people, original left-to-right ordering and Messi prominent front centre. Show from upper thighs to full heads, all hands fully within frame. Dynamic compact horizontal group, 3:2 canvas, clean cutout edges, authentic anatomy, natural hands. No new people, no ball, no props, no scenery, no added text, no graphical effects, no shadows on ground. Transparent background with actual alpha channel. This is a sports editorial hero asset, not a complete page design.",
+  "source": "img/cast-official.png",
+  "raw": "img/raw/cast-celebration-generated.png",
+  "output": "img/cast-celebration.png",
+  "note": "以原球員合照進行 AI 姿勢編輯，非實拍照片；第二組請求遭工具 public-figure 限制拒絕。"
+}
