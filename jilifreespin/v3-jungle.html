@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>JILI 免费旋转 · 丛林宝藏</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--ink: #ffffff;
+				--plaque-ratio: 6.2;
+				--btn-ratio: 3.12;
+				--btn2-ratio: 3.14;
+				--footer-ratio: 2.31;
+				--face-inset: 11.0%;
+				--go-ratio: 420 / 512;
+				--go-center: -59.0%;
+				--tile: rgba(255, 255, 255, 0.07);
+				--base: #04231a;
+				--soft: rgba(226, 244, 226, 0.88);
+				--accent: #f5cf6a;
+				--glow: rgba(60, 220, 190, 0.45);
+				--panel-a: rgba(18, 86, 60, 0.9);
+				--panel-b: rgba(5, 38, 28, 0.96);
+				--sticky: #0a4030;
+				--panel-line: rgba(245, 207, 106, 0.6);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 4px rgba(255, 255, 255, 0.04);
+				--tile-line: rgba(90, 220, 190, 0.3);
+				--tile-today: rgba(60, 220, 190, 0.16);
+				--plaque-ink: #fff0c2;
+				--plaque-shadow: 0 2px 0 #06281c;
+				--cta-ink: #4a2f05;
+				--cta-shadow: 0 1px 0 rgba(255, 244, 200, 0.8);
+				--cta2-ink: #ffffff;
+				--cta2-shadow: 0 2px 0 #06402c;
+				--modal-bg: #f6fbf2;
+				--modal-fg: #0d4030;
+				--modal-accent: #0f8a5a;
+				--me-ink: #3a2a04;
+				--img-bg: url(img/v3/bg.jpg);
+				--img-bg-h5: url(img/v3/bg-h5.jpg);
+				--img-plaque: url(img/v3/plaque.png);
+				--img-btn: url(img/v3/btn.png);
+				--img-btn2: url(img/v3/btn2.png);
+				--img-footer: url(img/v3/footer.png);
+				--img-coin: url(img/v3/fx/coin-1.png);
+				--img-wheel: url(img/v3/wheel.png);
+				--img-go: url(img/v3/go.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="layout-mirror">
+		<div class="page">
+			<header class="hero">
+				<div class="hero__text">
+					<h1 class="sr-only">JILI 免费旋转</h1>
+					<span class="hero__title shine" style="--mask: url(img/v3/title.png)"><img src="img/v3/title.png" alt="JILI 免费旋转" /></span>
+					<p class="hero__slogan">单笔存款 <b class="num">≥ 300</b><br />就获得一次转轮盘机会</p>
+				</div>
+				<img class="hero__art hero__art--still" src="img/v3/hero.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 轉盤 + 次數 -->
+				<section class="panel play">
+					<h2 class="plaque">幸运轮盘</h2>
+					<div class="play__body">
+						<div class="play__wheel">
+							<div class="wheel">
+								<!-- 盤面由程式依獎項表繪製，圖只負責外框與中央按鈕 -->
+								<div class="wheel__disc"><canvas data-wheel aria-label="奖项轮盘"></canvas></div>
+								<button class="wheel__go" data-spin aria-label="开始抽奖"></button>
+							</div>
+							<p class="status" data-status></p>
+						</div>
+
+						<div class="jl-side">
+							<div class="counter">
+								<img src="img/v3/icon-wheel.png" alt="" />
+								<p>剩余抽奖次数：<b class="num" data-play>0</b></p>
+							</div>
+							<div class="counter">
+								<img src="img/v3/prize-s.png" alt="" />
+								<p>剩余JILI免费旋转次数：<b class="num" data-free>0</b><small data-expire></small></p>
+							</div>
+							<div class="actions jl-actions">
+								<button class="cta is-live" data-spin data-cta>开始抽奖</button>
+								<button class="cta cta--alt" data-play-now>玩JILI免费旋转</button>
+							</div>
+							<button class="log-link" data-to-log><img src="img/v3/icon-log.png" alt="" />记录</button>
+						</div>
+					</div>
+				</section>
+
+				<!-- 優惠詳情：步驟圖解 + 獎項表（獎項名稱來自 API） -->
+				<section class="panel details">
+					<h2 class="plaque">优惠详情</h2>
+					<p class="lead">单笔存款≥300，就获得一次转轮盘机会，由存款到账户通知活动</p>
+					<div class="steps">
+						<div class="step"><img src="img/v3/icon-deposit.png" alt="" /><span><small>STEP 1</small>单笔存款≥300</span></div>
+						<i class="steps__arrow"></i>
+						<div class="step"><img src="img/v3/icon-wheel.png" alt="" /><span><small>STEP 2</small>获得轮盘机会</span></div>
+						<i class="steps__arrow"></i>
+						<div class="step"><img src="img/v3/prize-m.png" alt="" /><span><small>STEP 3</small>抽中免费旋转</span></div>
+						<i class="steps__arrow"></i>
+						<div class="step"><img src="img/v3/icon-slot.png" alt="" /><span><small>STEP 4</small>玩JILI老虎机</span></div>
+					</div>
+					<ul class="awards" data-awards></ul>
+				</section>
+
+				<!-- 獎勵記錄 -->
+				<section class="panel records" data-log-panel>
+					<h2 class="plaque">奖励记录</h2>
+					<p class="hint">JILI免费旋转奖励记录</p>
+					<div class="rec__head rec--3"><span>编号</span><span>奖励</span><span>时间</span></div>
+					<ul class="rec rec--3" data-rec></ul>
+					<div class="rec__empty" data-rec-empty></div>
+				</section>
+
+				<!-- 條款 -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">条款和条件</h2>
+					<ol class="terms">
+						<li>上述免费旋转和奖金仅用于JILI老虎机。</li>
+						<li>中奖奖金为现金，提款前需完成奖金1倍投注额。未使用的免费旋转将继续累积。一旦进入游戏，您需要在退出游戏之前完成游戏中的所有次数。</li>
+						<li>所有优惠活动仅适用于一个帐户、地址、电子邮件、电话号码、IP，并且违反规则的玩家将被取消资格。</li>
+						<li>如果新利体育发现玩家欺诈、违规、违反优惠规则或滥用优惠。我们可能会在事先通知的情况下锁定帐户。</li>
+						<li>新利体育保留根据我们的判断修改、取消、收回或拒绝任何优惠的权利。</li>
+						<li>在争议情况下，新利体育做出的所有决定将被视为最终决定。</li>
+					</ol>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 彈窗：中獎結果與提示共用 -->
+		<div class="modal" data-modal hidden>
+			<div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<img class="modal__art" data-modal-art src="img/v3/prize-m.png" alt="" />
+				<p class="modal__title" id="modal-title" data-modal-title></p>
+				<p class="modal__sub" data-modal-sub></p>
+				<p class="modal__amount" data-modal-amount></p>
+				<p class="modal__note" data-modal-note></p>
+				<div class="modal__actions">
+					<button class="cta" data-modal-ok></button>
+					<button class="cta cta--alt" data-modal-close>关闭</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-s="guest">未登录</button>
+			<button data-s="ready">可抽奖</button>
+			<button data-s="empty">次数用完</button>
+			<button data-s="none">尚未存款</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v3", "wheel": {"sectors": [["#ffe9a8", "#dba63a"], ["#1c9a6c", "#0a4a34"]], "text": ["#0d4a34", "#ffe9b0"], "line": "#f5cf6a"}};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/jili.js"></script>
+	</body>
+</html>

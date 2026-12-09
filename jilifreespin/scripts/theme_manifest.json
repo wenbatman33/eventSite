@@ -1,0 +1,212 @@
+{
+	"common": "Polished commercial iGaming slot machine free spins prize wheel promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Wide landscape background plate for a slot machine free spins prize wheel promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Tall portrait background plate for the mobile version of a slot machine free spins prize wheel promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Game logo lettering in two centred lines. The first line is the four capital Latin letters J I L I, smaller, plain bold letters only (not any company logo). The second line is the Simplified Chinese text「免费旋转」, large, which must contain exactly these four characters in this order, each written correctly with standard strokes: 免 费 旋 转. {title} Nothing else in the image: no subtitle, no other words, no objects. The lettering fills about 85% of the width, centred."
+		},
+		{
+			"id": "hero",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1000
+			},
+			"prompt": "Key visual illustration for a slot machine free spins promotion, one compact dynamic composition, centred, filling about 88% of the canvas. A chunky stylised slot machine with its three reels showing 7 7 7 and its lever pulled, a fountain of plain gold coins bursting from its tray, and several large round spin tokens marked only with a circular arrow flying out. {hero} The only glyphs allowed are the three big digits 7 7 7 on the reels; no other text or letters anywhere."
+		},
+		{
+			"id": "wheel",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "wheel"
+			},
+			"prompt": "Top-down, perfectly front-facing, perfectly circular prize wheel FRAME with NO numbers and NO text. {wheel} Everything inside the ring is one completely flat, empty, uniform disc: no sector lines, no segments, no pattern, no numbers, no centre hub, no button, no pointer, no arrow, no stand. The wheel is centred and nearly fills the square canvas with a small even margin."
+		},
+		{
+			"id": "go",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "go"
+			},
+			"prompt": "Top-down front-facing centre hub button for a prize wheel, shaped like a round button with a short triangular pointer tip rising from its top edge and pointing straight up (a rounded map-pin silhouette pointing up). {go} In the middle of the dome the bold capital letters GO. Exactly the two letters G and O, nothing else. Centred, fills about 80% of the canvas height."
+		},
+		{
+			"id": "prizes",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 1,
+				"names": [
+					"prize-s",
+					"prize-m",
+					"prize-l"
+				],
+				"square": 240
+			},
+			"prompt": "Three separate game reward icons side by side in a strict grid of 3 columns and 1 row, each fully inside the centre of its own cell with clear empty gaps between them, never touching, same lighting, chunky readable 3D shapes. {icon_style} Left: one single round free-spin token, a thick coin embossed only with a circular arrow. Middle: a neat stack of five of the same round tokens with one leaning against it. Right: an open treasure chest overflowing with the same round tokens and sparkles. No text, no letters, no digits anywhere."
+		},
+		{
+			"id": "icons",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"icon-deposit",
+					"icon-wheel",
+					"icon-slot",
+					"icon-log",
+					"icon-turnover",
+					"icon-shield"
+				],
+				"square": 160
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a wallet with a gold coin dropping into it; (2) a small prize wheel with coloured sectors; (3) a compact slot machine with three blank reels and a lever; (4) a clipboard with a checklist of blank lines; (5) a stack of gold coins circled by a curved arrow; (6) a shield with a check mark. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800,
+				"ratio": "--plaque-ratio"
+			},
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 1,
+				"rows": 2,
+				"names": [
+					"btn",
+					"btn2"
+				],
+				"w": 640,
+				"ratios": [
+					"--btn-ratio",
+					"--btn2-ratio"
+				]
+			},
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1920,
+				"ratio": "--footer-ratio"
+			},
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 2,
+				"thumb": 160,
+				"names": [
+					"fx/coin-1",
+					"fx/coin-2",
+					"fx/coin-3",
+					"fx/coin-4",
+					"fx/ribbon-1",
+					"fx/ribbon-2",
+					"fx/ribbon-3",
+					"fx/ribbon-4"
+				]
+			},
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "霓虹紫金",
+			"style": "Palette: deep violet and royal purple, hot magenta neon, bright gold. Glamorous night casino mood.",
+			"bg": "A glamorous casino hall with no people: rows of glowing magenta and violet neon arches receding into the distance at the top centre, gold spotlights fanning from the two top corners, floating sparkles; below it fades into deep violet-black.",
+			"title": "Thick bold rounded custom display lettering, polished gold faces with a hot magenta neon outline glow and a deep purple extrusion below, a few small sparkles.",
+			"hero": "The machine is glossy purple with polished gold trim and magenta neon tubes.",
+			"wheel": "Thick ornate polished gold outer ring decorated with a narrow magenta enamel band, with 24 evenly spaced round warm-white glowing light bulbs set into it, and a thin darker gold inner bevel. The inner disc is flat deep violet.",
+			"go": "Polished gold dome with a darker gold bevelled rim and gold pointer tip; the letters GO are bold deep purple with a thin cream outline.",
+			"icon_style": "Rendered in glossy purple and gold with magenta accents.",
+			"plaque": "A deep purple banner bar with a polished gold bevelled border, rounded ends and a small gold four-point star ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy magenta-purple button face with a gold bevelled rim.",
+			"footer": "A casino floor scene: stacks of poker chips, piles of plain gold coins, dice, a row of small slot machines, playing cards, velvet ropes, gold stars, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed star shape, no characters.",
+			"fx_b": "one magenta confetti streamer, one gold confetti streamer, one small purple poker chip, one gold four-point sparkle star."
+		},
+		"v2": {
+			"name": "糖果乐园",
+			"style": "Palette: bright sky blue, candy pink, sunny yellow, mint and white. Cheerful daytime candy carnival mood.",
+			"bg": "A bright candy carnival with no people under a clear blue sky: striped carnival tents, a ferris wheel and bunting flags at the top, giant lollipops and candy canes at the two top corners, fluffy white clouds; below it fades into soft sky blue.",
+			"title": "Chunky bubbly candy-like custom display lettering, glossy white-to-yellow faces with a candy pink outline and a deep blue extrusion below, a few sugar sparkles.",
+			"hero": "The machine is glossy candy pink and sky blue with white trim, decorated with lollipops and striped candy.",
+			"wheel": "Thick glossy candy-striped pink and white outer ring with 24 evenly spaced round yellow glowing light bulbs set into it, and a thin white inner bevel. The inner disc is flat sky blue.",
+			"go": "Glossy sunny yellow dome with a white bevelled rim and yellow pointer tip; the letters GO are bold candy pink with a thin white outline.",
+			"icon_style": "Rendered in glossy candy pink, sky blue and yellow.",
+			"plaque": "A candy pink banner bar with a thick white bevelled border, softly rounded ends and a small swirl lollipop ornament at the left end and the right end.",
+			"btn": "Glossy sunny yellow button face with an orange bevelled rim.",
+			"btn2": "Glossy sky blue button face with a white bevelled rim.",
+			"footer": "A candy land scene: giant swirl lollipops, striped candy canes, gumdrops, jelly beans, wrapped sweets, cupcakes, a gumball machine, candy floss clouds, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed heart shape, no characters.",
+			"fx_b": "one pink wrapped candy, one small swirl lollipop, one blue confetti streamer, one yellow star sprinkle."
+		},
+		"v3": {
+			"name": "丛林宝藏",
+			"style": "Palette: deep emerald and jungle green, ancient gold, turquoise gems, warm torch orange. Adventurous lost temple treasure mood.",
+			"bg": "A lost jungle temple with no people: moss-covered carved stone pillars and a golden temple doorway glowing at the top centre, huge tropical leaves and hanging vines at the two top corners, shafts of sunlight and fireflies; below it fades into deep emerald green.",
+			"title": "Heavy chiselled stone-carved custom display lettering, ancient gold faces with an emerald green outline and a dark mossy stone extrusion below, small turquoise gem accents.",
+			"hero": "The machine is carved from mossy temple stone with ancient gold plating, turquoise gems and jungle leaves around it.",
+			"wheel": "Thick carved ancient gold outer ring inlaid with a narrow band of turquoise gems, with 24 evenly spaced round warm amber glowing light bulbs set into it, and a thin dark stone inner bevel. The inner disc is flat deep emerald green.",
+			"go": "Ancient gold dome with a carved darker gold rim and gold pointer tip; the letters GO are bold deep emerald green with a thin cream outline.",
+			"icon_style": "Rendered in ancient gold and emerald green with turquoise accents.",
+			"plaque": "A carved mossy stone banner bar with an ancient gold bevelled border, stepped temple-cut ends and a small turquoise gem ornament at the left end and the right end.",
+			"btn": "Polished ancient gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy emerald green button face with a gold bevelled rim.",
+			"footer": "A jungle treasure scene: an open ancient chest of plain gold coins, golden idols, carved stone blocks, burning torches, tropical leaves and ferns, turquoise gems, a coiled rope, at both sides.",
+			"fx_a": "a plain shiny round ancient gold coin with a simple embossed sun shape, no characters.",
+			"fx_b": "one green tropical leaf, one turquoise gem, one gold confetti streamer, one small golden idol mask."
+		}
+	}
+}

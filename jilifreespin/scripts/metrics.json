@@ -1,0 +1,29 @@
+{
+	"img/v1": {
+		"--face-inset": "10.4%",
+		"--go-ratio": "420 / 510",
+		"--go-center": "-58.8%",
+		"--plaque-ratio": "6.78",
+		"--btn-ratio": "3.17",
+		"--btn2-ratio": "3.14",
+		"--footer-ratio": "3.0"
+	},
+	"img/v2": {
+		"--face-inset": "10.6%",
+		"--go-ratio": "420 / 511",
+		"--go-center": "-58.9%",
+		"--plaque-ratio": "5.26",
+		"--btn-ratio": "3.09",
+		"--btn2-ratio": "3.08",
+		"--footer-ratio": "2.71"
+	},
+	"img/v3": {
+		"--face-inset": "11.0%",
+		"--go-ratio": "420 / 512",
+		"--go-center": "-59.0%",
+		"--plaque-ratio": "6.2",
+		"--btn-ratio": "3.12",
+		"--btn2-ratio": "3.14",
+		"--footer-ratio": "2.31"
+	}
+}
