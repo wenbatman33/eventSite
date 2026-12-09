@@ -1,0 +1,305 @@
+{
+ "common": "Polished commercial iGaming epic fantasy divine shield collection promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+ "items": [
+  {
+   "id": "bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Wide landscape background plate for a epic fantasy divine shield collection promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "bg-h5",
+   "size": "1024x1536",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Tall portrait background plate for the mobile version of a epic fantasy divine shield collection promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "title",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1100
+   },
+   "prompt": "Game logo lettering in one centred line: the two digits「18」followed by the Simplified Chinese text「神之盾现世」. It must contain exactly these glyphs in this order: 1 8 神 之 盾 现 世, each Chinese character written correctly with standard strokes. {title} Nothing else in the image: no subtitle, no other words, no English, no objects. The lettering fills about 90% of the width, centred."
+  },
+  {
+   "id": "hero",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 860
+   },
+   "prompt": "Key visual illustration for an epic fantasy divine shield collection promotion, one compact composition, centred, filling about 90% of the canvas. One grand ornate divine heater shield floating upright above a glowing circular summoning sigil on the ground, with beams of light rising behind it and a ring of several much smaller shields orbiting around it. {hero} No people, no text, no letters, no runes that look like writing, no digits."
+  },
+  {
+   "id": "star",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 420
+   },
+   "prompt": "One single ultimate legendary divine shield emblem seen from the front, a grand final reward trophy with radiating light rays, a large gem in the centre and a pair of small wings behind it, centred, filling about 80% of the canvas. {star} No text, no letters, no digits."
+  },
+  {
+   "id": "gift",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 420
+   },
+   "prompt": "One single small open treasure chest overflowing with gold coins with a warm glow, seen from a three-quarter front view, centred, filling about 75% of the canvas. {gift} No text, no letters, no digits."
+  },
+  {
+   "id": "icons",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "icon-calendar",
+     "icon-search",
+     "icon-coupon",
+     "icon-check",
+     "icon-turnover",
+     "icon-clock"
+    ],
+    "square": 160
+   },
+   "prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a wall calendar page with a small shield stamp; (2) a magnifying glass over a small shield; (3) a blank cash coupon ticket with a ribbon; (4) a round check mark seal medal; (5) a stack of coins with a circular arrow around it; (6) an hourglass. No text, no letters, no digits on any icon."
+  },
+  {
+   "id": "plaque",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 800,
+    "ratio": "--plaque-ratio"
+   },
+   "prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+  },
+  {
+   "id": "btns",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 1,
+    "rows": 2,
+    "names": [
+     "btn",
+     "btn2"
+    ],
+    "w": 640,
+    "ratios": [
+     "--btn-ratio",
+     "--btn2-ratio"
+    ]
+   },
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+  },
+  {
+   "id": "footer",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1920,
+    "ratio": "--footer-ratio"
+   },
+   "prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+  },
+  {
+   "id": "fx",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 4,
+    "rows": 2,
+    "thumb": 160,
+    "names": [
+     "fx/coin-1",
+     "fx/coin-2",
+     "fx/coin-3",
+     "fx/coin-4",
+     "fx/ribbon-1",
+     "fx/ribbon-2",
+     "fx/ribbon-3",
+     "fx/ribbon-4"
+    ]
+   },
+   "prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+  },
+  {
+   "id": "orn1",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "o01",
+     "o02",
+     "o03",
+     "o04",
+     "o05",
+     "o06"
+    ],
+    "square": 260
+   },
+   "prompt": "6 separate fantasy game collectible shields arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, each seen straight from the front, finely hand-painted with believable metal, enamel, gem and leather materials and soft studio lighting. Each shield has a clearly different silhouette, colour and central emblem. Read left to right, top to bottom: (1) a pale gold round shield with a rising sun emblem; (2) a simple round bronze shield with rivets; (3) a heavy dark iron tower shield with thick bands; (4) a grey steel heater shield with a wolf head emblem; (5) a green kite shield wrapped in thorny vines; (6) a light teal winged shield with swirling wind lines. No text, no letters, no runes that look like writing, no digits on any shield."
+  },
+  {
+   "id": "orn2",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "o07",
+     "o08",
+     "o09",
+     "o10",
+     "o11",
+     "o12"
+    ],
+    "square": 260
+   },
+   "prompt": "6 separate fantasy game collectible shields arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, each seen straight from the front, finely hand-painted with believable metal, enamel, gem and leather materials and soft studio lighting. Each shield has a clearly different silhouette, colour and central emblem. Read left to right, top to bottom: (1) an icy blue crystal shield with frost spikes; (2) a red and orange shield with a flame emblem and ember glow; (3) a purple and silver shield with a lightning bolt emblem; (4) a brown stone shield with a mountain emblem and moss; (5) a deep blue shield with a wave emblem and pearl; (6) a dark indigo crescent-moon shield with silver trim. No text, no letters, no runes that look like writing, no digits on any shield."
+  },
+  {
+   "id": "orn3",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "o13",
+     "o14",
+     "o15",
+     "o16",
+     "o17",
+     "o18"
+    ],
+    "square": 260
+   },
+   "prompt": "6 separate fantasy game collectible shields arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, each seen straight from the front, finely hand-painted with believable metal, enamel, gem and leather materials and soft studio lighting. Each shield has a clearly different silhouette, colour and central emblem. Read left to right, top to bottom: (1) a bright gold round shield with a blazing sun face-less disc and rays; (2) a midnight blue shield studded with star gems; (3) a royal red and gold shield with a lion head emblem; (4) a black and crimson shield with a dragon emblem and scales; (5) a red-gold shield with a phoenix emblem and feathered wings; (6) a white and gold radiant holy shield with a large diamond gem and a halo. No text, no letters, no runes that look like writing, no digits on any shield."
+  }
+ ],
+ "themes": {
+  "v1": {
+   "name": "暗金圣殿",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "star",
+    "gift",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: near-black, antique gold, warm amber light, small ruby red accents. Solemn dark sacred temple mood.",
+   "bg": "The interior of a vast dark sacred temple hall with no people: tall shadowed stone pillars at the two sides, shafts of warm golden light falling from above at the top centre, floating gold dust, faint carved arches at the two top corners; below it fades into near-black.",
+   "title": "Stately sharp serif-influenced custom display lettering, antique gold metal faces with a dark bronze extrusion below and a thin bright rim light, one small ruby gem accent.",
+   "hero": "Silver and antique gold shield with a ruby gem, golden light and a golden sigil.",
+   "star": "Antique gold and polished silver with a large ruby gem.",
+   "gift": "Dark wood chest with antique gold fittings.",
+   "icon_style": "Rendered in antique gold, dark bronze and ruby red.",
+   "plaque": "A dark bronze metal banner bar with an antique gold bevelled border, pointed shield-like ends and a small ruby gem ornament at the left end and the right end.",
+   "btn": "Polished antique gold button face with a darker bronze bevelled rim.",
+   "btn2": "Dark gunmetal button face with an antique gold bevelled rim.",
+   "footer": "A temple treasury scene: stone steps, piles of gold coins, ornate shields leaning on pillars, braziers with flames, ruby gems, golden chalices, at both sides.",
+   "fx_a": "a plain shiny round antique gold coin with a simple embossed shield shape, no characters.",
+   "fx_b": "one small gold shield, one ruby gem, one gold spark star, one gold confetti streamer."
+  },
+  "v2": {
+   "name": "冰霜符文",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "star",
+    "gift",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: glacier blue, frosted steel silver, deep navy, pale cyan glow. Cold majestic northern frost mood.",
+   "bg": "A frozen northern mountain sanctuary at night with no people: jagged ice cliffs and frosted stone monoliths at the two sides, a pale cyan aurora and falling snow at the top, icicles at the two top corners; below it fades into deep navy.",
+   "title": "Strong angular custom display lettering that looks forged from frosted steel, silver-blue faces with a deep navy extrusion below, frost on the top edges and a pale cyan glow.",
+   "hero": "Frosted steel and glacier blue crystal shield with a pale cyan gem, icy light and a cyan sigil, ice shards.",
+   "star": "Frosted steel and ice crystal with a large pale blue gem.",
+   "gift": "Frost-covered steel chest with silver fittings.",
+   "icon_style": "Rendered in frosted steel silver, glacier blue and pale cyan.",
+   "plaque": "A deep navy metal banner bar with a frosted steel bevelled border, angular pointed ends and a small ice crystal ornament at the left end and the right end.",
+   "btn": "Glossy pale cyan-white button face with a frosted steel bevelled rim.",
+   "btn2": "Glossy deep glacier blue button face with a silver bevelled rim.",
+   "footer": "A frozen battlefield scene: snow drifts, ice crystals, frosted shields planted in the snow, broken stone monoliths, steel helmets, frozen banners without writing, at both sides.",
+   "fx_a": "a plain shiny round silver coin with a simple embossed shield shape, no characters.",
+   "fx_b": "one small silver shield, one ice crystal shard, one snowflake, one silver confetti streamer."
+  },
+  "v3": {
+   "name": "熔火神铸",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "star",
+    "gift",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: molten orange, ember red, charcoal black, glowing yellow-white heat. Fierce volcanic divine forge mood.",
+   "bg": "A colossal volcanic forge cavern with no people: rivers of glowing lava at the two sides, huge anvils and chains in silhouette, sparks and embers rising, smoke and red glow at the two top corners; below it fades into charcoal black.",
+   "title": "Heavy chiselled custom display lettering that looks like red-hot forged iron, glowing orange-yellow faces with a charcoal black extrusion below, cracks of molten light and small sparks.",
+   "hero": "Blackened iron and molten orange shield with a glowing ember gem, fiery light and a lava-glowing sigil, sparks.",
+   "star": "Blackened iron and glowing molten gold with a large fiery orange gem.",
+   "gift": "Blackened iron chest with glowing red-hot fittings.",
+   "icon_style": "Rendered in blackened iron, molten orange and ember red.",
+   "plaque": "A charcoal iron banner bar with a glowing molten orange bevelled border, hammered pointed ends and a small glowing ember gem ornament at the left end and the right end.",
+   "btn": "Glowing molten orange-gold button face with a blackened iron bevelled rim.",
+   "btn2": "Dark ember red button face with a blackened iron bevelled rim.",
+   "footer": "A forge scene: anvils, hammers, glowing lava cracks, stacks of freshly forged shields, chains, piles of gold coins, embers, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed shield shape and a warm glow, no characters.",
+   "fx_b": "one small iron shield, one glowing ember, one orange spark star, one orange confetti streamer."
+  },
+  "items": {
+   "name": "共用盾牌",
+   "only": [
+    "orn1",
+    "orn2",
+    "orn3"
+   ],
+   "style": "Classic fantasy game collectible shield set, consistent rendering style across all pieces."
+  }
+ }
+}
