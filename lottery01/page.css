@@ -2086,3 +2086,50 @@ button:focus-visible {
 		flex-basis: auto;
 	}
 }
+
+/* ---------- 紅包雨：只在紅包雨開啟期間落下，結束或彈窗開啟時清空 ---------- */
+.rain-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 45;
+	overflow: hidden;
+	pointer-events: none;
+}
+.rain-layer[hidden] {
+	display: none;
+}
+.rain-env {
+	position: absolute;
+	top: 0;
+	padding: 0;
+	pointer-events: auto;
+	cursor: pointer;
+	filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
+	animation: env-fall var(--dur, 4.5s) linear forwards;
+	-webkit-tap-highlight-color: transparent;
+}
+.rain-env img {
+	display: block;
+	width: 100%;
+	rotate: var(--rot, 0deg);
+	animation: env-swing 1.3s ease-in-out infinite alternate;
+}
+.rain-env:hover img {
+	scale: 1.12;
+}
+@keyframes env-fall {
+	from {
+		transform: translate(0, -130%);
+	}
+	to {
+		transform: translate(var(--drift, 0), 112vh);
+	}
+}
+@keyframes env-swing {
+	from {
+		transform: rotate(-9deg);
+	}
+	to {
+		transform: rotate(9deg);
+	}
+}

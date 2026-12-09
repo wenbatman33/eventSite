@@ -63,11 +63,50 @@
 		}).join('');
 	}
 
+	// ---------- 紅包雨：紅包從上方落下，點到就搶 ----------
+	const rainLayer = $('[data-rain-layer]');
+	let rainTimer = null;
+	function spawnEnvelope() {
+		if (rainLayer.children.length >= 12) return;
+		const size = 58 + Math.random() * 46;
+		const b = document.createElement('button');
+		b.className = 'rain-env';
+		b.setAttribute('aria-label', '抢红包');
+		b.innerHTML = `<img src="${IMG}/envelope-closed.png" alt="" />`;
+		b.style.width = `${size}px`;
+		b.style.left = `${Math.random() * Math.max(0, innerWidth - size)}px`;
+		b.style.setProperty('--dur', `${3.6 + Math.random() * 2.6}s`);
+		b.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 120)}px`);
+		b.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 40)}deg`);
+		b.addEventListener('animationend', (e) => e.target === b && b.remove());
+		b.addEventListener('click', () => {
+			// 點到落下的紅包：直接進入搖晃、開啟
+			openEntrance();
+			grab();
+		});
+		rainLayer.appendChild(b);
+	}
+	function syncRain(on) {
+		// 減少動態時不下雨，保留右下角的入口按鈕
+		on = on && !reduceMotion;
+		rainLayer.hidden = !on;
+		if (on && !rainTimer) {
+			spawnEnvelope();
+			rainTimer = setInterval(spawnEnvelope, 430);
+		} else if (!on && rainTimer) {
+			clearInterval(rainTimer);
+			rainTimer = null;
+			rainLayer.innerHTML = '';
+		}
+	}
+
 	// ---------- 資格、紀錄、入口 ----------
 	function renderRain() {
 		const btn = $('[data-rain]');
 		const on = state.phase === 'rain' && state.rainEnd > Date.now();
 		btn.hidden = !on;
+		// 彈窗開著時先停雨，關掉後若紅包雨還沒結束就繼續下
+		syncRain(on && modal.hidden);
 		if (!on) {
 			if (state.phase === 'rain') setPhase('ok');
 			return;
@@ -139,6 +178,7 @@
 	function openEntrance() {
 		env.className = 'env is-entrance';
 		modal.hidden = false;
+		renderRain();
 	}
 	function endRain() {
 		modal.hidden = true;
@@ -183,7 +223,10 @@
 	$$('[data-grab]').forEach((b) => b.addEventListener('click', grab));
 	$('[data-leave]').addEventListener('click', () => env.classList.add('is-leaving'));
 	$('[data-leave-no]').addEventListener('click', () => env.classList.remove('is-leaving'));
-	$('[data-leave-yes]').addEventListener('click', () => (modal.hidden = true));
+	$('[data-leave-yes]').addEventListener('click', () => {
+		modal.hidden = true;
+		renderRain();
+	});
 	$('[data-close]').addEventListener('click', endRain);
 	$('[data-schedule]').addEventListener('click', () => showToast('示意：前往世界杯专区「完整赛程」'));
 	$('[data-top]').addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
