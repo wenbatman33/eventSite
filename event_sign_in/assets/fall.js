@@ -1,0 +1,173 @@
+/* event_sign_in 掉落與撒幣效果：掉落物皆為生成圖素材，每個主題一套（img/<主題>/fx/）
+ * - 一律畫在內容後方，不遮擋文字、道具與按鈕
+ * - 平常畫面保持乾淨，不持續飄落、進場也不撒；只有簽到、領獎時撒一次
+ * - 由 signin.js 呼叫；front: true 時畫在彈窗遮罩上、紅包後方
+ * 對外介面：window.CoinFx.burst({ x, y, count, power, spread, angle, coinRatio, front })
+ */
+(function () {
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+	const SPRITES = {
+		coin: ['coin-1', 'coin-2', 'coin-3', 'coin-4'],
+		ribbon: ['ribbon-1', 'ribbon-2', 'ribbon-3', 'ribbon-4'],
+	};
+	// 掉落物用各主題自己的素材（img/<主題>/fx/）
+	const FX_DIR = `${(window.EVENT_CONFIG && window.EVENT_CONFIG.img) || 'img/v1'}/fx`;
+	const GRAVITY = 1400; // 噴發粒子的重力（px/s²）
+	const MAX_PARTICLES = 260;
+
+	// ---------- 畫布（back：頁面內容後方；front：彈窗卡片後方） ----------
+	function makeCanvas(parent, zIndex) {
+		const c = document.createElement('canvas');
+		c.className = 'fx-canvas';
+		c.setAttribute('aria-hidden', 'true');
+		Object.assign(c.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex });
+		parent.prepend(c);
+		return { el: c, ctx: c.getContext('2d') };
+	}
+	const layers = { back: makeCanvas(document.querySelector('.page') || document.body, '0') };
+	const modal = document.querySelector('[data-modal]');
+	if (modal) {
+		layers.front = makeCanvas(modal, '0');
+		// 彈窗卡片疊在撒幣上方
+		const card = modal.querySelector('.modal__card');
+		if (card) Object.assign(card.style, { position: 'relative', zIndex: '1' });
+	}
+	let W = 0;
+	let H = 0;
+	function resize() {
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		W = window.innerWidth;
+		H = window.innerHeight;
+		for (const l of Object.values(layers)) {
+			l.el.width = W * dpr;
+			l.el.height = H * dpr;
+			l.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		}
+	}
+	resize();
+	window.addEventListener('resize', resize);
+
+	// ---------- 載入圖片 ----------
+	const images = { coin: [], ribbon: [] };
+	const load = (name) =>
+		new Promise((resolve) => {
+			const img = new Image();
+			img.onload = () => resolve(img);
+			img.onerror = () => resolve(null);
+			img.src = `${FX_DIR}/${name}.png`;
+		});
+
+	const rand = (a, b) => a + Math.random() * (b - a);
+	const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+	const particles = [];
+
+	// ---------- 產生粒子 ----------
+	function makeParticle(kind, burst) {
+		const img = pick(images[kind]);
+		if (!img) return null;
+		// depth 越小越遠：尺寸小、較透明、掉得慢
+		const depth = rand(0.45, 1);
+		const base = kind === 'coin' ? rand(26, 46) : rand(34, 64);
+		return {
+			img,
+			kind,
+			burst,
+			size: base * depth * (W < 768 ? 0.8 : 1),
+			alpha: burst ? 1 : 0.5 + depth * 0.5,
+			x: 0,
+			y: 0,
+			vx: 0,
+			vy: 0,
+			rot: rand(0, Math.PI * 2),
+			vr: rand(-2.4, 2.4),
+			// 翻轉相位：用水平縮放模擬金幣、彩帶在空中翻面
+			flip: rand(0, Math.PI * 2),
+			vflip: kind === 'coin' ? rand(3, 7) : rand(1.5, 3.5),
+			sway: rand(0, Math.PI * 2),
+			swayAmp: rand(12, 36),
+			depth,
+		};
+	}
+
+	function burst(opts) {
+		const o = Object.assign({ x: W / 2, y: H / 2, count: 40, power: 900, spread: Math.PI * 0.9, angle: -Math.PI / 2, coinRatio: 0.8, front: false }, opts);
+		for (let i = 0; i < o.count && particles.length < MAX_PARTICLES; i++) {
+			const p = makeParticle(Math.random() < o.coinRatio ? 'coin' : 'ribbon', true);
+			if (!p) continue;
+			const a = o.angle + rand(-o.spread / 2, o.spread / 2);
+			const v = o.power * rand(0.45, 1);
+			p.x = o.x + rand(-12, 12);
+			p.y = o.y + rand(-12, 12);
+			p.vx = Math.cos(a) * v;
+			p.vy = Math.sin(a) * v;
+			p.vr = rand(-8, 8);
+			p.front = o.front && !!layers.front;
+			particles.push(p);
+		}
+		if (particles.length) start();
+	}
+
+	// ---------- 逐格更新 ----------
+	let last = 0;
+	let running = false;
+	function start() {
+		if (running) return;
+		running = true;
+		last = 0;
+		requestAnimationFrame(frame);
+	}
+	function frame(t) {
+		const dt = Math.min((t - last) / 1000 || 0, 0.05);
+		last = t;
+		for (const l of Object.values(layers)) l.ctx.clearRect(0, 0, W, H);
+
+		for (let i = particles.length - 1; i >= 0; i--) {
+			const p = particles[i];
+			p.vy += GRAVITY * dt;
+			p.vx *= 1 - 0.6 * dt; // 空氣阻力
+			p.x += p.vx * dt;
+			p.y += p.vy * dt;
+			p.rot += p.vr * dt;
+			p.flip += p.vflip * dt;
+
+			if (p.y > H + p.size * 2 || p.x < -200 || p.x > W + 200) {
+				particles.splice(i, 1);
+				continue;
+			}
+
+			const sx = p.kind === 'coin' ? 0.25 + 0.75 * Math.abs(Math.cos(p.flip)) : 0.55 + 0.45 * Math.cos(p.flip);
+			const k = p.size / Math.max(p.img.width, p.img.height);
+			const dw = p.img.width * k;
+			const dh = p.img.height * k;
+			const ctx = (p.front ? layers.front : layers.back).ctx;
+			ctx.save();
+			ctx.globalAlpha = p.alpha;
+			ctx.translate(p.x, p.y);
+			ctx.rotate(p.rot);
+			ctx.scale(sx, 1);
+			ctx.drawImage(p.img, -dw / 2, -dh / 2, dw, dh);
+			ctx.restore();
+		}
+		// 撒完就停，不空轉
+		if (particles.length) requestAnimationFrame(frame);
+		else running = false;
+	}
+
+	// ---------- 觸發時機 ----------
+	function centerOf(sel) {
+		const el = document.querySelector(sel);
+		if (!el) return { x: W / 2, y: H / 2 };
+		const r = el.getBoundingClientRect();
+		return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+	}
+
+	Promise.all([...SPRITES.coin.map(load), ...SPRITES.ribbon.map(load)]).then((list) => {
+		images.coin = list.slice(0, SPRITES.coin.length).filter(Boolean);
+		images.ribbon = list.slice(SPRITES.coin.length).filter(Boolean);
+		if (!images.coin.length && !images.ribbon.length) return;
+
+	});
+
+	window.CoinFx = { burst };
+})();

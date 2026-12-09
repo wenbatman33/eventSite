@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>签到月历 · 霓虹街机</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 7.34;
+				--btn-ratio: 2.78;
+				--btn2-ratio: 2.78;
+				--footer-ratio: 2.75;
+				--base: #12052a;
+				--ink: #ffffff;
+				--soft: rgba(236, 222, 255, 0.86);
+				--accent: #5ef2ff;
+				--glow: rgba(255, 70, 190, 0.55);
+				--panel-a: rgba(48, 16, 92, 0.94);
+				--panel-b: rgba(18, 6, 44, 0.97);
+				--sticky: #2a0e52;
+				--panel-line: rgba(255, 90, 200, 0.7);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 70, 190, 0.18), inset 0 0 0 4px rgba(255, 255, 255, 0.03);
+				--tile: rgba(255, 255, 255, 0.07);
+				--tile-line: rgba(94, 242, 255, 0.3);
+				--tile-today: rgba(255, 70, 190, 0.24);
+				--plaque-ink: #ffffff;
+				--plaque-shadow: 0 2px 0 #1a062e;
+				--cta-ink: #ffffff;
+				--cta-shadow: 0 2px 0 rgba(120, 0, 80, 0.8);
+				--cta2-ink: #ffffff;
+				--cta2-shadow: 0 2px 0 #06305a;
+				--me-ink: #12052a;
+				--slogan-bg: rgba(20, 6, 48, 0.74);
+				--slogan-line: rgba(255, 90, 200, 0.7);
+				--top-num: #ffe45e;
+				--top-stroke: #1a062e;
+				--modal-bg: #2a0e52;
+				--modal-fg: #f2e6ff;
+				--modal-accent: #5ef2ff;
+				--img-bg: url(img/v3/bg.jpg);
+				--img-bg-h5: url(img/v3/bg-h5.jpg);
+				--img-plaque: url(img/v3/plaque.png);
+				--img-btn: url(img/v3/btn.png);
+				--img-btn2: url(img/v3/btn2.png);
+				--img-footer: url(img/v3/footer.png);
+				--img-coin: url(img/v3/fx/coin-1.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="signin layout-mirror">
+		<div class="page">
+			<header class="hero">
+				<div class="hero__text">
+					<h1 class="sr-only">签到月历</h1>
+					<p class="chips num"><span data-range></span><span>每日可签到 1 次</span></p>
+					<p class="hero__eyebrow">天天签到 · 天天有奖</p>
+					<span class="hero__title shine" style="--mask: url(img/v3/title.png)"><img src="img/v3/title.png" alt="签到月历" /></span>
+					<p class="hero__slogan">每日签到领取当日奖励，<br />连续签到再享额外奖金。</p>
+					<p class="hero__top">今日签到奖励 <b class="num" data-today-bonus></b></p>
+					<div class="hero__actions">
+						<button class="cta" data-sign></button>
+						<button class="cta cta--alt" data-go="rules">活动规则</button>
+					</div>
+				</div>
+				<div class="tree tree--wide">
+					<img class="hero__art hero__art--still" src="img/v3/hero.png" alt="" />
+				</div>
+			</header>
+
+			<main class="content board">
+				<!-- 簽到月曆：日期、狀態、獎勵金額來自 API，由程式繪製 -->
+				<section class="panel cal" id="calendar">
+					<h2 class="plaque">签到月历</h2>
+					<div class="cal__head">
+						<img src="img/v3/icon-calendar.png" alt="" />
+						<p class="cal__month num" data-month></p>
+						<p class="cal__sum">本月已签到 <b class="num" data-signed>0</b> 天</p>
+						<div class="cal__nav">
+							<button data-prev aria-label="上个月">‹</button>
+							<button data-next aria-label="下个月">›</button>
+						</div>
+					</div>
+					<ul class="cal__grid" data-days></ul>
+					<ul class="cal__legend">
+						<li><img src="img/v3/coin-can.png" alt="" />可签到</li>
+						<li><img src="img/v3/coin-done.png" alt="" />已签到</li>
+						<li><img src="img/v3/coin-miss.png" alt="" />已过期</li>
+					</ul>
+				</section>
+
+				<!-- 累計簽到獎勵：天數、獎金、狀態來自 API -->
+				<section class="panel cum">
+					<h2 class="plaque">累计签到奖励</h2>
+					<div class="cum__tabs" data-tabs role="tablist"></div>
+					<div class="cum__card">
+						<div class="cum__copy">
+							<h3 data-cum-title></h3>
+							<p data-cum-desc></p>
+							<div class="progress">
+								<p class="progress__top"><span>已连续签到</span><b class="num"><i data-streak>0</i>/<span data-cum-days></span> 天</b></p>
+								<div class="progress__bar" role="progressbar" aria-label="连续签到进度" aria-valuemin="0"><i data-bar></i></div>
+							</div>
+							<button class="cta cum__btn" data-claim></button>
+						</div>
+						<img class="cum__gift" src="img/v3/gift.png" alt="" data-gift />
+					</div>
+				</section>
+
+				<!-- 活動規則：正式版為後台提供的內容 -->
+				<section class="panel rules-panel" id="rules">
+					<h2 class="plaque">活动规则</h2>
+					<ul class="rules rules--wide">
+						<li><img src="img/v3/icon-check.png" alt="" /><div><h3>参与方式</h3><p>活动期间每日登录后，点击月历上当日的奖励即可完成签到并获得奖金。</p></div></li>
+						<li><img src="img/v3/icon-gift.png" alt="" /><div><h3>累计奖励</h3><p>连续签到达到指定天数，可在「累计签到奖励」额外领取对应奖金。</p></div></li>
+						<li><img src="img/v3/icon-clock.png" alt="" /><div><h3>签到期限</h3><p>每日奖励仅限当日领取，逾期未签到视为放弃，不予补签。</p></div></li>
+						<li><img src="img/v3/icon-turnover.png" alt="" /><div><h3>流水要求</h3><p>奖金的流水倍数与适用产品，以后台设定的活动说明为准。</p></div></li>
+					</ul>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 簽到完成／獲得獎勵的通知卡 -->
+		<div class="notice" data-notice role="status" hidden>
+			<img src="img/v3/coin-done.png" alt="" />
+			<div>
+				<p class="notice__title" data-notice-title></p>
+				<p class="notice__text">您已获得奖励。</p>
+			</div>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-s="guest">未登录</button>
+			<button data-s="can">可签到</button>
+			<button data-s="done">今日已签</button>
+			<button data-s="streak">可领累计奖</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v3"};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/signin.js"></script>
+	</body>
+</html>

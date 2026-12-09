@@ -1,0 +1,243 @@
+{
+ "common": "Polished commercial iGaming daily check-in calendar reward promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+ "items": [
+  {
+   "id": "bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Wide landscape background plate for a daily check-in calendar reward promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "bg-h5",
+   "size": "1024x1536",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Tall portrait background plate for the mobile version of a daily check-in calendar reward promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "title",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1100
+   },
+   "prompt": "Game logo lettering in one centred line: the Simplified Chinese text「签到月历」. It must contain exactly these four characters in this order: 签 到 月 历, each written correctly with standard strokes. {title} Nothing else in the image: no subtitle, no other words, no English, no digits, no objects. The lettering fills about 90% of the width, centred."
+  },
+  {
+   "id": "hero",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 860
+   },
+   "prompt": "Key visual illustration for a daily check-in reward promotion, one compact composition, centred, filling about 90% of the canvas. One big chunky desk calendar standing slightly angled with blank pages and a large check mark stamp on its front page, surrounded by a pile of gold coins, one wrapped gift box and a few coins flying around. {hero} No people, no text, no letters, no digits anywhere, the calendar pages are blank."
+  },
+  {
+   "id": "gift",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 420
+   },
+   "prompt": "One single large wrapped gift box with a big ribbon bow, its lid slightly open with gold coins and light bursting out, seen from a three-quarter front view, centred, filling about 75% of the canvas. {gift} No text, no letters, no digits."
+  },
+  {
+   "id": "coins",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 1,
+    "names": [
+     "coin-can",
+     "coin-done",
+     "coin-miss"
+    ],
+    "square": 160
+   },
+   "prompt": "3 separate round game reward coin tokens arranged in a strict grid of 3 columns and 1 row, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same size, each seen straight from the front, chunky readable 3D shapes with a thick rim. {coin_style} Left to right: (1) a bright shiny reward coin with a simple embossed star, ready to be collected; (2) the same coin stamped with a big bold check mark in a contrasting colour, meaning collected; (3) the same coin but dull flat grey stone-like and slightly cracked with no shine, meaning missed. No glow halos, no shadows, no text, no letters, no digits, no currency symbols."
+  },
+  {
+   "id": "icons",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "icon-calendar",
+     "icon-coin",
+     "icon-gift",
+     "icon-check",
+     "icon-turnover",
+     "icon-clock"
+    ],
+    "square": 160
+   },
+   "prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a wall calendar with blank pages and a check mark; (2) a hand-sized stack of reward coins; (3) a wrapped gift box; (4) a round check mark seal medal; (5) a stack of coins with a circular arrow around it; (6) an hourglass. No text, no letters, no digits on any icon."
+  },
+  {
+   "id": "plaque",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 800,
+    "ratio": "--plaque-ratio"
+   },
+   "prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+  },
+  {
+   "id": "btns",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 1,
+    "rows": 2,
+    "names": [
+     "btn",
+     "btn2"
+    ],
+    "w": 640,
+    "ratios": [
+     "--btn-ratio",
+     "--btn2-ratio"
+    ]
+   },
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+  },
+  {
+   "id": "footer",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1920,
+    "ratio": "--footer-ratio"
+   },
+   "prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+  },
+  {
+   "id": "fx",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 4,
+    "rows": 2,
+    "thumb": 160,
+    "names": [
+     "fx/coin-1",
+     "fx/coin-2",
+     "fx/coin-3",
+     "fx/coin-4",
+     "fx/ribbon-1",
+     "fx/ribbon-2",
+     "fx/ribbon-3",
+     "fx/ribbon-4"
+    ]
+   },
+   "prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+  }
+ ],
+ "themes": {
+  "v1": {
+   "name": "星河金库",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "gift",
+    "coins",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: deep midnight navy, rich gold, warm amber glow, small sapphire accents. Luxurious starry night treasury mood.",
+   "bg": "A grand night-sky treasury scene with no people: a deep navy starry sky with a soft milky way at the top, golden art-deco arches and pillars at the two sides, strings of small golden stars hanging from the two top corners, drifting gold dust; below it fades into deep navy.",
+   "title": "Bold rounded custom display lettering, rich gold metal faces with a deep navy extrusion below and a thin bright rim light, a few tiny four-point stars sparkling on it.",
+   "hero": "Navy and gold calendar with a gold check stamp, gold coins with star emboss, navy gift box with gold ribbon.",
+   "gift": "Deep navy box with a rich gold ribbon.",
+   "coin_style": "Rich gold coins; the check mark is deep sapphire blue.",
+   "icon_style": "Rendered in rich gold, deep navy and sapphire blue.",
+   "plaque": "A deep navy enamel banner bar with a rich gold bevelled border, softly pointed ends and one small gold four-point star ornament at the left end and the right end.",
+   "btn": "Polished rich gold button face with a darker amber bevelled rim.",
+   "btn2": "Deep sapphire blue button face with a gold bevelled rim.",
+   "footer": "A night treasury scene: stacks and piles of gold coins, navy gift boxes with gold ribbons, golden star trophies, open treasure chests, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed star, no characters.",
+   "fx_b": "one gold four-point star, one small navy gift box with gold ribbon, one sapphire gem, one gold confetti streamer."
+  },
+  "v2": {
+   "name": "晴空海岛",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "gift",
+    "coins",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: bright sky blue, turquoise sea, sunny yellow, white clouds, coral orange accents. Fresh cheerful sunny tropical island holiday mood, light and airy.",
+   "bg": "A bright sunny tropical island seaside with no people: clear light blue sky with fluffy white clouds at the top, palm leaves reaching in from the two top corners, turquoise sea and a sandy beach at the two sides in the distance; below it fades into very pale cream-white.",
+   "title": "Chunky rounded playful custom display lettering, sunny yellow to orange gradient faces with a thick white outline and a deep turquoise extrusion below, small sparkle highlights.",
+   "hero": "White and turquoise calendar with a coral check stamp, sunny gold coins, a yellow gift box with coral ribbon, one small palm leaf and a seashell beside it.",
+   "gift": "Sunny yellow box with a coral orange ribbon.",
+   "coin_style": "Sunny gold coins; the check mark is turquoise green.",
+   "icon_style": "Rendered in sunny yellow, turquoise and coral orange with white highlights.",
+   "plaque": "A turquoise painted wooden signboard bar with a white rope border, rounded ends and one small yellow starfish ornament at the left end and the right end.",
+   "btn": "Glossy sunny orange-yellow button face with a white bevelled rim.",
+   "btn2": "Glossy turquoise button face with a white bevelled rim.",
+   "footer": "A sunny beach scene: sand dunes, treasure chests with gold coins, seashells, starfish, palm leaves, beach balls, gift boxes, at both sides.",
+   "fx_a": "a plain shiny round sunny gold coin with a simple embossed star, no characters.",
+   "fx_b": "one yellow starfish, one pink seashell, one turquoise gem, one coral confetti streamer."
+  },
+  "v3": {
+   "name": "霓虹街机",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "gift",
+    "coins",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: deep purple, hot magenta pink, electric cyan, neon yellow highlights. Energetic retro-futuristic neon arcade night mood.",
+   "bg": "A neon arcade city night scene with no people: glowing magenta and cyan neon tube frames and blank neon signs at the two sides, a purple skyline with light beams at the top, glowing grid lines converging at the two top corners; below it fades into deep purple-black.",
+   "title": "Bold slanted retro arcade custom display lettering, chrome faces with a magenta-to-cyan gradient reflection, a glowing neon magenta outline and a deep purple extrusion below.",
+   "hero": "Purple calendar with a glowing cyan check stamp, neon-rimmed gold coins, a magenta gift box with cyan ribbon, small neon lightning bolts.",
+   "gift": "Hot magenta box with an electric cyan ribbon and neon glow edges.",
+   "coin_style": "Gold coins with a magenta rim; the check mark is electric cyan.",
+   "icon_style": "Rendered in hot magenta, electric cyan and gold with deep purple shading.",
+   "plaque": "A deep purple glossy banner bar framed by a glowing magenta neon tube border, angled ends and one small cyan neon star ornament at the left end and the right end.",
+   "btn": "Glossy hot magenta-pink button face with a chrome bevelled rim.",
+   "btn2": "Glossy electric cyan-blue button face with a chrome bevelled rim.",
+   "footer": "A neon arcade prize scene: stacks of gold tokens, prize gift boxes, arcade joysticks, neon tube shapes, glowing trophies, at both sides.",
+   "fx_a": "a plain shiny round gold arcade token with a magenta rim and a simple embossed star, no characters.",
+   "fx_b": "one cyan neon star, one magenta lightning bolt, one purple gem, one neon yellow confetti streamer."
+  }
+ }
+}
