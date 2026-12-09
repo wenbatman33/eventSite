@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>复活节彩蛋活动 · 黑金盛典</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 8.7;
+				--btn-ratio: 3.08;
+				--btn2-ratio: 3.06;
+				--footer-ratio: 2.75;
+				--base: #0a0906;
+				--ink: #ffffff;
+				--soft: rgba(240, 232, 214, 0.84);
+				--accent: #f5cd7a;
+				--glow: rgba(245, 205, 122, 0.45);
+				--panel-a: rgba(44, 36, 20, 0.92);
+				--panel-b: rgba(12, 10, 6, 0.97);
+				--sticky: #1e1a10;
+				--panel-line: rgba(245, 205, 122, 0.6);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 0 0 4px rgba(255, 255, 255, 0.03);
+				--tile: rgba(255, 255, 255, 0.06);
+				--tile-line: rgba(245, 205, 122, 0.26);
+				--tile-today: rgba(245, 205, 122, 0.14);
+				--plaque-ink: #fff0c2;
+				--plaque-shadow: 0 2px 0 #000;
+				--cta-ink: #3a2a05;
+				--cta-shadow: 0 1px 0 rgba(255, 244, 200, 0.8);
+				--cta2-ink: #f5cd7a;
+				--cta2-shadow: 0 2px 0 #000;
+				--me-ink: #2a1e04;
+				--img-bg: url(img/v1/bg.jpg);
+				--img-bg-h5: url(img/v1/bg-h5.jpg);
+				--img-plaque: url(img/v1/plaque.png);
+				--img-btn: url(img/v1/btn.png);
+				--img-btn2: url(img/v1/btn2.png);
+				--img-footer: url(img/v1/footer.png);
+				--img-coin: url(img/v1/fx/coin-1.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body>
+		<div class="page">
+			<header class="hero">
+				<div class="hero__text">
+					<h1 class="sr-only">复活节彩蛋活动</h1>
+					<span class="hero__title shine" style="--mask: url(img/v1/title.png)"><img src="img/v1/title.png" alt="复活节彩蛋" /></span>
+					<p class="hero__sub">砸彩蛋 · 赢奖金</p>
+					<p class="hero__slogan">即日起 ~ 活动随时可能结束</p>
+					<p class="hero__date num"><img src="img/v1/icon-coins.png" alt="" />奖金 5 ~ 55,555</p>
+				</div>
+				<img class="hero__art hero__art--still" src="img/v1/hero.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 本場次：階段、倒數與投注進度都由程式依狀態繪製 -->
+				<section class="panel round">
+					<h2 class="plaque">本场活动</h2>
+					<p class="round__state" data-state-text></p>
+					<ol class="phases" data-phases>
+						<li data-p="bet"><b class="num" data-t-start></b><span>活动开始<br />累计投注</span></li>
+						<li data-p="wait"><b class="num" data-t-close></b><span>投注截止<br />等待抽奖</span></li>
+						<li data-p="smash"><b class="num" data-t-smash></b><span>砸彩蛋<br />开启</span></li>
+						<li data-p="end"><b class="num" data-t-end></b><span>本场<br />结束</span></li>
+					</ol>
+					<div class="timer" data-timer></div>
+					<div class="bet">
+						<p class="bet__text" data-bet-text></p>
+						<div class="bet__bar"><i data-bet-bar></i></div>
+					</div>
+					<!-- 三顆彩蛋：被抽中且砸蛋開啟時才能點 -->
+					<div class="nest" data-nest>
+						<button class="nest__egg" data-open aria-label="砸彩蛋"><img src="img/v1/egg.png" alt="" /></button>
+						<button class="nest__egg" data-open aria-label="砸彩蛋"><img src="img/v1/egg.png" alt="" /></button>
+						<button class="nest__egg" data-open aria-label="砸彩蛋"><img src="img/v1/egg.png" alt="" /></button>
+						<img class="nest__hammer" src="img/v1/hammer.png" alt="" />
+					</div>
+					<div class="actions">
+						<button class="cta" data-cta></button>
+					</div>
+					<p class="hint" data-hint></p>
+				</section>
+
+				<!-- 活動詳情 -->
+				<section class="panel flow-panel">
+					<h2 class="plaque">活动详情</h2>
+					<p class="intro__text">活动期间每两小时进行一场（自偶数整点开始，例如 <b class="num">18:00</b>、<b class="num">20:00</b>）。只要在活动开始后 <b class="num">30</b> 分钟内累计投注满 <b class="num">1000</b>，即可在该小时的 <b class="num">50</b> 分参与砸彩蛋活动。</p>
+					<div class="flow flow--4">
+						<div class="flow__step">
+							<img src="img/v1/icon-clock.png" alt="" />
+							<h3>偶数整点开始</h3>
+							<p>每两小时一场<br />如 <b class="num">18:00</b>、<b class="num">20:00</b></p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="img/v1/icon-chips.png" alt="" />
+							<h3>累计投注满 1000</h3>
+							<p>活动开始后<br /><b class="num">30 分钟</b>内完成</p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="img/v1/icon-shield.png" alt="" />
+							<h3>系统自动抽选</h3>
+							<p>从达标玩家中<br />抽出幸运玩家</p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="img/v1/icon-egg.png" alt="" />
+							<h3>50 分砸彩蛋</h3>
+							<p>选择一个蛋去砸<br />奖金 <b class="num">5 ~ 55,555</b></p>
+						</div>
+					</div>
+					<p class="example"><img src="img/v1/icon-mail.png" alt="" /><span>举例：20 位玩家在 <b class="num">18:00 ~ 18:30</b> 各完成至少 1,000 投注，系统将于 <b class="num">18:50 ~ 19:00</b> 自动从中抽出 11 位玩家参与幸运抽奖。</span></p>
+				</section>
+
+				<!-- 獎金金額 -->
+				<section class="panel prize">
+					<h2 class="plaque">奖金金额与数量</h2>
+					<div class="prize__box">
+						<img src="img/v1/egg-broken.png" alt="" />
+						<p><b class="num">5 ~ 55,555</b><span>奖金</span></p>
+					</div>
+				</section>
+
+				<!-- 條款 -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">条款和条件</h2>
+					<ol class="terms">
+						<li><div>奖金需要完成1倍流水后才能提款。</div></li>
+						<li><div>每局游戏的投注金额1000无限制，但需结算后才能抽奖。</div></li>
+						<li><div>系统只给抽中资格的玩家进行砸彩蛋，如果没有砸到彩蛋说明玩家没有被抽中。</div></li>
+						<li><div>若玩家被抽中但不在线，将以站内信的方式给玩家进行抽奖，有效期为2天。</div></li>
+						<li><div>每位玩家不限抽奖次数和金额。</div></li>
+						<li><div>所有优惠只适用于一个账户、地址、邮箱、电话号码及IP。违反规则的玩家将取消优惠资格。</div></li>
+						<li><div>如果新利体育发现玩家欺诈、违规、违反优惠规则或滥用优惠。我们可能会在事先通知的情况下锁定帐户。</div></li>
+						<li><div>新利体育保留随时修改、取消、撤回或拒绝任何优惠的权利。</div></li>
+						<li><div>在任何争议情况下，新利体育的决定将占优势。</div></li>
+					</ol>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 砸彩蛋彈窗：選一顆 → 搖晃 → 三顆同時破開，選中的那顆為獲得的獎金 -->
+		<div class="modal" data-modal hidden>
+			<div class="smash" data-smash role="dialog" aria-modal="true" aria-labelledby="smash-title">
+				<p class="smash__title" id="smash-title">点击砸彩蛋！</p>
+				<p class="smash__sub">选择一个蛋去砸</p>
+				<ul class="smash__eggs" data-eggs></ul>
+				<div class="modal__actions smash__actions">
+					<button class="cta" data-confirm>确认</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-phase="soon">活动即将开始</button>
+			<button data-phase="bet">进行中 · 未达标</button>
+			<button data-phase="wait">已达标 · 等待抽奖</button>
+			<button data-phase="smash">被抽中 · 可砸蛋</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v1"};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/easter.js"></script>
+	</body>
+</html>

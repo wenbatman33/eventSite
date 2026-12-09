@@ -1,0 +1,203 @@
+{
+	"common": "Polished commercial iGaming Easter egg smashing bonus promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Wide landscape background plate for an Easter egg smashing bonus promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Tall portrait background plate for the mobile version of an Easter egg smashing bonus promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Game logo lettering in one centred line: the Simplified Chinese text「复活节彩蛋」, which must contain exactly these five characters in this order, each written correctly with standard strokes: 复 活 节 彩 蛋. {title} Nothing else in the image: no subtitle, no other words, no English, no digits, no objects. The lettering fills about 88% of the width, centred."
+		},
+		{
+			"id": "hero",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Key visual illustration for an Easter egg smashing bonus promotion, one compact composition, centred, filling about 88% of the canvas. Three large glossy decorated eggs standing close together, the middle one cracked open at the top with a burst of light and plain gold coins and casino chips spilling out, and a small wooden mallet resting against it. {hero} No people, no animals with faces, no text, no letters, no digits, no currency symbols on the coins or chips."
+		},
+		{
+			"id": "eggs",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 2,
+				"rows": 1,
+				"names": [
+					"egg",
+					"egg-broken"
+				],
+				"square": 360
+			},
+			"prompt": "Two separate game prop illustrations side by side in a strict grid of 2 columns and 1 row, each fully inside the centre of its own half with a wide empty gap between them, never touching, same scale, seen straight from the front. Left: one whole intact upright decorated egg. Right: the same egg smashed open, its lower half standing like a jagged cup with a few shell fragments beside it and a soft glow with plain gold coins rising out of it. {egg} No text, no letters, no digits, no symbols on the egg or the coins."
+		},
+		{
+			"id": "hammer",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 300
+			},
+			"prompt": "One single small mallet hammer game prop seen from the front, tilted about 30 degrees as if about to strike, centred, filling about 75% of the canvas. {hammer} No text, no letters, no hands."
+		},
+		{
+			"id": "icons",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"icon-clock",
+					"icon-chips",
+					"icon-egg",
+					"icon-mail",
+					"icon-coins",
+					"icon-shield"
+				],
+				"square": 160
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) an alarm clock; (2) a stack of casino chips; (3) a decorated egg with a small mallet; (4) a sealed mail envelope with a small egg badge; (5) a stack of gold coins circled by a curved arrow; (6) a shield with a check mark. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800,
+				"ratio": "--plaque-ratio"
+			},
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 1,
+				"rows": 2,
+				"names": [
+					"btn",
+					"btn2"
+				],
+				"w": 640,
+				"ratios": [
+					"--btn-ratio",
+					"--btn2-ratio"
+				]
+			},
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1920,
+				"ratio": "--footer-ratio"
+			},
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 2,
+				"thumb": 160,
+				"names": [
+					"fx/coin-1",
+					"fx/coin-2",
+					"fx/coin-3",
+					"fx/coin-4",
+					"fx/ribbon-1",
+					"fx/ribbon-2",
+					"fx/ribbon-3",
+					"fx/ribbon-4"
+				]
+			},
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "黑金盛典",
+			"style": "Palette: deep black and charcoal, polished gold, champagne and silver accents. Luxurious black-tie casino gala mood.",
+			"bg": "A dark luxurious stage with no people: soft golden spotlights from the two top corners, faint large silhouettes of casino chips and coins in the darkness, floating gold dust; below it fades into pure black.",
+			"title": "Bold slightly italic elegant custom display lettering, polished gold faces with a dark bronze extrusion below and a thin bright rim light, a few small sparkles.",
+			"hero": "The eggs are polished gold, brushed silver and bronze metal with fine engraved bands, on a black background mood with warm gold light.",
+			"egg": "The egg is polished gold with fine engraved bands and a dark bronze base ring.",
+			"hammer": "Polished gold mallet head with a black lacquer handle and gold bands.",
+			"icon_style": "Rendered in polished gold and black with champagne highlights.",
+			"plaque": "A black lacquer banner bar with a polished gold bevelled border, chevron-cut ends and a small gold egg ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy black button face with a gold bevelled rim.",
+			"footer": "A gala table scene: gold, silver and bronze eggs, stacks of casino chips, piles of plain gold coins, gold ribbons, champagne-coloured confetti, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed egg shape, no characters.",
+			"fx_b": "one small gold egg, one black and gold casino chip, one gold confetti streamer, one piece of gold egg shell."
+		},
+		"v2": {
+			"name": "春日花园",
+			"style": "Palette: fresh spring green, pastel pink, soft yellow, sky blue and lilac. Sunny cheerful spring garden mood.",
+			"bg": "A sunny spring meadow with no people and no animals: rolling green hills and a soft blue sky with fluffy clouds at the top, blossoming branches and tulips at the two top corners, drifting petals; below it fades into soft fresh green.",
+			"title": "Chunky rounded playful custom display lettering, white-to-yellow glossy faces with a pastel pink outline and a fresh green extrusion below, tiny flower accents.",
+			"hero": "The eggs are painted in pastel pink, sky blue and soft yellow with stripes, dots and zigzag bands, sitting on grass with tulips and daisies.",
+			"egg": "The egg is pastel pink with white zigzag bands, yellow dots and a sky blue stripe, sitting on a small tuft of grass.",
+			"hammer": "Painted wooden toy mallet with a pastel pink head, a yellow band and a natural wood handle tied with a ribbon.",
+			"icon_style": "Rendered in glossy pastel pink, sky blue, yellow and fresh green.",
+			"plaque": "A pastel pink banner bar with a thick white bevelled border, softly rounded ends and a small daisy flower ornament at the left end and the right end.",
+			"btn": "Glossy sunny yellow button face with an orange bevelled rim.",
+			"btn2": "Glossy fresh green button face with a white bevelled rim.",
+			"footer": "A spring garden scene: a woven basket of painted eggs, tulips, daisies, grass tufts, a wooden fence, ribbons, plain gold coins, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed flower shape, no characters.",
+			"fx_b": "one small pastel pink painted egg, one small sky blue painted egg, one pink flower petal, one piece of pastel egg shell."
+		},
+		"v3": {
+			"name": "幻彩星夜",
+			"style": "Palette: deep indigo and violet night, iridescent teal and magenta, glowing gold stars. Magical starlit night mood.",
+			"bg": "A magical night sky with no people: a glowing aurora in teal and magenta across the top, a crescent moon and many stars, silhouettes of crystal trees at the two top corners, drifting sparkles; below it fades into deep indigo.",
+			"title": "Elegant bold fantasy custom display lettering, glowing gold faces with an iridescent teal-to-magenta outline and a deep indigo extrusion below, small star sparkles.",
+			"hero": "The eggs are iridescent crystal in teal, violet and magenta with gold filigree bands and tiny stars, glowing from within.",
+			"egg": "The egg is iridescent violet crystal with gold filigree bands and small star inlays, softly glowing.",
+			"hammer": "A magical mallet with a faceted violet crystal head, gold fittings and a gold handle topped with a small star.",
+			"icon_style": "Rendered in glowing gold, violet and teal.",
+			"plaque": "A deep indigo banner bar with a polished gold bevelled border, pointed ends and a small gold star ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy violet button face with a gold bevelled rim.",
+			"footer": "A starlit treasure scene: iridescent crystal eggs, glowing crystals, plain gold coins, gold stars, a crescent moon ornament, sparkling dust, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed star shape, no characters.",
+			"fx_b": "one small iridescent violet egg, one gold star, one teal crystal shard, one piece of violet egg shell."
+		}
+	}
+}
