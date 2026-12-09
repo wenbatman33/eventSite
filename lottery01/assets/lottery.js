@@ -67,8 +67,10 @@
 	const rainLayer = $('[data-rain-layer]');
 	let rainTimer = null;
 	function spawnEnvelope() {
-		if (rainLayer.children.length >= 12) return;
-		const size = 58 + Math.random() * 46;
+		// 手機螢幕窄：紅包縮小、同時數量減半，避免蓋住內容
+		const narrow = innerWidth < 600;
+		if (rainLayer.children.length >= (narrow ? 6 : 12)) return;
+		const size = narrow ? 44 + Math.random() * 28 : 58 + Math.random() * 46;
 		const b = document.createElement('button');
 		b.className = 'rain-env';
 		b.setAttribute('aria-label', '抢红包');
@@ -92,7 +94,7 @@
 		rainLayer.hidden = !on;
 		if (on && !rainTimer) {
 			spawnEnvelope();
-			rainTimer = setInterval(spawnEnvelope, 430);
+			rainTimer = setInterval(spawnEnvelope, innerWidth < 600 ? 700 : 430);
 		} else if (!on && rainTimer) {
 			clearInterval(rainTimer);
 			rainTimer = null;
