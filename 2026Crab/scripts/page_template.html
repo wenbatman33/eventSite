@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>2026 深秋赏蟹 · {{NAME}}</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+{{VARS}}
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="{{LAYOUT}}">
+		<div class="page">
+			<header class="hero {{HERO}}">
+				<div class="hero__text">
+					<h1 class="sr-only">2026 深秋赏蟹 · 新利感恩大回馈</h1>
+					<span class="hero__title shine" style="--mask: url({{IMG}}/title.png)"><img src="{{IMG}}/title.png" alt="2026 深秋赏蟹" /></span>
+					<p class="hero__sub">新利感恩大回馈</p>
+					<p class="hero__slogan">秋意情浓 · 蟹蟹有你！</p>
+					<p class="hero__date num"><img src="{{IMG}}/icon-calendar.png" alt="" />2026.09.17 ~ 2026.10.17</p>
+				</div>
+				<img class="hero__art hero__art--still" src="{{IMG}}/hero.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 活動介紹 -->
+				<section class="panel intro">
+					<h2 class="plaque">活动介绍</h2>
+					<p class="intro__text">
+						又是一年中秋佳节，新利心意满满，为感谢各位新老玩家一如既往对新利的支持，今年中秋除了肥美大闸蟹与各位玩家共赏外，特别加码中秋礼金抽奖活动，让各位玩家<b>蟹膏肥美迎皓月，彩金喜庆伴佳节！</b>
+					</p>
+				</section>
+
+				<div class="duo">
+					<!-- 好禮一：大閘蟹禮盒 -->
+					<section class="panel gift gift--crab">
+						<h2 class="plaque">中秋好礼一</h2>
+						<p class="gift__name">蟹膏肥美迎皓月</p>
+						<div class="gift__body">
+							<img class="gift__art" src="{{IMG}}/gift.png" alt="" />
+							<div class="gift__info">
+								<p class="gift__lead">凡是满足以下条件的新老会员，<br />即可免费领取<b>阳澄湖大闸蟹一份</b>！</p>
+								<p class="gift__label">活动条件（满足其一）</p>
+								<ul class="conds">
+									<li>
+										<img src="{{IMG}}/icon-coins.png" alt="" />
+										<p><span class="num">2026.09.17 ~ 2026.09.30</span> 期间，<br />有效流水累计 <b class="num">≥ 30万</b>。</p>
+									</li>
+									<li class="conds__or">或</li>
+									<li>
+										<img src="{{IMG}}/icon-shield.png" alt="" />
+										<p><span class="num">2025.09.01 ~ 2026.09.30</span> 期间，<br />账户累计存款 <b class="num">≥ 20万</b>。</p>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="actions">
+							<button class="cta cta--alt" data-service>联系在线客服申请</button>
+						</div>
+						<p class="hint">符合资格的会员请在 <b class="num">10.05 23:59</b> 前申请</p>
+					</section>
+
+					<!-- 好禮二：中秋禮金紅包，領取鈕依活動時間與登入狀態切換 -->
+					<section class="panel gift gift--bonus">
+						<h2 class="plaque">中秋好礼二</h2>
+						<p class="gift__name">彩金喜庆伴佳节</p>
+						<div class="gift__body">
+							<button class="gift__env" data-claim-art aria-label="领取中秋礼金"><img src="{{IMG}}/envelope-closed.png" alt="" /></button>
+							<div class="gift__info">
+								<p class="gift__lead">收到大闸蟹的会员们，在官网本中秋活动页面，登入会员后，可以随机领取中秋礼金一份，</p>
+								<p class="gift__max">最高可以获得 <b class="num">8,888</b> 礼金</p>
+								<p class="gift__lead">让您一路发！</p>
+								<!-- 倒數與領取結果由程式依狀態繪製 -->
+								<div class="timer" data-timer></div>
+							</div>
+						</div>
+						<div class="actions">
+							<button class="cta" data-claim></button>
+						</div>
+						<p class="hint" data-claim-hint></p>
+					</section>
+				</div>
+
+				<!-- 參加流程 -->
+				<section class="panel flow-panel">
+					<h2 class="plaque">参加流程</h2>
+					<div class="flow flow--4">
+						<div class="flow__step">
+							<img src="{{IMG}}/icon-coins.png" alt="" />
+							<h3>达成条件</h3>
+							<p>流水累计 <b class="num">≥ 30万</b><br />或存款累计 <b class="num">≥ 20万</b></p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="{{IMG}}/icon-calendar.png" alt="" />
+							<h3>联系客服申请</h3>
+							<p>申请截止<br /><b class="num">10.05 23:59</b></p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="{{IMG}}/icon-parcel.png" alt="" />
+							<h3>大闸蟹发货</h3>
+							<p>暂定 <b class="num">10.10</b> 发货<br />顺丰速运配送</p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="{{IMG}}/icon-envelope.png" alt="" />
+							<h3>领取中秋礼金</h3>
+							<p>领取时间<br /><b class="num">10.10 ~ 10.17</b></p>
+						</div>
+					</div>
+				</section>
+
+				<!-- 條款 -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">活动条款</h2>
+					<ol class="terms">
+						<li><div>该活动仅限完成手机号码验证、银行卡绑定的会员参与。</div></li>
+						<li><div>符合资格的会员在 10.05 23:59 前联系在线客服申请，逾期将视为自动放弃，不再进行额外补偿。</div></li>
+						<li><div>『中秋好礼一』符合资格的会员只能参与一次，不能领取多份大闸蟹礼盒，且该礼盒不支持兑换成礼金。</div></li>
+						<li><div>『中秋好礼二』须于10.10后前往官网中秋活动页面领取，最晚需要于10.17前领取完成，否则视同放弃。领取之『现金券』奖励，完成任意产品20倍流水可转至中心钱包。</div></li>
+						<li><div>『中秋好礼一』暂定发货时间为10.10，快递公司为顺丰速运，顺丰速运无法寄送到的地区，将改为湖八鲜礼盒寄送给会员。注:若发货时间有进行相应调整，将在官网活动页面更新具体发货时间。</div></li>
+						<li>
+							<div>
+								如果收到的大闸蟹大部分是死蟹(3只，含以上)勿食以免中毒，请按照以下方式处理
+								<ul class="sub">
+									<li><i>a、</i>对大闸蟹进行录影，录影时蟹肚子朝上，掰开蟹脐</li>
+									<li><i>b、</i>录影时需要拍到收货单，并保证单号清晰可见</li>
+									<li><i>c、</i>把视频资料发送至<em>cs@dd99.games</em>（隔天拒收，无影片的不予处理）</li>
+									<li><i>d、</i>签收8小时内发送视频才视为有效</li>
+								</ul>
+							</div>
+						</li>
+						<li>
+							<div>
+								辨别死蟹和活蟹的办法如下：
+								<ul class="sub">
+									<li><i>(1).</i>用手触碰蟹的眼睛，能动的就是活的。</li>
+									<li><i>(2).</i>用手触碰蟹的爪子，能自然弯曲的就是活的。</li>
+									<li><i>(3).</i>取半盆水，把捆绑的蟹放入水中（不宜过久），能吐泡泡的就是活的。</li>
+									<li><i>(4).</i>如果以上都无反应，可以解开绳子看蟹是否爬行。</li>
+								</ul>
+							</div>
+						</li>
+						<li>
+							<div>
+								收货之后：
+								<p>如果您收到大闸蟹，欢迎您到各大论坛或是社群软件分享您的幸福时刻及收到礼物时的喜悦哦~~</p>
+								<div class="notice">
+									<p class="notice__title">郑重声明：</p>
+									<p>●由于路途遥远、快递原因或其他不可控因素导致大闸蟹无法送达，或其他任何售后情况，新利18Luck官方均不负责，请勿通过邮件或在线客服进行投诉。</p>
+									<p>●送达后未及时签收导致死蟹不做售后处理。快递送达后签收有死蟹请拍照片+视频送给客服，以快递送达时间为准，送达后8小时不再做售后。</p>
+								</div>
+							</div>
+						</li>
+						<li><div>任何玩家、团体、组织以不诚实的方式参与活动，包括对赌、对冲、同装置多账号、软件下注、刷水、合谋套利等，一经核实将自动取消获奖资格，并不事先作任何通知。</div></li>
+						<li><div>为避免文字的理解差异，新利将保留该优惠活动的最终解释权。</div></li>
+					</ol>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 紅包彈窗：先搖晃、再開啟，金額由程式繪製在空白卡片上 -->
+		<div class="modal" data-modal hidden>
+			<div class="env" data-env>
+				<div class="env__stage">
+					<img class="env__closed" src="{{IMG}}/envelope-closed.png" alt="中秋彩金红包" />
+					<div class="env__open">
+						<img src="{{IMG}}/envelope-open.png" alt="" />
+						<p class="env__card"><small>恭喜获得</small><b class="num" data-bonus>0</b><small>中秋礼金</small></p>
+					</div>
+				</div>
+				<div class="modal__actions env__actions">
+					<button class="cta" data-view>查看我的现金券</button>
+					<button class="cta cta--alt" data-close>关闭</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-phase="soon">活动未开始</button>
+			<button data-phase="guest">未登入</button>
+			<button data-phase="ready">可领取</button>
+			<button data-phase="done">已领取</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {{CONFIG}};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/crab.js"></script>
+	</body>
+</html>
