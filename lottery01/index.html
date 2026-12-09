@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>进球红包活动 · 绿茵金夜</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 8.79;
+				--btn-ratio: 3.18;
+				--btn2-ratio: 3.15;
+				--footer-ratio: 2.59;
+				--env-closed-ratio: 0.76;
+				--env-open-ratio: 0.59;
+				--base: #04160f;
+				--ink: #ffffff;
+				--soft: rgba(226, 244, 230, 0.86);
+				--accent: #ffd66b;
+				--glow: rgba(255, 214, 107, 0.45);
+				--panel-a: rgba(14, 70, 46, 0.9);
+				--panel-b: rgba(4, 28, 20, 0.96);
+				--sticky: #0a3a26;
+				--panel-line: rgba(255, 214, 107, 0.6);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 4px rgba(255, 255, 255, 0.04);
+				--tile: rgba(255, 255, 255, 0.07);
+				--tile-line: rgba(255, 214, 107, 0.26);
+				--tile-today: rgba(255, 214, 107, 0.16);
+				--plaque-ink: #fff0c2;
+				--plaque-shadow: 0 2px 0 #06281a;
+				--cta-ink: #4a2f05;
+				--cta-shadow: 0 1px 0 rgba(255, 244, 200, 0.8);
+				--cta2-ink: #ffffff;
+				--cta2-shadow: 0 2px 0 #6b0a0f;
+				--me-ink: #3a2a04;
+				--env-ink: #8a1d08;
+				--img-bg: url(img/v1/bg.jpg);
+				--img-bg-h5: url(img/v1/bg-h5.jpg);
+				--img-plaque: url(img/v1/plaque.png);
+				--img-btn: url(img/v1/btn.png);
+				--img-btn2: url(img/v1/btn2.png);
+				--img-footer: url(img/v1/footer.png);
+				--img-coin: url(img/v1/fx/coin-1.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body>
+		<div class="page">
+			<header class="hero">
+				<div class="hero__text">
+					<h1 class="sr-only">场场红包雨 精彩2026世界杯</h1>
+					<span class="hero__title shine" style="--mask: url(img/v1/title.png)"><img src="img/v1/title.png" alt="场场红包雨" /></span>
+					<p class="hero__sub">精彩2026世界杯</p>
+					<p class="hero__slogan">每场世界杯赛事皆可抢红包，最高可获得 <b class="num">888</b> 元</p>
+					<p class="hero__date num"><img src="img/v1/icon-calendar.png" alt="" />2026.06.11 ~ 2026.07.19</p>
+				</div>
+				<img class="hero__art hero__art--still" src="img/v1/hero.png" alt="" />
+			</header>
+
+			<main class="content">
+				<!-- 指定賽事：隊名、開賽時間與倒數都由程式依賽程資料繪製 -->
+				<section class="panel matches-panel">
+					<h2 class="plaque">指定赛事</h2>
+					<ul class="matches" data-matches></ul>
+					<button class="more" data-schedule>完整赛程</button>
+				</section>
+
+				<!-- 參與資格 -->
+				<section class="panel verify">
+					<h2 class="plaque">参与资格</h2>
+					<div class="verify__body">
+						<ul class="conds verify__conds">
+							<li>
+								<img src="img/v1/icon-deposit.png" alt="" />
+								<p>指定赛事开始前24小时内<br />存款 <b class="num">≥ 200元</b><i class="tick" data-tick="deposit"></i></p>
+							</li>
+							<li class="conds__or">且</li>
+							<li>
+								<img src="img/v1/icon-ball.png" alt="" />
+								<p>24小时内投注过<br /><b>世界杯赛事</b>任意金额<i class="tick" data-tick="bet"></i></p>
+							</li>
+						</ul>
+						<div class="verify__side">
+							<p class="verify__text">凡于世界杯指定赛事开始前24小时内存款≥200元「且」24小时内投注过世界杯赛事任意金额，即可参与抢红包活动。</p>
+							<p class="verify__state" data-state-text></p>
+							<div class="actions">
+								<button class="cta" data-verify></button>
+							</div>
+							<p class="hint">请在活动开始前 30 分钟完成以确保您的资格</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- 活動說明 -->
+				<section class="panel info">
+					<h2 class="plaque">活动说明</h2>
+					<p class="info__lead">每场世界杯赛事皆可抢红包，最高可获得<b class="num">888</b>元</p>
+					<ul class="rules">
+						<li><img src="img/v1/icon-deposit.png" alt="" /><div><h3>抢红包条件</h3><p>24小时内存款≥200元「且」24小时内投注过世界杯赛事任意金额</p></div></li>
+						<li><img src="img/v1/icon-ball.png" alt="" /><div><h3>开始抢红包</h3><p>世界杯每场赛事开始后，比赛中会随时启动抢红包状态</p></div></li>
+						<li><img src="img/v1/icon-envelope.png" alt="" /><div><h3>抢红包模式</h3><p>抢红包状态时间内，点击「抢红包」即可参加</p></div></li>
+						<li><img src="img/v1/icon-clock.png" alt="" /><div><h3>时间限制</h3><p>抢红包状态开启后三分钟内截止</p></div></li>
+						<li><img src="img/v1/envelope-open.png" alt="" /><div><h3>礼金</h3><p>礼金最高888元，实际获得礼金以抢到当下红包为主</p></div></li>
+						<li><img src="img/v1/icon-calendar.png" alt="" /><div><h3>礼金派发</h3><p>比赛结束2小时内添加至会员钱包</p></div></li>
+						<li><img src="img/v1/icon-coins.png" alt="" /><div><h3>提款要求</h3><p>任意平台1倍流水即可提款</p></div></li>
+					</ul>
+				</section>
+
+				<!-- 操作說明 -->
+				<section class="panel flow-panel">
+					<h2 class="plaque">操作说明</h2>
+					<div class="flow flow--4">
+						<div class="flow__step">
+							<img src="img/v1/icon-deposit.png" alt="" />
+							<h3>登录会员</h3>
+							<p>赛前24小时内<br />存款 <b class="num">≥ 200元</b></p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="img/v1/icon-ball.png" alt="" />
+							<h3>投注世界杯赛事</h3>
+							<p>24小时内<br />投注任意金额</p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="img/v1/icon-clock.png" alt="" />
+							<h3>等待红包雨</h3>
+							<p>比赛中随时启动<br /><b class="num">三分钟</b>内截止</p>
+						</div>
+						<i class="flow__arrow"></i>
+						<div class="flow__step">
+							<img src="img/v1/icon-envelope.png" alt="" />
+							<h3>点击「抢红包」</h3>
+							<p>礼金最高 <b class="num">888元</b><br />赛后2小时内派发</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- 禮金紀錄 -->
+				<section class="panel records">
+					<h2 class="plaque">礼金纪录</h2>
+					<p class="hint" data-rec-hint>本记录每 10 分钟更新一次</p>
+					<ul class="rec" data-rec></ul>
+					<div class="rec__empty" data-rec-empty></div>
+				</section>
+
+				<!-- 條款 -->
+				<section class="panel terms-panel">
+					<h2 class="plaque">活动条款</h2>
+					<ol class="terms">
+						<li><div>指定赛事开赛后，红包雨将随机开启，会员点击页面的活动按钮即可领取。</div></li>
+						<li><div>每次红包雨发放的时间为3分钟，未及时参与的会员将视为主动放弃活动资格。</div></li>
+						<li><div>获得的红包系统将在2小时内添加到会员钱包，任意平台1倍流水即可申请提款。</div></li>
+						<li><div>任何玩家、团体、组织以不诚实的方式参与活动，包括对赌、对冲、同装置多账号、软件下注、刷水、合谋套利等，一经核实将自动取消获奖资格，并不事先作任何通知。</div></li>
+						<li><div>为避免文字的理解差异，新利将保留该优惠活动的最终解释权。</div></li>
+					</ol>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 紅包雨開啟時才出現的入口，倒數由程式繪製 -->
+		<button class="rain-btn" data-rain hidden>
+			<img src="img/v1/envelope-closed.png" alt="" />
+			<span>抢红包</span>
+			<b class="num" data-rain-left></b>
+		</button>
+
+		<!-- 搶紅包彈窗：入口 → 搖晃 → 開啟，金額由程式繪製在空白卡片上 -->
+		<div class="modal" data-modal hidden>
+			<div class="env" data-env>
+				<div class="env__stage">
+					<img class="env__closed" src="img/v1/envelope-closed.png" alt="进球红包" data-grab />
+					<div class="env__open">
+						<img src="img/v1/envelope-open.png" alt="" />
+						<p class="env__card"><small>恭喜抢到</small><b class="num" data-bonus>0</b><small>礼金</small></p>
+					</div>
+				</div>
+				<p class="env__note">球赛结束后 2 小时内派发至中心钱包</p>
+				<div class="modal__actions env__go">
+					<button class="cta is-live" data-grab>抢红包</button>
+					<button class="cta cta--alt" data-leave>离开</button>
+				</div>
+				<div class="env__leave">
+					<p>红包稍纵即逝，确定离开吗？</p>
+					<div class="modal__actions">
+						<button class="cta cta--alt" data-leave-yes>确认</button>
+						<button class="cta" data-leave-no>取消</button>
+					</div>
+				</div>
+				<div class="modal__actions env__actions">
+					<button class="cta" data-close>确认</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-phase="guest">未登录</button>
+			<button data-phase="no">尚未符合资格</button>
+			<button data-phase="ok">已达成</button>
+			<button data-phase="rain">红包雨开启</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v1"};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/lottery.js"></script>
+	</body>
+</html>

@@ -1,0 +1,213 @@
+{
+	"common": "Polished commercial iGaming football tournament goal celebration red envelope rain promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands. No real team crests, no national flags, no official tournament emblems or mascots.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Wide landscape background plate for a football tournament goal celebration red envelope rain promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Tall portrait background plate for the mobile version of a football tournament goal celebration red envelope rain promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Game logo lettering in one centred line: the Simplified Chinese text「场场红包雨」, which must contain exactly these five characters in this order, each written correctly with standard strokes: 场 场 红 包 雨. {title} Nothing else in the image: no subtitle, no other words, no English, no digits, no objects. The lettering fills about 88% of the width, centred."
+		},
+		{
+			"id": "hero",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Key visual illustration for a football goal celebration red envelope rain promotion, one compact dynamic composition, centred, filling about 88% of the canvas. A classic black and white panelled football bursts through a torn goal net towards the viewer with a trail of speed, surrounded by a shower of plain red lucky money envelopes and plain gold coins flying outwards. {hero} No people, no players, no mascots, no trophies, no flags, no logos, no text, no letters, no characters on the envelopes or coins."
+		},
+		{
+			"id": "envelopes",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 2,
+				"rows": 1,
+				"names": [
+					"envelope-closed",
+					"envelope-open"
+				],
+				"w": 560,
+				"ratios": [
+					"--env-closed-ratio",
+					"--env-open-ratio"
+				]
+			},
+			"prompt": "Two separate lucky money envelopes side by side in a strict grid of 2 columns and 1 row, each fully inside the centre of its own half with a wide empty gap between them, never touching, same scale, seen straight from the front, upright portrait format. Left: a sealed envelope with its flap closed by a round blank gold seal. Right: the same envelope with its flap open and a large blank cream-coloured card rising halfway out of it; the card face is a completely empty smooth surface reserved for a number. {envelope} Absolutely no text, no letters, no characters, no symbols on either envelope, the seal or the card."
+		},
+		{
+			"id": "badges",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 2,
+				"rows": 1,
+				"names": [
+					"badge-home",
+					"badge-away"
+				],
+				"square": 200
+			},
+			"prompt": "Two separate blank football team crest badges side by side in a strict grid of 2 columns and 1 row, each fully inside the centre of its own half with a wide empty gap between them, never touching, same scale, seen straight from the front. Each is a simple heraldic shield with a bevelled metal rim and a small plain star on top; the shield face shows only a small football emblem. {badge} These are generic placeholder crests, not any real club or country. No text, no letters, no digits, no flags."
+		},
+		{
+			"id": "icons",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"icon-calendar",
+					"icon-deposit",
+					"icon-ball",
+					"icon-clock",
+					"icon-envelope",
+					"icon-coins"
+				],
+				"square": 160
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a wall calendar page; (2) a wallet with a gold coin dropping into it; (3) a football in front of a goal net; (4) a stopwatch; (5) a lucky money envelope with a gold coin; (6) a stack of gold coins circled by a curved arrow. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800,
+				"ratio": "--plaque-ratio"
+			},
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 1,
+				"rows": 2,
+				"names": [
+					"btn",
+					"btn2"
+				],
+				"w": 640,
+				"ratios": [
+					"--btn-ratio",
+					"--btn2-ratio"
+				]
+			},
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1920,
+				"ratio": "--footer-ratio"
+			},
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 2,
+				"thumb": 160,
+				"names": [
+					"fx/coin-1",
+					"fx/coin-2",
+					"fx/coin-3",
+					"fx/coin-4",
+					"fx/ribbon-1",
+					"fx/ribbon-2",
+					"fx/ribbon-3",
+					"fx/ribbon-4"
+				]
+			},
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "绿茵金夜",
+			"style": "Palette: deep pitch green and night navy, floodlight white, polished gold, lucky red accents. Big match night under stadium floodlights.",
+			"bg": "A huge football stadium at night with no people visible: bright floodlight beams fanning from the two top corners, blurred stands as soft bokeh, a hint of the green pitch and a goal net at the top centre, drifting gold confetti; below it fades into deep green-black.",
+			"title": "Thick bold slightly italic sporty custom display lettering, polished gold faces with a deep green extrusion below and a thin white rim light, a few small sparkles.",
+			"hero": "Deep green and gold lighting with white floodlight glare behind the ball.",
+			"envelope": "Rich red paper envelopes with embossed gold football and laurel patterns and gold trim.",
+			"badge": "The left shield is lucky red with a gold rim, the right shield is deep green with a gold rim.",
+			"icon_style": "Rendered in polished gold, pitch green and lucky red.",
+			"plaque": "A deep green banner bar with a polished gold bevelled border, chevron-cut ends and a small gold football ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy lucky red button face with a gold bevelled rim.",
+			"footer": "A pitch-side scene: footballs, a goal net corner, corner flags with plain pennants, heaps of plain red envelopes and gold coins, a referee whistle, gold confetti, tufts of grass, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed football shape, no characters.",
+			"fx_b": "one plain red lucky money envelope, one small football, one gold confetti streamer, one green confetti streamer."
+		},
+		"v2": {
+			"name": "热力嘉年华",
+			"style": "Palette: sunny yellow, vivid sky blue, fresh grass green, hot orange and white. Joyful daytime fan carnival mood.",
+			"bg": "A sunny open-air football fan festival with no people: colourful plain pennant bunting and streamers across the top, a bright blue sky with white clouds, giant inflatable footballs and palm leaves at the two top corners, confetti in the air; below it fades into soft bright sky blue.",
+			"title": "Chunky bouncy rounded custom display lettering, white-to-yellow glossy faces with a hot orange outline and a deep blue extrusion below, small confetti accents.",
+			"hero": "Bright sunny lighting with colourful confetti and blue sky tones behind the ball.",
+			"envelope": "Bright red paper envelopes with playful yellow football and star patterns and yellow trim.",
+			"badge": "The left shield is sunny yellow with a white rim, the right shield is vivid blue with a white rim.",
+			"icon_style": "Rendered in glossy sunny yellow, sky blue and orange.",
+			"plaque": "A hot orange banner bar with a thick white bevelled border, softly rounded ends and a small football ornament at the left end and the right end.",
+			"btn": "Glossy sunny yellow button face with an orange bevelled rim.",
+			"btn2": "Glossy vivid blue button face with a white bevelled rim.",
+			"footer": "A fan festival scene: footballs, plain pennant bunting, drums, air horns, foam fingers, piles of plain red envelopes and gold coins, palm leaves, confetti, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed star shape, no characters.",
+			"fx_b": "one plain red lucky money envelope, one small football, one yellow confetti streamer, one blue confetti streamer."
+		},
+		"v3": {
+			"name": "烈焰红金",
+			"style": "Palette: deep crimson and lucky red, blazing orange flame, polished gold, dark maroon shadows. Fiery championship final mood.",
+			"bg": "A dramatic dark arena with no people: blazing golden fireworks and sparks bursting at the top centre, red and gold light beams from the two top corners, a faint goal net silhouette, glowing embers drifting; below it fades into deep maroon-black.",
+			"title": "Heavy sharp-edged powerful custom display lettering, molten gold faces with a blazing red-orange outline glow and a dark maroon extrusion below, small flame sparks.",
+			"hero": "The ball trails blazing orange flames, with deep red and gold lighting.",
+			"envelope": "Deep crimson paper envelopes with embossed gold flame and cloud patterns and thick gold trim.",
+			"badge": "The left shield is crimson red with a gold rim, the right shield is black with a gold rim.",
+			"icon_style": "Rendered in polished gold and crimson red.",
+			"plaque": "A crimson red lacquer banner bar with a polished gold bevelled border, pointed ends and a small gold flame ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy crimson red button face with a gold bevelled rim.",
+			"footer": "A victory celebration scene: footballs with flame trails, heaps of plain red envelopes, gold coins and gold ingots, firework sparks, gold laurel branches, red ribbons, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed flame shape, no characters.",
+			"fx_b": "one plain red lucky money envelope, one small football, one gold confetti streamer, one red confetti streamer."
+		}
+	}
+}
