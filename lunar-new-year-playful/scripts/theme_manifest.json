@@ -1,0 +1,305 @@
+{
+ "common": "Polished commercial iGaming Lunar New Year (Year of the Sheep) red envelope collection promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No humans, no human faces, no hands.",
+ "items": [
+  {
+   "id": "bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Wide landscape background plate for a Lunar New Year red envelope collection promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "bg-h5",
+   "size": "1024x1536",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Tall portrait background plate for the mobile version of a Lunar New Year red envelope collection promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "title",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1100
+   },
+   "prompt": "Game logo lettering in one centred line of Simplified Chinese text「喜气羊羊」. It must contain exactly these four glyphs in this order: 喜 气 羊 羊, each character written correctly with standard strokes (气 is the simplified form with four strokes, not 氣). {title} Nothing else in the image: no subtitle, no other words, no English, no digits, no objects. The lettering fills about 88% of the width, centred."
+  },
+  {
+   "id": "hero",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 820
+   },
+   "prompt": "Key visual illustration for a Lunar New Year red envelope collection promotion, one compact composition, centred, filling about 88% of the canvas. One adorable fluffy cartoon lamb mascot with small curled golden horns, joyfully standing and hugging a huge red envelope almost as big as itself; the red envelope has a gold auspicious cloud pattern and a gold knot tassel but no writing. A few small red envelopes and gold coins tumble around it. {hero} An original mascot design, not based on any existing character. No humans, no text, no letters, no characters, no digits."
+  },
+  {
+   "id": "star",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 420
+   },
+   "prompt": "One single magnificent grand red envelope emblem seen from the front, a final reward trophy: a large ornate red envelope with a gold flap, a gold Chinese knot with a tassel in the centre, gold auspicious cloud embossing and soft light rays behind it, centred, filling about 80% of the canvas. {star} No text, no letters, no Chinese characters, no digits."
+  },
+  {
+   "id": "gift",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 420
+   },
+   "prompt": "One single small Chinese lucky drawstring pouch bag, plump and tied with a cord, with a warm glow escaping from the opening, seen from the front, centred, filling about 75% of the canvas. {gift} No text, no letters, no Chinese characters."
+  },
+  {
+   "id": "icons",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "icon-calendar",
+     "icon-search",
+     "icon-coupon",
+     "icon-shield",
+     "icon-book",
+     "icon-lantern"
+    ],
+    "square": 160
+   },
+   "prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a wall calendar page with a small plum blossom; (2) a magnifying glass over a small red envelope; (3) a blank cash coupon ticket with a ribbon; (4) a shield with a check mark; (5) a closed collection album book with a blank cover and a ribbon bookmark; (6) a round paper lantern with a tassel. No text, no letters, no characters, no digits on any icon."
+  },
+  {
+   "id": "plaque",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 800,
+    "ratio": "--plaque-ratio"
+   },
+   "prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+  },
+  {
+   "id": "btns",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 1,
+    "rows": 2,
+    "names": [
+     "btn",
+     "btn2"
+    ],
+    "w": 640,
+    "ratios": [
+     "--btn-ratio",
+     "--btn2-ratio"
+    ]
+   },
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+  },
+  {
+   "id": "footer",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1920,
+    "ratio": "--footer-ratio"
+   },
+   "prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+  },
+  {
+   "id": "fx",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 4,
+    "rows": 2,
+    "thumb": 160,
+    "names": [
+     "fx/coin-1",
+     "fx/coin-2",
+     "fx/coin-3",
+     "fx/coin-4",
+     "fx/ribbon-1",
+     "fx/ribbon-2",
+     "fx/ribbon-3",
+     "fx/ribbon-4"
+    ]
+   },
+   "prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+  },
+  {
+   "id": "orn1",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "o01",
+     "o02",
+     "o03",
+     "o04",
+     "o05",
+     "o06"
+    ],
+    "square": 260
+   },
+   "prompt": "6 separate Chinese New Year red envelopes (hongbao) arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same size and same upright portrait rectangle shape, seen straight from the front, finely hand-painted with believable matte red paper, gold foil embossing and soft studio lighting. All six share the same red and gold colour family but each has a clearly different central gold emblem. Read left to right, top to bottom: (1) a cute sheep head with curled horns inside a round frame; (2) a prancing happy lamb with a ribbon; (3) a golden sheep standing on an auspicious cloud; (4) a proud ram head with large spiral horns; (5) two smiling lambs side by side; (6) three small sheep under a rising sun. Absolutely no text, no letters, no Chinese characters, no digits on any envelope."
+  },
+  {
+   "id": "orn2",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "o07",
+     "o08",
+     "o09",
+     "o10",
+     "o11",
+     "o12"
+    ],
+    "square": 260
+   },
+   "prompt": "6 separate Chinese New Year red envelopes (hongbao) arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same size and same upright portrait rectangle shape, seen straight from the front, finely hand-painted with believable matte red paper, gold foil embossing and soft studio lighting. All six share the same red and gold colour family but each has a clearly different central gold emblem. Read left to right, top to bottom: (1) a ruyi sceptre crossed with a sheep horn; (2) a blooming plum blossom branch with a swallow; (3) a small flock of sheep on rolling hills; (4) a ruyi sceptre with a Chinese knot; (5) a large blooming peony flower; (6) a peach fruit with a crane. Absolutely no text, no letters, no Chinese characters, no digits on any envelope."
+  },
+  {
+   "id": "orn3",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "o13",
+     "o14",
+     "o15",
+     "o16",
+     "o17",
+     "o18"
+    ],
+    "square": 260
+   },
+   "prompt": "6 separate Chinese New Year red envelopes (hongbao) arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same size and same upright portrait rectangle shape, seen straight from the front, finely hand-painted with believable matte red paper, gold foil embossing and soft studio lighting. All six share the same red and gold colour family but each has a clearly different central gold emblem. Read left to right, top to bottom: (1) five bats arranged in a circle; (2) a treasure bowl overflowing with gold ingots; (3) a shooting star over a wishing lantern; (4) a flowing river of gold coins; (5) a pair of tangerines with leaves; (6) a soaring eagle above mountain peaks with a rising sun. Absolutely no text, no letters, no Chinese characters, no digits on any envelope."
+  }
+ ],
+ "themes": {
+  "v1": {
+   "name": "朱红鎏金",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "star",
+    "gift",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: vermilion red, rich gold, warm cream, touches of jade green. Lively classic Chinese New Year festive street mood.",
+   "bg": "A festive traditional Chinese old-town street in daytime with no people: red lanterns strung across, red plum blossom branches at the two top corners, tiled roofs and red banners without writing, warm sunlight and floating red paper confetti; below it fades into warm cream.",
+   "title": "Bold energetic Chinese brush calligraphy style custom display lettering, vermilion red faces with a gold outline and a soft cream glow, one small gold auspicious cloud accent.",
+   "hero": "Cream white wool, vermilion red envelope, bright warm daylight.",
+   "star": "Vermilion red paper with polished gold foil.",
+   "gift": "Vermilion red silk with gold embroidery and a gold cord.",
+   "icon_style": "Rendered in vermilion red, gold and cream.",
+   "plaque": "A vermilion red lacquer banner bar with a polished gold bevelled border, scroll-curled ends and a small gold auspicious cloud ornament at the left end and the right end.",
+   "btn": "Polished warm gold button face with a darker gold bevelled rim.",
+   "btn2": "Glossy vermilion red button face with a gold bevelled rim.",
+   "footer": "A New Year market scene: red lanterns, plum blossom branches in vases, piles of red envelopes, gold ingots, tangerines in baskets, firecracker strings, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a square hole in the centre, no characters.",
+   "fx_b": "one small plain red envelope, one gold ingot, one pink plum blossom, one red confetti streamer."
+  },
+  "v2": {
+   "name": "桃花春晓",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "star",
+    "gift",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: soft peach blossom pink, warm cream, fresh jade green, pale gold. Gentle fresh spring morning mood, light and airy.",
+   "bg": "A dreamy spring garden at dawn with no people: blooming peach blossom trees with branches arching in from the two top corners, a distant pavilion, soft pink mist, drifting petals and a pale golden sky; below it fades into soft warm cream-pink.",
+   "title": "Rounded friendly custom display lettering with soft brush feel, deep rose red faces with a white outline and a pale gold extrusion below, tiny peach blossom accents.",
+   "hero": "Fluffy white wool with a pink blush, coral red envelope, soft pastel morning light, a few peach blossom petals.",
+   "star": "Coral red paper with pale gold foil and tiny peach blossoms.",
+   "gift": "Peach pink silk with a jade green cord.",
+   "icon_style": "Rendered in peach pink, jade green, cream and pale gold.",
+   "plaque": "A rose pink satin banner bar with a pale gold bevelled border, softly rounded ends and a small peach blossom ornament at the left end and the right end.",
+   "btn": "Glossy pale gold button face with a soft rose gold bevelled rim.",
+   "btn2": "Glossy jade green button face with a pale gold bevelled rim.",
+   "footer": "A spring garden scene: peach blossom branches, green grass, small red envelopes hanging from branches, jade ornaments, paper kites, baskets of peaches, at both sides.",
+   "fx_a": "a plain shiny round pale gold coin with a simple embossed blossom shape, no characters.",
+   "fx_b": "one pink peach blossom, one small plain coral red envelope, one green leaf, one pink confetti streamer."
+  },
+  "v3": {
+   "name": "灯会夜色",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "star",
+    "gift",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ],
+   "style": "Palette: deep indigo night blue, glowing lantern orange-gold, crimson red, violet. Magical lantern festival night mood with glowing lights.",
+   "bg": "A magical lantern festival night with no people: hundreds of glowing paper lanterns floating into a deep indigo sky, gold fireworks bursting at the top, silhouettes of pagoda roofs and strings of lanterns at the two top corners, warm reflections; below it fades into deep indigo-black.",
+   "title": "Bold custom display lettering with a brush feel, bright glowing gold faces with a crimson red extrusion below and a warm lantern glow around it, tiny sparkles.",
+   "hero": "Warm lantern light on cream wool against a night feel, crimson red envelope with glowing gold, and one small glowing paper lantern beside it.",
+   "star": "Crimson red paper with glowing gold foil and a warm lantern glow.",
+   "gift": "Deep violet silk with a gold cord and gold embroidery.",
+   "icon_style": "Rendered in glowing gold, crimson red and deep indigo.",
+   "plaque": "A deep indigo banner bar with a glowing gold bevelled border, pointed ends and a small glowing round lantern ornament at the left end and the right end.",
+   "btn": "Glowing bright gold button face with an orange-gold bevelled rim.",
+   "btn2": "Glossy crimson red button face with a gold bevelled rim.",
+   "footer": "A lantern festival scene: glowing paper lanterns of many shapes, sheep-shaped lanterns, fireworks sparks, red envelopes, gold ingots, a small arched bridge, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed lantern shape, no characters.",
+   "fx_b": "one small glowing paper lantern, one small plain red envelope, one gold firework spark star, one gold confetti streamer."
+  },
+  "items": {
+   "name": "共用红包",
+   "only": [
+    "orn1",
+    "orn2",
+    "orn3"
+   ],
+   "style": "Classic Chinese New Year red envelope set, consistent style across all pieces."
+  }
+ }
+}
