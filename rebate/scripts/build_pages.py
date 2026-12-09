@@ -113,7 +113,10 @@ THEMES = [
             '--screen-ink': '#fff6c8',
             '--screen-glow': 'rgba(255, 216, 74, 0.8)',
             '--me-ink': '#3a2a04',
-            '--hero-shadow': '0 2px 0 rgba(0, 60, 70, 0.6)',
+            '--hero-shadow': '0 2px 0 #053840, 0 0 5px #042e36, 0 0 16px rgba(4, 46, 54, 0.95)',
+            '--slogan-veil': 'rgba(0, 62, 74, 0.72)',
+            '--slogan-stroke': '#06343c',
+            '--slogan-num': '#ffe14a',
         },
     },
 ]
