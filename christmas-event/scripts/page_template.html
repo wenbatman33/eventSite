@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>18圣诞树 · {{NAME}}</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+{{VARS}}
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="{{LAYOUT}}">
+		<div class="page">
+			<header class="hero {{HERO}}">
+				<div class="hero__text">
+					<h1 class="sr-only">18圣诞树</h1>
+					<p class="chips num"><span>2026.12.21 — 2027.01.20</span><span>每日1次寻礼机会</span></p>
+					<p class="hero__eyebrow">圣诞限时收藏任务</p>
+					<span class="hero__title shine" style="--mask: url({{IMG}}/title.png)"><img src="{{IMG}}/title.png" alt="18圣诞树" /></span>
+					<p class="hero__slogan">妆扮圣诞树，集齐18款装饰物<br />解锁你的璀璨之星。</p>
+					<p class="hero__top">最高彩金 RMB <b class="num">18,888</b></p>
+				</div>
+				<!-- 聖誕樹：已收藏的裝飾物會由程式掛到樹上 -->
+				<div class="tree">
+					<img class="hero__art hero__art--still" src="{{IMG}}/hero.png" alt="" />
+					<div class="tree__hang" data-hang></div>
+				</div>
+			</header>
+
+			<main class="content">
+				<!-- 終極獎勵與收藏進度 -->
+				<section class="panel final">
+					<h2 class="plaque">终极奖励</h2>
+					<div class="final__body">
+						<img class="final__star" src="{{IMG}}/star.png" alt="" data-star />
+						<div class="final__copy">
+							<h3>解锁18璀璨之星</h3>
+							<p>活动期间持续累积收藏，集齐18种装饰物即可兑换终极彩金。</p>
+							<p>请于活动结束前完成兑换，逾期未兑换的装饰物将回收。</p>
+						</div>
+						<div class="final__reward">
+							<small>终极彩金 RMB</small>
+							<b class="num">18,888</b>
+							<p class="final__status" data-status></p>
+						</div>
+					</div>
+					<div class="progress">
+						<p class="progress__top"><span>收藏进度</span><b class="num"><i data-count>0</i>/18</b></p>
+						<div class="progress__bar" role="progressbar" aria-label="收藏进度" aria-valuemin="0" aria-valuemax="18"><i data-bar></i></div>
+						<p class="hint">集齐18种装饰物，即可解锁「18璀璨之星」。</p>
+					</div>
+					<div class="actions">
+						<button class="cta" data-cta></button>
+					</div>
+				</section>
+
+				<!-- 收藏冊：裝飾物名稱、彩金與收藏狀態來自 API，由程式繪製 -->
+				<section class="panel album">
+					<h2 class="plaque">我的圣诞收藏册</h2>
+					<div class="filters" role="group" aria-label="筛选收藏">
+						<button data-filter="all" aria-pressed="true">全部装饰</button>
+						<button data-filter="owned" aria-pressed="false">已收藏</button>
+						<button data-filter="missing" aria-pressed="false">待收藏</button>
+					</div>
+					<ul class="orns" data-orns></ul>
+					<p class="orns__empty" data-empty hidden>尚无符合的装饰物</p>
+				</section>
+
+				<!-- 活動規則 -->
+				<section class="panel rules-panel">
+					<h2 class="plaque">活动规则</h2>
+					<ul class="rules rules--wide">
+						<li><img src="{{IMG}}/icon-calendar.png" alt="" /><div><h3>参加资格与活动时间</h3><p>活动期间：2026年12月21日至2027年1月20日。依规划，于2026年12月20日前注册，且历史存款纪录超过100 RMB的玩家可参加。</p></div></li>
+						<li><img src="{{IMG}}/icon-search.png" alt="" /><div><h3>每日寻礼与收藏方式</h3><p>登入官网后，于首页寻找圣诞小礼物，每日限一次机会。获得装饰物时可获对应奖励；集齐18种不同装饰物，可于活动结束前兑换18璀璨之星。活动结束后未完成兑换的装饰物将回收。</p></div></li>
+						<li><img src="{{IMG}}/icon-coupon.png" alt="" /><div><h3>奖励领取与使用期限</h3><p>请至会员中心「现金券」领取奖励。现金券须完成电子、棋牌或捕鱼产品20倍流水，方可转至中心钱包；领取后7日内使用完毕，逾期视为放弃，不再补发。</p></div></li>
+						<li><img src="{{IMG}}/icon-shield.png" alt="" /><div><h3>有效投注与其他注意事项</h3><p>本活动不与其他活动并存。有效投注仅计电子、棋牌、捕鱼；21点、轮盘、百家乐、骰宝、视频扑克、桌面游戏、刮刮乐、特殊游戏、多旋转老虎机及奖金翻倍投注不计入。对赌、对冲、同装置多帐号、软体下注、刷水或合谋套利等不诚实参与行为，经核实将取消获奖资格。新利保留本活动最终解释权。</p></div></li>
+					</ul>
+					<button class="cta cta--alt to-top" data-top>回到顶部</button>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 彈窗：裝飾物預覽、尋獲今日禮物、兌換終極彩金共用 -->
+		<div class="modal" data-modal hidden>
+			<div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<p class="modal__eyebrow" data-modal-eyebrow></p>
+				<img class="modal__art" data-modal-art src="{{IMG}}/gift.png" alt="" />
+				<p class="modal__title" id="modal-title" data-modal-title></p>
+				<p class="modal__note" data-modal-note></p>
+				<div class="modal__actions">
+					<button class="cta" data-modal-ok>继续收藏</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿 -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-s="guest">未登录</button>
+			<button data-s="some">收藏中</button>
+			<button data-s="almost">差一款</button>
+			<button data-s="full">已集齐</button>
+			<button class="demo-bar__act" data-find>寻获今日礼物</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {{CONFIG}};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/christmas.js"></script>
+	</body>
+</html>

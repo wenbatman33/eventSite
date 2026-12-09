@@ -1,0 +1,305 @@
+{
+	"common": "Polished commercial iGaming Christmas tree ornament collection promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+	"items": [
+		{
+			"id": "bg",
+			"size": "1536x1024",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Wide landscape background plate for a Christmas tree ornament collection promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "bg-h5",
+			"size": "1024x1536",
+			"transparent": false,
+			"proc": {
+				"t": "jpg"
+			},
+			"prompt": "Tall portrait background plate for the mobile version of a Christmas tree ornament collection promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+		},
+		{
+			"id": "title",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1100
+			},
+			"prompt": "Game logo lettering in one centred line: the two digits「18」followed by the Simplified Chinese text「圣诞树」. It must contain exactly these glyphs in this order: 1 8 圣 诞 树, each Chinese character written correctly with standard strokes. {title} Nothing else in the image: no subtitle, no other words, no English, no objects. The lettering fills about 88% of the width, centred."
+		},
+		{
+			"id": "hero",
+			"size": "1024x1536",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 760
+			},
+			"prompt": "Key visual illustration for a Christmas tree ornament collection promotion, one tall compact composition, centred, filling about 90% of the canvas height. A lush fully decorated Christmas tree with a big glowing star on top, strings of warm lights, many different hanging ornaments, and a pile of wrapped gift boxes around its base. {hero} No people, no text, no letters, no digits."
+		},
+		{
+			"id": "star",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 420
+			},
+			"prompt": "One single magnificent five-pointed Christmas tree topper star emblem seen from the front, a grand final reward trophy ornament with radiating light rays and a small wreath of holly behind it, centred, filling about 80% of the canvas. {star} No text, no letters, no digits."
+		},
+		{
+			"id": "gift",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 420
+			},
+			"prompt": "One single small wrapped Christmas gift box with a big ribbon bow, slightly open lid with a warm glow escaping, seen from a three-quarter front view, centred, filling about 75% of the canvas. {gift} No text, no letters, no tags with writing."
+		},
+		{
+			"id": "icons",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"icon-calendar",
+					"icon-search",
+					"icon-coupon",
+					"icon-shield",
+					"icon-book",
+					"icon-bell"
+				],
+				"square": 160
+			},
+			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a wall calendar page with a sprig of holly; (2) a magnifying glass over a small gift box; (3) a blank cash coupon ticket with a ribbon; (4) a shield with a check mark; (5) a closed collection album book with a blank cover and a ribbon bookmark; (6) a Christmas bell with a bow. No text, no letters, no digits on any icon."
+		},
+		{
+			"id": "plaque",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 800,
+				"ratio": "--plaque-ratio"
+			},
+			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+		},
+		{
+			"id": "btns",
+			"size": "1024x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 1,
+				"rows": 2,
+				"names": [
+					"btn",
+					"btn2"
+				],
+				"w": 640,
+				"ratios": [
+					"--btn-ratio",
+					"--btn2-ratio"
+				]
+			},
+			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+		},
+		{
+			"id": "footer",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "trim",
+				"w": 1920,
+				"ratio": "--footer-ratio"
+			},
+			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+		},
+		{
+			"id": "fx",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 4,
+				"rows": 2,
+				"thumb": 160,
+				"names": [
+					"fx/coin-1",
+					"fx/coin-2",
+					"fx/coin-3",
+					"fx/coin-4",
+					"fx/ribbon-1",
+					"fx/ribbon-2",
+					"fx/ribbon-3",
+					"fx/ribbon-4"
+				]
+			},
+			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+		},
+		{
+			"id": "orn1",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"o01",
+					"o02",
+					"o03",
+					"o04",
+					"o05",
+					"o06"
+				],
+				"square": 260
+			},
+			"prompt": "6 separate Christmas tree hanging ornaments arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, each with a small gold cap and hanging loop on top, seen straight from the front, finely hand-painted with believable glass, metal, felt and wood materials and soft studio lighting, classic red, green, gold and white colours. Read left to right, top to bottom: (1) a red and white striped candy cane; (2) a small heraldic guardian shield ornament in red enamel and gold with a holly sprig; (3) a glossy red glass bauble ball; (4) a dried orange slice ornament tied with twine; (5) a small silver jingle bell; (6) a six-pointed white and silver snowflake. No text, no letters, no digits on any ornament."
+		},
+		{
+			"id": "orn2",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"o07",
+					"o08",
+					"o09",
+					"o10",
+					"o11",
+					"o12"
+				],
+				"square": 260
+			},
+			"prompt": "6 separate Christmas tree hanging ornaments arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, each with a small gold cap and hanging loop on top, seen straight from the front, finely hand-painted with believable glass, metal, felt and wood materials and soft studio lighting, classic red, green, gold and white colours. Read left to right, top to bottom: (1) a red felt Christmas stocking with white trim; (2) a snow globe with a tiny snowy pine tree inside; (3) a small gold jingle bell with a red bow; (4) a glossy gold glass bauble ball with engraved swirls; (5) a red velvet ribbon bow ornament with gold edges; (6) a pair of small red knitted mittens with white snowflake pattern. No text, no letters, no digits on any ornament."
+		},
+		{
+			"id": "orn3",
+			"size": "1536x1024",
+			"transparent": true,
+			"proc": {
+				"t": "grid",
+				"cols": 3,
+				"rows": 2,
+				"names": [
+					"o13",
+					"o14",
+					"o15",
+					"o16",
+					"o17",
+					"o18"
+				],
+				"square": 260
+			},
+			"prompt": "6 separate Christmas tree hanging ornaments arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, each with a small gold cap and hanging loop on top, seen straight from the front, finely hand-painted with believable glass, metal, felt and wood materials and soft studio lighting, classic red, green, gold and white colours. Read left to right, top to bottom: (1) a small wooden reindeer figure with a red scarf; (2) a small snowman figure with a top hat and scarf; (3) a miniature wrapped gift box in green with a red ribbon bow; (4) a gingerbread man cookie with white icing; (5) a small porcelain angel figure with gold wings, seen from behind so no face is visible; (6) a small Santa Claus figure in a red suit carrying a sack, simple toy-like with a tiny stylised face. No text, no letters, no digits on any ornament."
+		}
+	],
+	"themes": {
+		"v1": {
+			"name": "壁炉红金",
+			"only": [
+				"bg",
+				"bg-h5",
+				"title",
+				"hero",
+				"star",
+				"gift",
+				"icons",
+				"plaque",
+				"btns",
+				"footer",
+				"fx"
+			],
+			"style": "Palette: deep burgundy red, pine green, warm candle gold, dark walnut wood. Cosy classic Christmas eve by the fireplace mood.",
+			"bg": "A cosy classic living room on Christmas eve with no people: a dark green panelled wall, a stone fireplace with a warm fire and a pine garland with red bows at the top centre, lanterns and candles at the two top corners, warm bokeh lights; below it fades into deep burgundy-black.",
+			"title": "Elegant classic serif-influenced custom display lettering, warm cream-gold faces with a deep burgundy extrusion below and a thin bright rim light, one small holly leaf accent.",
+			"hero": "Classic red, gold and green decorations with red velvet bows and warm golden lights, gifts wrapped in red and gold.",
+			"star": "Polished warm gold with ruby red gem inlays.",
+			"gift": "Deep red wrapping paper with a gold ribbon.",
+			"icon_style": "Rendered in warm gold, burgundy red and pine green.",
+			"plaque": "A deep burgundy velvet banner bar with a polished gold bevelled border, chevron-cut ends and a small holly sprig ornament at the left end and the right end.",
+			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
+			"btn2": "Glossy burgundy red button face with a gold bevelled rim.",
+			"footer": "A fireside scene: piles of red and gold wrapped gifts, pine branches, red bows, lanterns with candles, pine cones, gold baubles, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed star shape, no characters.",
+			"fx_b": "one small red bauble, one gold star, one holly leaf with berries, one gold confetti streamer."
+		},
+		"v2": {
+			"name": "冰雪银蓝",
+			"only": [
+				"bg",
+				"bg-h5",
+				"title",
+				"hero",
+				"star",
+				"gift",
+				"icons",
+				"plaque",
+				"btns",
+				"footer",
+				"fx"
+			],
+			"style": "Palette: icy blue, deep midnight navy, frosted silver, pure white, small touches of pale gold. Serene magical winter wonderland night mood.",
+			"bg": "A snowy winter forest at night with no people: frosted pine trees and softly falling snow under a deep blue starry sky with a faint aurora at the top, icicles and snowy branches at the two top corners, sparkling frost; below it fades into deep midnight navy.",
+			"title": "Crisp elegant custom display lettering that looks carved from frosted ice and silver, pale blue-white faces with a deep navy extrusion below, a dusting of snow on the top edges and tiny sparkles.",
+			"hero": "The tree is frosted with snow and decorated in silver, white and icy blue with cool white lights, gifts wrapped in silver and blue.",
+			"star": "Frosted silver and crystal ice with pale blue gem inlays.",
+			"gift": "Icy blue wrapping paper with a silver ribbon and a dusting of snow.",
+			"icon_style": "Rendered in frosted silver, icy blue and white.",
+			"plaque": "A deep navy banner bar with a frosted silver bevelled border, pointed ends and a small silver snowflake ornament at the left end and the right end.",
+			"btn": "Glossy pale gold button face with a silver bevelled rim.",
+			"btn2": "Glossy icy blue button face with a silver bevelled rim.",
+			"footer": "A snowy scene: snow drifts, frosted pine trees, silver and blue wrapped gifts, ice crystals, silver baubles, a small wooden sled, at both sides.",
+			"fx_a": "a plain shiny round pale gold coin with a simple embossed snowflake shape, no characters.",
+			"fx_b": "one white snowflake, one silver bauble, one icy blue crystal, one silver confetti streamer."
+		},
+		"v3": {
+			"name": "糖果工坊",
+			"only": [
+				"bg",
+				"bg-h5",
+				"title",
+				"hero",
+				"star",
+				"gift",
+				"icons",
+				"plaque",
+				"btns",
+				"footer",
+				"fx"
+			],
+			"style": "Palette: candy pink, mint green, cream white, gingerbread brown, cherry red. Sweet playful gingerbread candy workshop mood.",
+			"bg": "A whimsical candy Christmas village with no people: gingerbread houses with icing roofs, giant candy canes and lollipops at the two top corners, a soft pink and mint sky with sugar snow falling; below it fades into soft mint green.",
+			"title": "Chunky rounded playful custom display lettering that looks like iced gingerbread cookies, cream icing faces with a cherry red outline and a gingerbread brown extrusion below, tiny candy sprinkles.",
+			"hero": "The tree is decorated with candy canes, gingerbread cookies, lollipops, pink and mint baubles and icing snow, gifts wrapped in pink and mint.",
+			"star": "Golden biscuit star with white icing lines and cherry red candy gems.",
+			"gift": "Candy pink wrapping paper with a mint green ribbon.",
+			"icon_style": "Rendered in glossy candy pink, mint green and cream.",
+			"plaque": "A cherry red banner bar with a thick cream icing bevelled border, softly rounded ends and a small swirl peppermint candy ornament at the left end and the right end.",
+			"btn": "Glossy cream-yellow button face with a gingerbread brown bevelled rim.",
+			"btn2": "Glossy cherry red button face with a cream bevelled rim.",
+			"footer": "A candy workshop scene: gingerbread houses, candy canes, peppermint swirls, gumdrops, pink and mint gift boxes, icing snow, cupcakes, at both sides.",
+			"fx_a": "a plain shiny round gold coin with a simple embossed candy shape, no characters.",
+			"fx_b": "one peppermint swirl candy, one small candy cane, one gingerbread star cookie, one pink confetti streamer."
+		},
+		"items": {
+			"name": "共用装饰物",
+			"only": [
+				"orn1",
+				"orn2",
+				"orn3"
+			],
+			"style": "Classic timeless Christmas ornament set, consistent style across all pieces."
+		}
+	}
+}
