@@ -1,7 +1,7 @@
 /* christmas-event 18 聖誕樹 — 三個版本共用的示意邏輯
  * 靜態稿用假資料；正式版的資料來自 christmas-event-store：
  * 裝飾物清單（name / image / bonus / sort / status）、終極獎勵圖與活動規則皆由後台提供。
- * 每日尋禮實際發生在首頁，這裡用示意列的「寻获今日礼物」模擬。
+ * 每日尋禮：點擊主視覺的聖誕樹，樹上會掉下一份禮物，打開得到一款裝飾物（示意列的「寻获今日礼物」是同一個動作）。
  */
 (function () {
 	const CFG = window.EVENT_CONFIG || {};
@@ -67,7 +67,7 @@
 	function renderTree() {
 		$('[data-hang]').innerHTML = [...state.owned]
 			.sort((a, b) => a - b)
-			.map((id, n) => `<img src="${ITEMS[id].img}" alt="" style="left:${SPOTS[id][0]}%;top:${SPOTS[id][1]}%;animation-delay:${(n % 5) * 0.3}s" />`)
+			.map((id) => `<img src="${ITEMS[id].img}" alt="" style="left:${SPOTS[id][0]}%;top:${SPOTS[id][1]}%" />`)
 			.join('');
 	}
 	function renderAlbum() {
@@ -96,12 +96,14 @@
 		$('[data-status]').textContent = full ? '已集齐18种装饰物' : `尚差 ${ITEMS.length - n} 种装饰物`;
 		$('[data-star]').classList.toggle('is-on', full);
 		const cta = $('[data-cta]');
-		cta.textContent = !state.login ? '登录查看收藏' : state.redeemed ? '已兑换18璀璨之星' : full ? '兑换18璀璨之星' : '前往首页寻礼';
+		cta.textContent = !state.login ? '登录查看收藏' : state.redeemed ? '已兑换18璀璨之星' : full ? '兑换18璀璨之星' : '点击圣诞树寻礼';
 		cta.disabled = state.redeemed;
 		cta.classList.toggle('is-live', !state.redeemed);
 		document.body.dataset.state = full ? 'full' : state.login ? 'some' : 'guest';
 		$$('.demo-bar [data-s]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === state.scene)));
-		$('[data-find]').disabled = !state.login || full || state.found;
+		const canFind = state.login && !full && !state.found;
+		$('[data-find]').disabled = !canFind;
+		$('[data-tip]').hidden = !canFind;
 		renderTree();
 		renderAlbum();
 	}
@@ -145,21 +147,42 @@
 		const own = state.owned.has(id);
 		openModal({ eyebrow: 'THE CHRISTMAS COLLECTION', art: i.img, title: i.name, note: `${own ? '已收入收藏册' : '尚未收藏'} · 对应奖励 RMB ${i.bonus}` });
 	}
-	// 示意：今天在首頁找到一份禮物，獲得一款還沒有的裝飾物
+	// 點擊聖誕樹：樹不動，從樹上掉下一份禮物，落地後打開得到一款還沒有的裝飾物
+	let dropping = false;
 	function findToday() {
-		if (!state.login || state.found) return;
+		if (dropping) return;
+		if (!state.login) return showToast('示意：前往「登录」');
 		const missing = ITEMS.filter((i) => !state.owned.has(i.id));
-		if (!missing.length) return;
+		if (!missing.length) return showToast('已集齐18种装饰物');
+		if (state.found) return showToast('今日的礼物已经找到了，明天再来');
 		const got = missing[Math.floor(Math.random() * missing.length)];
-		state.owned.add(got.id);
-		state.found = true;
-		render();
-		openModal({ eyebrow: '今日寻礼', art: got.img, title: `获得「${got.name}」`, note: `已收入收藏册 · 对应奖励 RMB ${got.bonus}` });
-		burst(state.owned.size >= ITEMS.length ? 90 : 40);
+		const reveal = () => {
+			dropping = false;
+			state.owned.add(got.id);
+			state.found = true;
+			render();
+			openModal({ eyebrow: '今日寻礼', art: got.img, title: `获得「${got.name}」`, note: `已收入收藏册 · 对应奖励 RMB ${got.bonus}` });
+			burst(state.owned.size >= ITEMS.length ? 90 : 40);
+		};
+		if (reduceMotion) return reveal();
+		// 禮物從這款裝飾物將要掛上的位置掉下來
+		dropping = true;
+		$('[data-tip]').hidden = true;
+		const gift = document.createElement('img');
+		gift.className = 'tree__gift';
+		gift.src = `${IMG}/gift.png`;
+		gift.alt = '';
+		gift.style.left = `${SPOTS[got.id][0]}%`;
+		gift.style.setProperty('--from-y', `${SPOTS[got.id][1]}%`);
+		$('[data-tree]').appendChild(gift);
+		setTimeout(() => {
+			gift.remove();
+			reveal();
+		}, 1350);
 	}
 	function onCta() {
 		if (!state.login) return showToast('示意：前往「登录」');
-		if (state.owned.size < ITEMS.length) return showToast('示意：前往首页寻找圣诞小礼物（每日限一次）');
+		if (state.owned.size < ITEMS.length) return showToast(state.found ? '今日的礼物已经找到了，明天再来' : '点击上方的圣诞树，寻找今日礼物');
 		state.redeemed = true;
 		render();
 		openModal({ eyebrow: 'FINAL REWARD', art: `${IMG}/star.png`, title: '18璀璨之星', note: '已兑换终极彩金 RMB 18,888，请至会员中心「现金券」领取', ok: '确认' });
@@ -178,7 +201,18 @@
 		})
 	);
 	$('[data-cta]').addEventListener('click', onCta);
-	$('[data-find]').addEventListener('click', findToday);
+	$('[data-find]').addEventListener('click', () => {
+		// 從示意列觸發時先捲回樹的位置，才看得到禮物掉落
+		window.scrollTo({ top: 0, behavior: 'auto' });
+		findToday();
+	});
+	$('[data-tree]').addEventListener('click', findToday);
+	$('[data-tree]').addEventListener('keydown', (e) => {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			findToday();
+		}
+	});
 	$('[data-modal-ok]').addEventListener('click', closeModal);
 	modal.addEventListener('click', (e) => e.target === modal && closeModal());
 	document.addEventListener('keydown', (e) => e.key === 'Escape' && closeModal());

@@ -2516,17 +2516,81 @@ button:focus-visible {
 	position: absolute;
 	width: 11%;
 	translate: -50% -50%;
-	transform-origin: 50% 0;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
-	animation: sway 3.2s ease-in-out infinite;
 }
-@keyframes sway {
-	0%,
-	100% {
-		rotate: -5deg;
+/* 樹本身與掛飾都不動；可尋禮時才能點擊 */
+.tree[data-tree] {
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+.tree[data-tree]:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 6px;
+	border-radius: 16px;
+}
+.tree__tip {
+	position: absolute;
+	left: 50%;
+	bottom: -6px;
+	translate: -50% 0;
+	padding: 6px 18px;
+	border-radius: 999px;
+	background: var(--accent);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+	font-size: 15px;
+	font-weight: 800;
+	white-space: nowrap;
+	color: var(--me-ink, #2a1a05);
+	pointer-events: none;
+	animation: pulse 1.6s ease-in-out infinite;
+}
+.tree__tip[hidden] {
+	display: none;
+}
+/* 從樹上掉下來的禮物：落到樹下彈兩下 */
+.tree__gift {
+	position: absolute;
+	width: 26%;
+	translate: -50% -50%;
+	filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
+	pointer-events: none;
+	animation: gift-drop 1s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+}
+@keyframes gift-drop {
+	0% {
+		top: var(--from-y);
+		scale: 0.3;
+		rotate: -20deg;
+		opacity: 0;
 	}
-	50% {
-		rotate: 5deg;
+	12% {
+		opacity: 1;
+	}
+	62% {
+		top: 86%;
+		scale: 1;
+		rotate: 12deg;
+		animation-timing-function: ease-out;
+	}
+	76% {
+		top: 76%;
+		rotate: -6deg;
+		animation-timing-function: ease-in;
+	}
+	88% {
+		top: 86%;
+		rotate: 3deg;
+		animation-timing-function: ease-out;
+	}
+	94% {
+		top: 82.5%;
+		animation-timing-function: ease-in;
+	}
+	100% {
+		top: 86%;
+		scale: 1;
+		rotate: 0deg;
+		opacity: 1;
 	}
 }
 /* ---------- 終極獎勵 ---------- */
@@ -2794,4 +2858,22 @@ button:focus-visible {
 		padding: 6px 12px;
 		font-size: 14px;
 	}
+}
+@keyframes pulse {
+	0%,
+	100% {
+		scale: 1;
+	}
+	50% {
+		scale: 1.06;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.tree__tip {
+		animation: none;
+	}
+}
+/* 聖誕樹只有進場動畫，之後完全靜止 */
+.tree .hero__art--still {
+	animation: rise-in 0.9s cubic-bezier(0.2, 1, 0.3, 1) 0.15s both;
 }
