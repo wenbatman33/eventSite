@@ -11,10 +11,11 @@
 			}
 		</style>
 		<link rel="stylesheet" href="page.css" />
+		<link rel="stylesheet" href="../sports-action.css?v=20261210-6" />
 	</head>
 	<body class="ft {{LAYOUT}}">
 		<div class="page">
-			<header class="hero {{HERO}}" id="home">
+			<header class="hero action-hero {{HERO}}" id="home">
 				<div class="hero__text">
 					<h1 class="sr-only">五大联赛</h1>
 					<span class="hero__title shine" style="--mask: url({{IMG}}/title.png)"><img src="{{IMG}}/title.png" alt="五大联赛" /></span>
@@ -22,7 +23,7 @@
 					<div class="leagues" data-leagues role="tablist" aria-label="联赛"></div>
 				</div>
 				<div class="hero__stage">
-					<img class="hero__art" src="{{IMG}}/hero.png" alt="" />
+					{{ACTION_PHOTO}}
 				</div>
 			</header>
 

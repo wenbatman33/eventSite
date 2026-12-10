@@ -1,0 +1,222 @@
+/* 主視覺共用透明球員圖，光源與草地／球場直接沿用各版背景。 */
+.action-hero {
+	position: relative;
+	isolation: isolate;
+	--action-trail: url("five_trends/img/real/fx/momentum.webp");
+	--action-floor: url("five_trends/img/real/fx/turf.webp");
+	--trail-color: color-mix(in srgb, var(--accent) 64%, white);
+	--floor-color: color-mix(in srgb, var(--accent) 76%, white);
+	--trail-opacity: 0.84;
+	--floor-opacity: 0.79;
+}
+
+.nba .action-hero {
+	--action-trail: url("nba_trends/img/real/fx/momentum.webp");
+	--action-floor: url("nba_trends/img/real/fx/court.webp");
+}
+
+.layout-mirror .action-hero {
+	--trail-color: color-mix(in srgb, var(--accent) 86%, var(--ink));
+	--floor-color: color-mix(in srgb, var(--accent) 69%, var(--ink));
+	--trail-opacity: 0.53;
+	--floor-opacity: 0.45;
+}
+
+.action-hero .hero__text {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+}
+
+.action-hero .hero__stage {
+	position: relative;
+	display: grid;
+	align-items: end;
+	min-width: 0;
+	margin: 0;
+	isolation: isolate;
+}
+
+.action-hero .hero__stage::before,
+.action-hero .hero__stage::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	translate: -50% 0;
+	pointer-events: none;
+	mask-repeat: no-repeat;
+	mask-size: 100% 100%;
+	animation: action-effect-reveal 800ms ease-out both;
+}
+
+/* 後方速度線跨過身形兩側，保持球與手勢在最前面。 */
+.action-hero .hero__stage::before {
+	z-index: 0;
+	inset-block: auto 10%;
+	width: min(112%, 900px);
+	height: 64%;
+	background: linear-gradient(110deg, var(--accent), var(--trail-color) 52%, var(--accent));
+	mask-image: var(--action-trail);
+	--effect-opacity: var(--trail-opacity);
+	opacity: var(--effect-opacity);
+}
+
+/* 草屑與反光只在下緣，連起人物、地面和內容區。 */
+.action-hero .hero__stage::after {
+	z-index: 2;
+	inset-block: auto 1%;
+	width: min(106%, 800px);
+	height: 18%;
+	background: var(--floor-color);
+	mask-image: var(--action-floor);
+	--effect-opacity: var(--floor-opacity);
+	opacity: var(--effect-opacity);
+	animation-delay: 120ms;
+}
+
+@keyframes action-effect-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(9px) scale(.975);
+	}
+
+	to {
+		opacity: var(--effect-opacity);
+		transform: none;
+	}
+}
+
+.action-photo {
+	position: relative;
+	z-index: 1;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: center bottom;
+	filter: drop-shadow(0 14px 16px rgb(0 0 0 / 30%)) drop-shadow(0 0 24px var(--glow));
+	/* 只淡化人物底部，肩、臉、手與球保留清楚。 */
+	mask-image: linear-gradient(to bottom, black 0 80%, transparent 100%);
+}
+
+@media (min-width: 1024px) {
+	.action-hero,
+	.action-hero.hero--flip {
+		display: grid;
+		grid-template-columns: minmax(292px, 31fr) minmax(0, 69fr);
+		grid-template-areas: "copy athletes";
+		align-items: center;
+		width: min(1450px, calc(100% - 158px));
+		min-height: clamp(455px, 42vw, 605px);
+		gap: 0;
+		padding: 20px 0 0;
+	}
+
+	.action-hero.hero--flip {
+		grid-template-columns: minmax(0, 69fr) minmax(292px, 31fr);
+		grid-template-areas: "athletes copy";
+	}
+
+	.action-hero .hero__text {
+		grid-area: copy;
+		justify-items: start;
+	}
+
+	.action-hero.hero--flip .hero__text {
+		justify-items: end;
+	}
+
+	.action-hero .hero__title {
+		width: min(100%, 420px);
+	}
+
+	.action-hero .hero__stage {
+		grid-area: athletes;
+		align-self: stretch;
+		width: auto;
+		margin-inline-start: -6%;
+	}
+
+	.action-hero.hero--flip .hero__stage {
+		margin-inline: 0 -6%;
+	}
+
+	.action-hero .action-photo {
+		position: absolute;
+		inset: 0;
+	}
+
+	/* 淺色版收緊標題與群像之間的距離，延續體育畫報風格。 */
+	.layout-mirror .action-hero .hero__stage {
+		margin-inline-start: -3%;
+	}
+
+	.ft:not(.nba) .action-hero .leagues {
+		gap: 7px;
+	}
+
+	.ft:not(.nba) .action-hero .league {
+		padding-inline: 12px;
+	}
+
+	.ft .rail {
+		right: 12px;
+	}
+}
+
+@media (max-width: 1023px) {
+	.action-hero,
+	.action-hero.hero--flip {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		width: min(620px, calc(100% - 24px));
+		padding-top: 18px;
+		gap: 0;
+	}
+
+	.action-hero .hero__text {
+		display: contents;
+	}
+
+	.action-hero .hero__title {
+		grid-row: 1;
+		width: min(70%, 310px);
+	}
+
+	.action-hero .season,
+	.action-hero .leagues {
+		grid-row: 2;
+		margin-block: 8px 0;
+	}
+
+	.action-hero .hero__stage {
+		grid-row: 3;
+		width: 100%;
+		margin: 12px 0 0;
+	}
+
+	.action-hero .action-photo {
+		height: auto;
+	}
+
+	.action-hero .hero__stage::before {
+		width: calc(100% + 16px);
+		height: 60%;
+	}
+
+	.action-hero .hero__stage::after {
+		width: calc(100% + 12px);
+	}
+
+	.action-hero .next {
+		grid-row: 4;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.action-hero .hero__stage::before,
+	.action-hero .hero__stage::after {
+		animation: none;
+	}
+}

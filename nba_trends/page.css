@@ -3057,3 +3057,16 @@ button.team:hover {
 		min-width: 112px;
 	}
 }
+
+/* 桌機籃框放在出手方向；背景圖路徑由活動自己的樣式表解析。 */
+@media (min-width: 1024px) {
+	.nba .page {
+		background-image: none;
+	}
+
+	.nba .page::before {
+		background: linear-gradient(transparent 42vw, var(--base) 64vw),
+			var(--img-bg) center top / 100% auto no-repeat;
+		transform: scaleX(-1);
+	}
+}

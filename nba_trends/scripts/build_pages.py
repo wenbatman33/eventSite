@@ -3,6 +3,7 @@
 用法：python3 scripts/build_pages.py
 版面與文案改 page_template.html，配色與圖片比例改下方 THEMES，改完重跑即可。
 """
+from html import escape
 import json
 import os
 
@@ -19,9 +20,6 @@ COMMON = {
 # 以圖片當底的變數：變數名 → 檔名
 IMAGES = {'bg': 'bg.jpg', 'bg-h5': 'bg-h5.jpg', 'plaque': 'plaque.png', 'btn': 'btn.png', 'btn2': 'btn2.png', 'footer': 'footer.png', 'coin': 'fx/coin-1.png'}
 
-# 主視覺人物：以原合照編輯四位球員姿勢；原照保留於 img/cast-official.png。
-# 編輯提示詞與原圖記錄於 scripts/player-poses.json，並非實拍的新姿勢。
-CAST = 'img/cast-celebration.png'
 
 THEMES = [
     {
@@ -124,6 +122,9 @@ METRICS_FILE = os.path.join(HERE, 'metrics.json')
 metrics = json.load(open(METRICS_FILE, encoding='utf8')) if os.path.exists(METRICS_FILE) else {}
 template = open(os.path.join(HERE, 'page_template.html'), encoding='utf8').read()
 
+with open(os.path.join(HERE, 'real-players.json'), encoding='utf8') as file:
+    featured_photo = json.load(file)['featured_photo']
+
 for theme in THEMES:
     img = theme['img']
     v = dict(COMMON)
@@ -132,12 +133,18 @@ for theme in THEMES:
     for key, name in IMAGES.items():
         v[f'--img-{key}'] = f'url({img}/{name})'
     lines = '\n'.join(f'\t\t\t\t{k}: {val};' for k, val in v.items())
+    photo = featured_photo
+    photo_html = (
+        f'<img class="action-photo" src="{photo["image"]}" alt="{escape(photo["alt"], quote=True)}" '
+        f'width="{photo["width"]}" height="{photo["height"]}" fetchpriority="high" />'
+    )
     # 交給腳本的設定：圖片目錄
     config = {'img': img}
     html = (
         template.replace('{{NAME}}', theme['name'])
         .replace('{{VARS}}', lines)
         .replace('{{IMG}}', img)
+        .replace('{{ACTION_PHOTO}}', photo_html)
         .replace('{{LAYOUT}}', theme['layout'])
         .replace('{{HERO}}', theme['hero'])
         .replace('{{CONFIG}}', json.dumps(config, ensure_ascii=False))

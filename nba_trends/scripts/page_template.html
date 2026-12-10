@@ -10,11 +10,12 @@
 {{VARS}}
 			}
 		</style>
-		<link rel="stylesheet" href="page.css" />
+		<link rel="stylesheet" href="page.css?v=20261210-5" />
+		<link rel="stylesheet" href="../sports-action.css?v=20261210-6" />
 	</head>
 	<body class="ft nba {{LAYOUT}}">
 		<div class="page">
-			<header class="hero {{HERO}}" id="home">
+			<header class="hero action-hero {{HERO}}" id="home">
 				<div class="hero__text">
 					<h1 class="sr-only">NBA 风云</h1>
 					<span class="hero__title shine" style="--mask: url({{IMG}}/title.png)"><img src="{{IMG}}/title.png" alt="NBA 风云" /></span>
@@ -23,7 +24,7 @@
 					<div class="next" data-next></div>
 				</div>
 				<div class="hero__stage">
-					<img class="hero__art" src="{{IMG}}/hero.png" alt="" />
+					{{ACTION_PHOTO}}
 				</div>
 			</header>
 

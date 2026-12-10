@@ -1,0 +1,26 @@
+{
+  "type": "actual-player-photographs",
+  "authorization": "使用者表示將另行洽談授權；未驗證授權完成",
+  "retrieved": "2026-12-10",
+  "featured_photo": {
+    "image": "img/real/duo-layup.webp",
+    "alt": "库里持球起跳上篮，詹姆斯从侧面跟防",
+    "width": 953,
+    "height": 1138,
+    "type": "real match photograph, extracted foreground only",
+    "source": {
+      "source_page": "https://www.latimes.com/sports/lakers/story/2025-02-06/lebron-james-scores-42-lakers-warriors-recap",
+      "source_image": "https://ca-times.brightspotcdn.com/dims4/default/a569b7f/2147483647/strip/true/crop/4000x4000%2B0%2B0/resize/1200x1200%21/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F76%2F16%2Fae726c4c44a6ad66b236459af888%2F1493268-sp-lakers-warriors-nba-wjs011.jpg",
+      "raw": "img/real/raw/drive-source.jpg"
+    }
+  },
+  "hero_effects": {
+    "tool": "built-in ImageGen",
+    "raw": "img/real/raw/hero-fx-atlas.png",
+    "files": [
+      "img/real/fx/momentum.webp",
+      "img/real/fx/court.webp"
+    ],
+    "prompt": "Use case: ads-marketing graphics for a professional basketball web hero. Generate a 3:2 LANDSCAPE monochrome 2-row sprite sheet of isolated sports effects on pure solid black (#000000), aligned at exactly 50% height with a clearly empty 10% band across center separating rows for cropping. TOP HALF: wide thin white graphic long-exposure streaks tracing a leftward upward leap, diagonal motion trail curves with a couple of refined white gleams, clean kinetic basketball broadcast atmosphere, rich photographic lens bloom confined around streaks, leave open dark central negative space, no large overblown lighting. BOTTOM HALF: separate very wide slender strip of directional low court-level light reflections on an invisible hardwood surface and thin hoops-arena haze, bright slender streaks, no floor itself, only a few sparks. Crisp polished energy for a basketball broadcast key visual rather than fantasy lightning. Each effect stays entirely in its own half. White light and grey detail against solid pure black, no tints, text, letters, lines between rows, no ball, no hoop, no people, no watermark."
+  }
+}

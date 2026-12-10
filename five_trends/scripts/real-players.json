@@ -1,0 +1,29 @@
+{
+  "type": "actual-player-photographs",
+  "authorization": "使用者表示將另行洽談授權；未驗證授權完成",
+  "retrieved": "2026-12-10",
+  "featured_photo": {
+    "image": "img/real/duo-sprint.webp",
+    "alt": "哈兰德冲刺、姆巴佩握拳庆祝（AI 姿势编辑示意）",
+    "width": 1101,
+    "height": 964,
+    "type": "AI pose edit of real football players",
+    "tool": "built-in ImageGen",
+    "raw": "img/real/raw/duo-sprint-imagegen.png",
+    "prompt": "Use case: compositing, editorial concept for a football match website. Reference 1 is the photo identification and kit reference for the two real adult players Erling Haaland and Kylian Mbappé. Create one continuous cinematic photograph in a single floodlit football stadium, showing both in different poses: foreground right Kylian Mbappé in white in a powerful three-quarter running stride, right fist pulled down close to waist, celebrating and facing slightly toward lens; behind him to the left Erling Haaland in sky blue charging forward diagonally, his free arm reaching outward. Feet may be below the web frame, but keep heads and arms fully within frame, preserve recognizable faces and kit colors from reference. Same camera angle, grain and lighting for both players. Composition: wide 3:2 canvas, leftmost 28% is uninterrupted darker stadium with distant stands for overlaid title, left and right edges have breathing room, players are on the right within the central 60% of frame, camera low near touchline. Framed medium, mid thighs up, both very clearly visible and dynamic. Gold stadium floods and deep bottle-green pitch, restrained grass haze near lower edge, dark foreground that blends into dark green web content. Real sports reportage feel. No text or poster lettering, no border, no split screen or collage, no watermarks.",
+    "source": {
+      "source_page": "https://www.sports.ru/football/blogs/3298598.html",
+      "source_image": "https://photobooth.cdn.sports.ru/preset/wysiwyg/b/33/43626218d4abc9b508f48119273d4.jpeg?q=90",
+      "raw": "img/real/raw/faceoff-source.png"
+    }
+  },
+  "hero_effects": {
+    "tool": "built-in ImageGen",
+    "raw": "img/real/raw/hero-fx-atlas.png",
+    "files": [
+      "img/real/fx/momentum.webp",
+      "img/real/fx/turf.webp"
+    ],
+    "prompt": "Use case: ads-marketing graphics for a professional football web hero. Generate a 3:2 LANDSCAPE monochrome 2-row sprite sheet of isolated sports effects on pure solid black (#000000), aligned at exactly 50% height with a clearly empty 10% band across center separating rows for cropping. TOP HALF: very wide swooping arc of two or three thin sweeping white long-exposure stadium light ribbons, flying left to right on a slight ascending diagonal like a football player’s running momentum. A handful of grainy bright sparks confined to the ribbons, long fading tails, sweeping corners, avoid filling the entire tile; leave open dark central negative space between the ribbons. BOTTOM HALF: separate very wide slender strip of white illuminated grass blades and a few small directional flying turf fragments, low ground-level dust tracing a fast player's footfall, concentrated along lower middle, soft dispersion at outer edges. Every object stays in its own half with margin. High-end broadcast sports poster, intense luminous fine detail, white and gray on absolute pure black, no colors. No objects, players, ball, logos, text, watermark or framing. No perspective grids, lightning, circles or smoke wall."
+  }
+}
