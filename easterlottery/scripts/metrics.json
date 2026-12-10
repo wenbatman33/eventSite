@@ -1,20 +1,20 @@
 {
 	"img/v1": {
 		"--plaque-ratio": "8.7",
-		"--btn-ratio": "3.08",
-		"--btn2-ratio": "3.06",
+		"--btn-ratio": "3.66",
+		"--btn2-ratio": "3.66",
 		"--footer-ratio": "2.75"
 	},
 	"img/v2": {
 		"--plaque-ratio": "5.44",
-		"--btn-ratio": "2.75",
-		"--btn2-ratio": "2.68",
+		"--btn-ratio": "2.91",
+		"--btn2-ratio": "2.88",
 		"--footer-ratio": "2.64"
 	},
 	"img/v3": {
 		"--plaque-ratio": "8.16",
-		"--btn-ratio": "3.02",
-		"--btn2-ratio": "2.99",
+		"--btn-ratio": "3.68",
+		"--btn2-ratio": "3.64",
 		"--footer-ratio": "2.93"
 	}
 }
