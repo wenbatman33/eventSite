@@ -131,7 +131,7 @@ for theme in THEMES:
         v[f'--img-{key}'] = f'url({img}/{name})'
     lines = '\n'.join(f'\t\t\t\t{k}: {val};' for k, val in v.items())
     # 交給腳本的設定：圖片目錄
-    config = {'img': img}
+    config = {'img': img, 'crab': 'img/crab'}
     html = (
         template.replace('{{NAME}}', theme['name'])
         .replace('{{VARS}}', lines)

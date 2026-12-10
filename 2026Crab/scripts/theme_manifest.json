@@ -1,207 +1,272 @@
 {
-	"common": "Polished commercial iGaming seasonal autumn hairy crab feast and bonus red envelope promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
-	"items": [
-		{
-			"id": "bg",
-			"size": "1536x1024",
-			"transparent": false,
-			"proc": {
-				"t": "jpg"
-			},
-			"prompt": "Wide landscape background plate for an autumn hairy crab feast and bonus red envelope promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
-		},
-		{
-			"id": "bg-h5",
-			"size": "1024x1536",
-			"transparent": false,
-			"proc": {
-				"t": "jpg"
-			},
-			"prompt": "Tall portrait background plate for the mobile version of an autumn hairy crab feast and bonus red envelope promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
-		},
-		{
-			"id": "title",
-			"size": "1536x1024",
-			"transparent": true,
-			"proc": {
-				"t": "trim",
-				"w": 1100
-			},
-			"prompt": "Game logo lettering in two centred lines. The first line is the four digits「2026」, smaller. The second line is the Simplified Chinese text「深秋赏蟹」, large, which must contain exactly these four characters in this order, each written correctly with standard strokes: 深 秋 赏 蟹. {title} Nothing else in the image: no subtitle, no other words, no English, no objects. The lettering fills about 85% of the width, centred."
-		},
-		{
-			"id": "hero",
-			"size": "1536x1024",
-			"transparent": true,
-			"proc": {
-				"t": "trim",
-				"w": 1100
-			},
-			"prompt": "Key visual illustration for an autumn hairy crab feast promotion, one compact composition, centred, filling about 88% of the canvas. One large steamed orange-red Chinese mitten crab (hairy crab) with furry claws sits on top of a heap of plain gold coins and gold ingots on a round serving plate, proudly raising one big claw that pinches a single plain gold coin. {hero} No text, no letters, no currency symbols, no characters on the coins."
-		},
-		{
-			"id": "gift",
-			"size": "1024x1024",
-			"transparent": true,
-			"proc": {
-				"t": "trim",
-				"w": 620
-			},
-			"prompt": "One premium gift box of hairy crabs seen from a three-quarter top view, centred, filling about 85% of the canvas. The open box shows two steamed orange-red Chinese mitten crabs tied with straw string resting on bamboo leaves. {gift} No text, no letters, no logos, no labels on the box."
-		},
-		{
-			"id": "envelopes",
-			"size": "1536x1024",
-			"transparent": true,
-			"proc": {
-				"t": "grid",
-				"cols": 2,
-				"rows": 1,
-				"names": [
-					"envelope-closed",
-					"envelope-open"
-				],
-				"w": 560,
-				"ratios": [
-					"--env-closed-ratio",
-					"--env-open-ratio"
-				]
-			},
-			"prompt": "Two separate lucky money envelopes side by side in a strict grid of 2 columns and 1 row, each fully inside the centre of its own half with a wide empty gap between them, never touching, same scale, seen straight from the front, upright portrait format. Left: a sealed envelope with its flap closed by a round blank gold seal. Right: the same envelope with its flap open and a large blank cream-coloured card rising halfway out of it; the card face is a completely empty smooth surface reserved for a number. {envelope} Absolutely no text, no letters, no characters, no symbols on either envelope, the seal or the card."
-		},
-		{
-			"id": "icons",
-			"size": "1536x1024",
-			"transparent": true,
-			"proc": {
-				"t": "grid",
-				"cols": 3,
-				"rows": 2,
-				"names": [
-					"icon-calendar",
-					"icon-crab",
-					"icon-envelope",
-					"icon-parcel",
-					"icon-shield",
-					"icon-coins"
-				],
-				"square": 160
-			},
-			"prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a wall calendar page; (2) a small round steamed hairy crab; (3) a lucky money envelope with a gold coin; (4) a sealed delivery parcel box with a ribbon; (5) a shield with a check mark; (6) a stack of gold coins circled by a curved arrow. No text, no letters, no digits on any icon."
-		},
-		{
-			"id": "plaque",
-			"size": "1536x1024",
-			"transparent": true,
-			"proc": {
-				"t": "trim",
-				"w": 800,
-				"ratio": "--plaque-ratio"
-			},
-			"prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
-		},
-		{
-			"id": "btns",
-			"size": "1024x1024",
-			"transparent": true,
-			"proc": {
-				"t": "grid",
-				"cols": 1,
-				"rows": 2,
-				"names": [
-					"btn",
-					"btn2"
-				],
-				"w": 640,
-				"ratios": [
-					"--btn-ratio",
-					"--btn2-ratio"
-				]
-			},
-			"prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
-		},
-		{
-			"id": "footer",
-			"size": "1536x1024",
-			"transparent": true,
-			"proc": {
-				"t": "trim",
-				"w": 1920,
-				"ratio": "--footer-ratio"
-			},
-			"prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
-		},
-		{
-			"id": "fx",
-			"size": "1536x1024",
-			"transparent": true,
-			"proc": {
-				"t": "grid",
-				"cols": 4,
-				"rows": 2,
-				"thumb": 160,
-				"names": [
-					"fx/coin-1",
-					"fx/coin-2",
-					"fx/coin-3",
-					"fx/coin-4",
-					"fx/ribbon-1",
-					"fx/ribbon-2",
-					"fx/ribbon-3",
-					"fx/ribbon-4"
-				]
-			},
-			"prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
-		}
-	],
-	"themes": {
-		"v1": {
-			"name": "枫红暖金",
-			"style": "Palette: dark walnut brown, maple red and orange, warm polished gold. Cosy late-autumn banquet mood.",
-			"bg": "A dark walnut wooden table top seen at a low angle in warm candle-like light, soft out-of-focus red and orange maple leaves in the two top corners, sprigs of yellow osmanthus, warm bokeh; below it fades into deep brown-black.",
-			"title": "Thick elegant brush-influenced custom display lettering, polished gold faces with a warm red-brown extrusion below, a thin bright rim light, one small red maple leaf accent.",
-			"hero": "The plate is dark glazed ceramic, with yellow osmanthus sprigs and a few red maple leaves around it.",
-			"gift": "A dark walnut wooden box with a gold clasp and a maple-red silk ribbon.",
-			"envelope": "Rich red paper envelopes with embossed gold maple leaf and cloud patterns and gold trim.",
-			"icon_style": "Rendered in warm gold and maple red.",
-			"plaque": "A dark walnut wooden banner bar with a polished gold bevelled border, chevron-cut ends and a small gold maple leaf ornament at the left end and the right end.",
-			"btn": "Polished warm gold button face with a darker gold bevelled rim.",
-			"btn2": "Glossy maple-red button face with a gold bevelled rim.",
-			"footer": "A late-autumn table edge scene: heaps of red and orange maple leaves, a bamboo steamer, a clay wine jar and cups, gold ingots, yellow chrysanthemums, osmanthus branches, persimmons, at both sides.",
-			"fx_a": "a plain shiny round gold coin with a simple embossed maple leaf shape, no characters.",
-			"fx_b": "one red maple leaf, one orange maple leaf, one small sprig of yellow osmanthus flowers, one golden ginkgo leaf."
-		},
-		"v2": {
-			"name": "月夜青瓷",
-			"style": "Palette: deep teal and midnight blue, celadon jade green, pale moon-gold. Serene moonlit lakeside night mood.",
-			"bg": "A calm lake at night with no people under a huge glowing full moon at the top centre, silhouettes of reeds and a distant pavilion at the two top corners, drifting thin clouds and fireflies; below it fades into deep midnight teal.",
-			"title": "Graceful refined custom display lettering with calligraphic stroke endings, pale moon-gold faces with a jade-green outline and a deep teal extrusion below, a soft moonlight rim.",
-			"hero": "The plate is pale celadon porcelain with a crackle glaze, with white osmanthus sprigs and a small full-moon shaped mooncake beside it.",
-			"gift": "A celadon-green lacquered box with a pale gold clasp and a white silk ribbon.",
-			"envelope": "Deep teal paper envelopes with embossed pale gold full moon and reed patterns and pale gold trim.",
-			"icon_style": "Rendered in celadon green and pale gold.",
-			"plaque": "A deep teal banner bar with a pale gold bevelled border, softly rounded ends and a small jade full-moon ornament at the left end and the right end.",
-			"btn": "Polished pale gold button face with a darker gold bevelled rim.",
-			"btn2": "Glossy celadon jade-green button face with a pale gold bevelled rim.",
-			"footer": "A moonlit lakeside scene: reeds and cattails, lotus leaves, a small wooden boat with a paper lantern, river stones, a celadon teapot and cups, white osmanthus branches, at both sides.",
-			"fx_a": "a plain shiny round pale gold coin with a simple embossed full moon shape, no characters.",
-			"fx_b": "one small sprig of white osmanthus flowers, one celadon-green leaf, one tiny glowing paper lantern, one pale gold star."
-		},
-		"v3": {
-			"name": "朱漆喜宴",
-			"style": "Palette: vermilion and deep lacquer red, bright imperial gold, touches of black lacquer. Lavish festive banquet mood.",
-			"bg": "A grand festive hall with no people: rows of glowing red lanterns and gold tassels across the top, red silk drapes at the two top corners, gold cloud patterns, warm sparkles; below it fades into deep lacquer red.",
-			"title": "Bold heavy festive custom display lettering, bright gold faces with a deep red outline and a dark red extrusion below, small gold cloud flourishes at the two ends.",
-			"hero": "The plate is glossy red-and-gold lacquerware, with a red lantern tassel and gold cloud ornaments beside it.",
-			"gift": "A vermilion lacquered box with gold cloud patterns, a gold clasp and a gold silk ribbon.",
-			"envelope": "Bright vermilion envelopes with embossed gold cloud and coin patterns and thick gold trim.",
-			"icon_style": "Rendered in vermilion red and bright gold.",
-			"plaque": "A vermilion lacquer banner bar with a bright gold bevelled border, scroll-curled ends and a small gold cloud ornament at the left end and the right end.",
-			"btn": "Polished bright gold button face with a darker gold bevelled rim.",
-			"btn2": "Glossy vermilion red button face with a gold bevelled rim.",
-			"footer": "A festive banquet scene: red lanterns with tassels, stacks of gold ingots, a red drum, firecracker strings, gold-rimmed red lacquer bowls, peonies, red silk ribbons, at both sides.",
-			"fx_a": "a plain shiny round gold coin with a simple embossed cloud shape, no characters.",
-			"fx_b": "one red confetti streamer, one gold confetti streamer, one tiny red lantern, one small gold ingot."
-		}
-	}
+ "common": "Polished commercial iGaming seasonal autumn hairy crab feast and bonus red envelope promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+ "items": [
+  {
+   "id": "bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Wide landscape background plate for an autumn hairy crab feast and bonus red envelope promotion web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "bg-h5",
+   "size": "1024x1536",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Tall portrait background plate for the mobile version of an autumn hairy crab feast and bonus red envelope promotion web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "title",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1100
+   },
+   "prompt": "Game logo lettering in two centred lines. The first line is the four digits「2026」, smaller. The second line is the Simplified Chinese text「深秋赏蟹」, large, which must contain exactly these four characters in this order, each written correctly with standard strokes: 深 秋 赏 蟹. {title} Nothing else in the image: no subtitle, no other words, no English, no objects. The lettering fills about 85% of the width, centred."
+  },
+  {
+   "id": "hero",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1100
+   },
+   "prompt": "Key visual illustration for an autumn hairy crab feast promotion, one compact composition, centred, filling about 88% of the canvas. One large steamed orange-red Chinese mitten crab (hairy crab) with furry claws sits on top of a heap of plain gold coins and gold ingots on a round serving plate, proudly raising one big claw that pinches a single plain gold coin. {hero} No text, no letters, no currency symbols, no characters on the coins."
+  },
+  {
+   "id": "gift",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 620
+   },
+   "prompt": "One premium gift box of hairy crabs seen from a three-quarter top view, centred, filling about 85% of the canvas. The open box shows two steamed orange-red Chinese mitten crabs tied with straw string resting on bamboo leaves. {gift} No text, no letters, no logos, no labels on the box."
+  },
+  {
+   "id": "envelopes",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 2,
+    "rows": 1,
+    "names": [
+     "envelope-closed",
+     "envelope-open"
+    ],
+    "w": 560,
+    "ratios": [
+     "--env-closed-ratio",
+     "--env-open-ratio"
+    ]
+   },
+   "prompt": "Two separate lucky money envelopes side by side in a strict grid of 2 columns and 1 row, each fully inside the centre of its own half with a wide empty gap between them, never touching, same scale, seen straight from the front, upright portrait format. Left: a sealed envelope with its flap closed by a round blank gold seal. Right: the same envelope with its flap open and a large blank cream-coloured card rising halfway out of it; the card face is a completely empty smooth surface reserved for a number. {envelope} Absolutely no text, no letters, no characters, no symbols on either envelope, the seal or the card."
+  },
+  {
+   "id": "icons",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "icon-calendar",
+     "icon-crab",
+     "icon-envelope",
+     "icon-parcel",
+     "icon-shield",
+     "icon-coins"
+    ],
+    "square": 160
+   },
+   "prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a wall calendar page; (2) a small round steamed hairy crab; (3) a lucky money envelope with a gold coin; (4) a sealed delivery parcel box with a ribbon; (5) a shield with a check mark; (6) a stack of gold coins circled by a curved arrow. No text, no letters, no digits on any icon."
+  },
+  {
+   "id": "plaque",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 800,
+    "ratio": "--plaque-ratio"
+   },
+   "prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+  },
+  {
+   "id": "btns",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 1,
+    "rows": 2,
+    "names": [
+     "btn",
+     "btn2"
+    ],
+    "w": 640,
+    "ratios": [
+     "--btn-ratio",
+     "--btn2-ratio"
+    ]
+   },
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+  },
+  {
+   "id": "footer",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1920,
+    "ratio": "--footer-ratio"
+   },
+   "prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+  },
+  {
+   "id": "fx",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 4,
+    "rows": 2,
+    "thumb": 160,
+    "names": [
+     "fx/coin-1",
+     "fx/coin-2",
+     "fx/coin-3",
+     "fx/coin-4",
+     "fx/ribbon-1",
+     "fx/ribbon-2",
+     "fx/ribbon-3",
+     "fx/ribbon-4"
+    ]
+   },
+   "prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+  },
+  {
+   "id": "crabs",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 2,
+    "rows": 2,
+    "names": [
+     "walk-1",
+     "walk-2",
+     "up",
+     "snap"
+    ],
+    "square": 220
+   },
+   "prompt": "A sprite sheet of the same one cute lively Chinese mitten crab (hairy crab) character shown 4 times in a strict grid of 2 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, exactly the same size, same colours and same design in every cell, each seen straight from directly above (top-down view) with its eyes at the top. {crab} Top left: walking pose, the legs on the left side stretched outward and the legs on the right side tucked in, claws relaxed in front. Top right: the opposite walking pose, the legs on the right side stretched outward and the legs on the left side tucked in, claws relaxed in front. Bottom left: startled pose, both big claws raised high and wide open above its head, eyes wide. Bottom right: playful pose, one claw raised and snapping shut, the other claw down. No plate, no ground, no shadows, no glow, no text, no letters."
+  }
+ ],
+ "themes": {
+  "v1": {
+   "name": "枫红暖金",
+   "style": "Palette: dark walnut brown, maple red and orange, warm polished gold. Cosy late-autumn banquet mood.",
+   "bg": "A dark walnut wooden table top seen at a low angle in warm candle-like light, soft out-of-focus red and orange maple leaves in the two top corners, sprigs of yellow osmanthus, warm bokeh; below it fades into deep brown-black.",
+   "title": "Thick elegant brush-influenced custom display lettering, polished gold faces with a warm red-brown extrusion below, a thin bright rim light, one small red maple leaf accent.",
+   "hero": "The plate is dark glazed ceramic, with yellow osmanthus sprigs and a few red maple leaves around it.",
+   "gift": "A dark walnut wooden box with a gold clasp and a maple-red silk ribbon.",
+   "envelope": "Rich red paper envelopes with embossed gold maple leaf and cloud patterns and gold trim.",
+   "icon_style": "Rendered in warm gold and maple red.",
+   "plaque": "A dark walnut wooden banner bar with a polished gold bevelled border, chevron-cut ends and a small gold maple leaf ornament at the left end and the right end.",
+   "btn": "Polished warm gold button face with a darker gold bevelled rim.",
+   "btn2": "Glossy maple-red button face with a gold bevelled rim.",
+   "footer": "A late-autumn table edge scene: heaps of red and orange maple leaves, a bamboo steamer, a clay wine jar and cups, gold ingots, yellow chrysanthemums, osmanthus branches, persimmons, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed maple leaf shape, no characters.",
+   "fx_b": "one red maple leaf, one orange maple leaf, one small sprig of yellow osmanthus flowers, one golden ginkgo leaf.",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "gift",
+    "envelopes",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ]
+  },
+  "v2": {
+   "name": "月夜青瓷",
+   "style": "Palette: deep teal and midnight blue, celadon jade green, pale moon-gold. Serene moonlit lakeside night mood.",
+   "bg": "A calm lake at night with no people under a huge glowing full moon at the top centre, silhouettes of reeds and a distant pavilion at the two top corners, drifting thin clouds and fireflies; below it fades into deep midnight teal.",
+   "title": "Graceful refined custom display lettering with calligraphic stroke endings, pale moon-gold faces with a jade-green outline and a deep teal extrusion below, a soft moonlight rim.",
+   "hero": "The plate is pale celadon porcelain with a crackle glaze, with white osmanthus sprigs and a small full-moon shaped mooncake beside it.",
+   "gift": "A celadon-green lacquered box with a pale gold clasp and a white silk ribbon.",
+   "envelope": "Deep teal paper envelopes with embossed pale gold full moon and reed patterns and pale gold trim.",
+   "icon_style": "Rendered in celadon green and pale gold.",
+   "plaque": "A deep teal banner bar with a pale gold bevelled border, softly rounded ends and a small jade full-moon ornament at the left end and the right end.",
+   "btn": "Polished pale gold button face with a darker gold bevelled rim.",
+   "btn2": "Glossy celadon jade-green button face with a pale gold bevelled rim.",
+   "footer": "A moonlit lakeside scene: reeds and cattails, lotus leaves, a small wooden boat with a paper lantern, river stones, a celadon teapot and cups, white osmanthus branches, at both sides.",
+   "fx_a": "a plain shiny round pale gold coin with a simple embossed full moon shape, no characters.",
+   "fx_b": "one small sprig of white osmanthus flowers, one celadon-green leaf, one tiny glowing paper lantern, one pale gold star.",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "gift",
+    "envelopes",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ]
+  },
+  "v3": {
+   "name": "朱漆喜宴",
+   "style": "Palette: vermilion and deep lacquer red, bright imperial gold, touches of black lacquer. Lavish festive banquet mood.",
+   "bg": "A grand festive hall with no people: rows of glowing red lanterns and gold tassels across the top, red silk drapes at the two top corners, gold cloud patterns, warm sparkles; below it fades into deep lacquer red.",
+   "title": "Bold heavy festive custom display lettering, bright gold faces with a deep red outline and a dark red extrusion below, small gold cloud flourishes at the two ends.",
+   "hero": "The plate is glossy red-and-gold lacquerware, with a red lantern tassel and gold cloud ornaments beside it.",
+   "gift": "A vermilion lacquered box with gold cloud patterns, a gold clasp and a gold silk ribbon.",
+   "envelope": "Bright vermilion envelopes with embossed gold cloud and coin patterns and thick gold trim.",
+   "icon_style": "Rendered in vermilion red and bright gold.",
+   "plaque": "A vermilion lacquer banner bar with a bright gold bevelled border, scroll-curled ends and a small gold cloud ornament at the left end and the right end.",
+   "btn": "Polished bright gold button face with a darker gold bevelled rim.",
+   "btn2": "Glossy vermilion red button face with a gold bevelled rim.",
+   "footer": "A festive banquet scene: red lanterns with tassels, stacks of gold ingots, a red drum, firecracker strings, gold-rimmed red lacquer bowls, peonies, red silk ribbons, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed cloud shape, no characters.",
+   "fx_b": "one red confetti streamer, one gold confetti streamer, one tiny red lantern, one small gold ingot.",
+   "only": [
+    "bg",
+    "bg-h5",
+    "title",
+    "hero",
+    "gift",
+    "envelopes",
+    "icons",
+    "plaque",
+    "btns",
+    "footer",
+    "fx"
+   ]
+  },
+  "crab": {
+   "name": "會走動的螃蟹",
+   "only": [
+    "crabs"
+   ],
+   "style": "Charming stylised game mascot rendering, readable at small size.",
+   "crab": "Glossy orange-red shell with a slightly darker red-brown back pattern, furry dark brown mitten claws with golden-yellow tips, small black bead eyes on short stalks, eight slender legs."
+  }
+ }
 }

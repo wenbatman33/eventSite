@@ -1711,3 +1711,123 @@ button:focus-visible {
 		flex-basis: auto;
 	}
 }
+
+/* ---------- 會走動的螃蟹：趴在面板上緣橫著走，經過牌匾時從後方穿過 ---------- */
+.crawler {
+	position: absolute;
+	top: 0;
+	left: 12%;
+	z-index: 0;
+	width: 88px;
+	height: 88px;
+	margin: -62px 0 0 -44px;
+	padding: 0;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+.crawler img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	rotate: var(--tilt, 0deg);
+	filter: brightness(1.12) saturate(1.1) drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45));
+	transition: rotate 0.2s;
+	pointer-events: none;
+}
+.crawler:hover img {
+	scale: 1.1;
+}
+.crawler.is-hop img {
+	animation: crab-hop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes crab-hop {
+	0% {
+		translate: 0 0;
+		scale: 1;
+	}
+	35% {
+		translate: 0 -22px;
+		scale: 1.25;
+	}
+	100% {
+		translate: 0 0;
+		scale: 1;
+	}
+}
+.plaque {
+	z-index: 1;
+}
+/* 螃蟹說的話 */
+.crawler__say {
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	translate: -50% -4px;
+	padding: 6px 14px;
+	border-radius: 14px;
+	background: #fffaf0;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 1.4;
+	white-space: nowrap;
+	color: #7a2410;
+	pointer-events: none;
+	animation: say-in 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.crawler__say[hidden] {
+	display: none;
+}
+.crawler__say::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	margin-left: -6px;
+	border: 6px solid transparent;
+	border-top-color: #fffaf0;
+}
+/* 靠近左右邊緣時，對話框往內側靠，不超出畫面 */
+.crawler__say.is-left {
+	left: auto;
+	right: 0;
+	translate: 0 -4px;
+}
+.crawler__say.is-left::after {
+	left: auto;
+	right: 26px;
+}
+.crawler__say.is-right {
+	left: 0;
+	translate: 0 -4px;
+}
+.crawler__say.is-right::after {
+	left: 32px;
+}
+@keyframes say-in {
+	from {
+		opacity: 0;
+		scale: 0.6;
+	}
+}
+@media (max-width: 1023px) {
+	/* 手機的牌匾幾乎與面板同寬，螃蟹改沿面板下緣走，才不會一直躲在牌匾後面 */
+	.crawler {
+		top: auto;
+		bottom: 0;
+		z-index: 2;
+		width: 60px;
+		height: 60px;
+		margin: 0 0 -24px -30px;
+	}
+	.crawler__say {
+		font-size: 13px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.crawler.is-hop img,
+	.crawler__say {
+		animation: none;
+	}
+}
