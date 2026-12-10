@@ -3070,3 +3070,46 @@ button.team:hover {
 		transform: scaleX(-1);
 	}
 }
+
+/* ==================== 按鈕改為各版本不同造型（2026-12 調整） ==================== */
+/* 取消膠囊圓角裁切，保留按鈕圖本身的輪廓；文字太長時自動加寬，避開兩端裝飾 */
+.cta {
+	min-width: fit-content;
+	max-width: 100%;
+	padding-inline: 2.6em;
+	border-radius: 0;
+	overflow: visible;
+	white-space: nowrap;
+}
+/* 掃光改成整顆按鈕大小，用按鈕圖當遮罩，光不會跑出造型外 */
+.cta.is-live::after {
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	transform: none;
+	background: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.55) 50%, transparent 58%) no-repeat;
+	background-size: 300% 100%;
+	-webkit-mask: var(--img-btn) center / 100% 100% no-repeat;
+	mask: var(--img-btn) center / 100% 100% no-repeat;
+	animation: cta-sheen 2.6s ease-in-out infinite;
+}
+.cta--alt.is-live::after {
+	-webkit-mask-image: var(--img-btn2);
+	mask-image: var(--img-btn2);
+}
+@keyframes cta-sheen {
+	0%,
+	55% {
+		background-position: 100% 0;
+	}
+	100% {
+		background-position: 0% 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.cta.is-live::after {
+		animation: none;
+		opacity: 0;
+	}
+}
