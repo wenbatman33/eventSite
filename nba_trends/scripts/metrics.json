@@ -1,0 +1,20 @@
+{
+	"img/v1": {
+		"--plaque-ratio": "8.33",
+		"--btn-ratio": "2.78",
+		"--btn2-ratio": "2.78",
+		"--footer-ratio": "2.68"
+	},
+	"img/v2": {
+		"--plaque-ratio": "5.76",
+		"--btn-ratio": "3.11",
+		"--btn2-ratio": "3.09",
+		"--footer-ratio": "2.15"
+	},
+	"img/v3": {
+		"--plaque-ratio": "7.21",
+		"--btn-ratio": "3.05",
+		"--btn2-ratio": "2.98",
+		"--footer-ratio": "2.74"
+	}
+}

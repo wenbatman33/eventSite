@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>NBA 风云 · 硬木球场</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 8.33;
+				--btn-ratio: 2.78;
+				--btn2-ratio: 2.78;
+				--footer-ratio: 2.68;
+				--base: #170d06;
+				--ink: #ffffff;
+				--soft: rgba(246, 232, 214, 0.86);
+				--accent: #ff9a2e;
+				--glow: rgba(255, 140, 30, 0.45);
+				--panel-a: rgba(66, 38, 18, 0.93);
+				--panel-b: rgba(26, 14, 6, 0.97);
+				--sticky: #3a2110;
+				--panel-line: rgba(255, 176, 80, 0.55);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 4px rgba(255, 255, 255, 0.03);
+				--tile: rgba(255, 255, 255, 0.07);
+				--tile-line: rgba(255, 176, 80, 0.26);
+				--tile-today: rgba(255, 140, 30, 0.18);
+				--plaque-ink: #fff1d6;
+				--plaque-shadow: 0 2px 0 #1a0c04;
+				--cta-ink: #ffffff;
+				--cta-shadow: 0 2px 0 rgba(120, 50, 0, 0.8);
+				--cta2-ink: #ffffff;
+				--cta2-shadow: 0 2px 0 #1a0c04;
+				--me-ink: #2a1200;
+				--hero-shadow: 0 2px 0 #1a0c04, 0 0 12px rgba(20, 8, 0, 0.95);
+				--hero-en-bg: rgba(26, 12, 4, 0.7);
+				--img-bg: url(img/v1/bg.jpg);
+				--img-bg-h5: url(img/v1/bg-h5.jpg);
+				--img-plaque: url(img/v1/plaque.png);
+				--img-btn: url(img/v1/btn.png);
+				--img-btn2: url(img/v1/btn2.png);
+				--img-footer: url(img/v1/footer.png);
+				--img-coin: url(img/v1/fx/coin-1.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="ft nba ">
+		<div class="page">
+			<header class="hero" id="home">
+				<div class="hero__text">
+					<h1 class="sr-only">NBA 风云</h1>
+					<span class="hero__title shine" style="--mask: url(img/v1/title.png)"><img src="img/v1/title.png" alt="NBA 风云" /></span>
+					<!-- 賽季標示與下一場焦點賽事：隊名、時間與倒數由程式繪製 -->
+					<p class="season"><b class="num" data-season></b> 例行赛</p>
+					<div class="next" data-next></div>
+				</div>
+				<div class="hero__stage">
+					<img class="hero__art" src="img/v1/hero.png" alt="" />
+				</div>
+			</header>
+
+			<main class="content">
+				<!-- 熱門賽事：點賽事卡切換下方的分析文章 -->
+				<section class="panel hot" id="hot">
+					<h2 class="plaque">热门赛事</h2>
+					<p class="hint">点击赛事卡片可切换分析文章</p>
+					<div class="hot__list" data-hot></div>
+					<div class="hot__sides">
+						<article class="side">
+							<h3 class="side__title"><img src="img/v1/icon-home.png" alt="" />主队分析</h3>
+							<p data-home-text></p>
+						</article>
+						<article class="side">
+							<h3 class="side__title"><img src="img/v1/icon-away.png" alt="" />客队分析</h3>
+							<p data-away-text></p>
+						</article>
+					</div>
+					<div class="verdict">
+						<div class="verdict__body">
+							<h3 class="verdict__title"><img src="img/v1/icon-hot.png" alt="" />赛事分析</h3>
+							<p data-match-text></p>
+						</div>
+						<button class="cta is-live" data-go>去投注</button>
+					</div>
+					<p class="empty" data-hot-empty hidden>暂无热门赛事，敬请期待</p>
+				</section>
+
+				<!-- 賽程分佈 -->
+				<section class="panel sched" id="schedule">
+					<h2 class="plaque">赛程分布</h2>
+					<p class="hint">点击卡片即可前往投注</p>
+					<div class="matches" data-matches></div>
+					<button class="more" data-more><img src="img/v1/icon-calendar.png" alt="" /><span>更多精彩赛事</span></button>
+				</section>
+
+				<!-- 專屬活動：橫幅自動輪播 -->
+				<section class="panel promo" id="promo">
+					<h2 class="plaque">专属活动</h2>
+					<div class="carousel" data-carousel>
+						<div class="carousel__track" data-track></div>
+						<div class="carousel__dots" data-dots></div>
+					</div>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<!-- 側邊跳轉列：桌機在右側、手機縮小 -->
+		<nav class="rail" aria-label="快速跳转">
+			<button data-jump="hot"><img src="img/v1/icon-hot.png" alt="" /><span>热门赛事</span></button>
+			<button data-jump="schedule"><img src="img/v1/icon-calendar.png" alt="" /><span>赛程分布</span></button>
+			<button data-jump="promo"><img src="img/v1/icon-gift.png" alt="" /><span>专属活动</span></button>
+			<button data-jump="top"><img src="img/v1/icon-top.png" alt="" /><span>TOP</span></button>
+		</nav>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 示意狀態切換列：只存在於靜態稿（賽事、比分與分析文章皆為示意資料，正式版由 API 提供） -->
+		<div class="demo-bar">
+			<span>示意状态</span>
+			<button data-phase="live">有进行中赛事</button>
+			<button data-phase="pre">全部未开始</button>
+			<button data-phase="none">暂无赛事</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v1"};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/nba.js"></script>
+	</body>
+</html>
