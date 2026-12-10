@@ -115,7 +115,7 @@
      "--btn2-ratio"
     ]
    },
-   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size and same silhouette. Button shape (important, NOT a plain rounded pill or capsule): {btn_shape} Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, slightly convex face with a soft highlight across the upper half and a darker lower edge. The centre of both faces is a large calm empty area for a label: absolutely no text, no letters, no icons, no symbols in the middle; any ornament stays small and only at the far left and far right ends. Wide proportions (about 3.6:1), each filling about 80% of the image width."
   },
   {
    "id": "footer",
@@ -182,7 +182,8 @@
    "footer": "A pitch edge at dusk: grass, several footballs of different designs, corner flags, gold boots, a gold whistle, training cones, at both sides.",
    "fx_a": "a plain shiny round gold coin with a simple embossed football pattern, no characters.",
    "fx_b": "one small football, one gold star, one green confetti streamer, one gold whistle.",
-   "promo": "Each banner has a deep emerald green background with a thin gold border."
+   "promo": "Each banner has a deep emerald green background with a thin gold border.",
+   "btn_shape": "a trophy plaque: a wide bar with outward-pointing chevron ends and one small laurel leaf sprig at the far left end and the far right end."
   },
   "v2": {
    "name": "冰蓝钢铁",
@@ -197,7 +198,8 @@
    "footer": "A night pitch edge in cool blue light: grass, several footballs of different designs, silver steel barriers, blue light bars, corner flags, at both sides.",
    "fx_a": "a plain shiny round silver coin with a simple embossed football pattern, no characters.",
    "fx_b": "one small football, one ice-blue star, one silver confetti streamer, one blue hexagon chip.",
-   "promo": "Each banner has a deep navy blue background with a thin silver border."
+   "promo": "Each banner has a deep navy blue background with a thin silver border.",
+   "btn_shape": "a brushed steel plate: a wide rectangle with diagonally clipped corners, a bolted rim and one hex bolt in each of the four corners. The face is a plain smooth surface: no ball, no star emblem, no chart, no pictogram, no pattern of any kind on it."
   },
   "v3": {
    "name": "画报红白",
@@ -212,7 +214,8 @@
    "footer": "A sunny pitch edge in retro poster style: grass, several footballs of different designs, red and white corner flags, red boots, a megaphone, at both sides, on a transparent background.",
    "fx_a": "a plain shiny round gold coin with a simple embossed football pattern, no characters.",
    "fx_b": "one small football, one red star, one mustard confetti streamer, one red whistle.",
-   "promo": "Each banner has a signal red background with an ink black outline."
+   "promo": "Each banner has a signal red background with an ink black outline.",
+   "btn_shape": "a flat graphic poster sticker: a wide rectangle with zigzag pinked left and right edges and a bold offset drop outline, flat graphic style with little gloss."
   }
  }
 }
