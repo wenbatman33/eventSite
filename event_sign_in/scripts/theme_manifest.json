@@ -115,7 +115,7 @@
      "--btn2-ratio"
     ]
    },
-   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size and same silhouette. Button shape (important, NOT a plain rounded pill or capsule): {btn_shape} Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, slightly convex face with a soft highlight across the upper half and a darker lower edge. The centre of both faces is a large calm empty area for a label: absolutely no text, no letters, no icons, no symbols in the middle; any ornament stays small and only at the far left and far right ends. Wide proportions (about 3.6:1), each filling about 80% of the image width."
   },
   {
    "id": "footer",
@@ -179,7 +179,8 @@
    "btn2": "Deep sapphire blue button face with a gold bevelled rim.",
    "footer": "A night treasury scene: stacks and piles of gold coins, navy gift boxes with gold ribbons, golden star trophies, open treasure chests, at both sides.",
    "fx_a": "a plain shiny round gold coin with a simple embossed star, no characters.",
-   "fx_b": "one gold four-point star, one small navy gift box with gold ribbon, one sapphire gem, one gold confetti streamer."
+   "fx_b": "one gold four-point star, one small navy gift box with gold ribbon, one sapphire gem, one gold confetti streamer.",
+   "btn_shape": "a vault nameplate: a wide bar whose left and right ends curve inward (concave ends), with a thick rim and one small star stud at each end."
   },
   "v2": {
    "name": "晴空海岛",
@@ -208,7 +209,8 @@
    "btn2": "Glossy turquoise button face with a white bevelled rim.",
    "footer": "A sunny beach scene: sand dunes, treasure chests with gold coins, seashells, starfish, palm leaves, beach balls, gift boxes, at both sides.",
    "fx_a": "a plain shiny round sunny gold coin with a simple embossed star, no characters.",
-   "fx_b": "one yellow starfish, one pink seashell, one turquoise gem, one coral confetti streamer."
+   "fx_b": "one yellow starfish, one pink seashell, one turquoise gem, one coral confetti streamer.",
+   "btn_shape": "a beach wooden signboard: a wide plank shape with slightly uneven rounded ends and a playful wavy bottom edge like a small ocean wave, with a thick rim."
   },
   "v3": {
    "name": "霓虹街机",
@@ -237,7 +239,8 @@
    "btn2": "Glossy electric cyan-blue button face with a chrome bevelled rim.",
    "footer": "A neon arcade prize scene: stacks of gold tokens, prize gift boxes, arcade joysticks, neon tube shapes, glowing trophies, at both sides.",
    "fx_a": "a plain shiny round gold arcade token with a magenta rim and a simple embossed star, no characters.",
-   "fx_b": "one cyan neon star, one magenta lightning bolt, one purple gem, one neon yellow confetti streamer."
+   "fx_b": "one cyan neon star, one magenta lightning bolt, one purple gem, one neon yellow confetti streamer.",
+   "btn_shape": "an arcade cabinet plate: a wide parallelogram leaning to the right with chamfered corners and a glowing neon tube outline around it."
   }
  }
 }
