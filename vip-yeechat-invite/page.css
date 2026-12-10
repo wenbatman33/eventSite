@@ -3563,3 +3563,19 @@ button.team:hover {
 		flex: 1 1 calc(100% - 90px);
 	}
 }
+/* 手機：領取卡的圖示與文字改成上下置中，避免圖示靠左、文字置中看起來歪；標題牌下方留白收緊 */
+@media (max-width: 1023px) {
+	.vips.yci .contact__row {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+	.vips.yci .contact__info {
+		flex: none;
+		width: 100%;
+		justify-items: center;
+	}
+	.vips.yci .panel {
+		padding-top: 30px;
+	}
+}
