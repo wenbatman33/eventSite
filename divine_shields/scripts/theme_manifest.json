@@ -108,7 +108,7 @@
      "--btn2-ratio"
     ]
    },
-   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size and same silhouette. Button shape (important, NOT a plain rounded pill or capsule): {btn_shape} Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, slightly convex face with a soft highlight across the upper half and a darker lower edge. The centre of both faces is a large calm empty area for a label: absolutely no text, no letters, no icons, no symbols in the middle; any ornament stays small and only at the far left and far right ends. Wide proportions (about 3.6:1), each filling about 80% of the image width."
   },
   {
    "id": "footer",
@@ -232,7 +232,8 @@
    "btn2": "Dark gunmetal button face with an antique gold bevelled rim.",
    "footer": "A temple treasury scene: stone steps, piles of gold coins, ornate shields leaning on pillars, braziers with flames, ruby gems, golden chalices, at both sides.",
    "fx_a": "a plain shiny round antique gold coin with a simple embossed shield shape, no characters.",
-   "fx_b": "one small gold shield, one ruby gem, one gold spark star, one gold confetti streamer."
+   "fx_b": "one small gold shield, one ruby gem, one gold spark star, one gold confetti streamer.",
+   "btn_shape": "an ancient temple tablet: a wide bar whose left and right ends are pointed Gothic arch tips, with a heavy engraved rim and one rivet at each tip."
   },
   "v2": {
    "name": "冰霜符文",
@@ -261,7 +262,8 @@
    "btn2": "Glossy deep glacier blue button face with a silver bevelled rim.",
    "footer": "A frozen battlefield scene: snow drifts, ice crystals, frosted shields planted in the snow, broken stone monoliths, steel helmets, frozen banners without writing, at both sides.",
    "fx_a": "a plain shiny round silver coin with a simple embossed shield shape, no characters.",
-   "fx_b": "one small silver shield, one ice crystal shard, one snowflake, one silver confetti streamer."
+   "fx_b": "one small silver shield, one ice crystal shard, one snowflake, one silver confetti streamer.",
+   "btn_shape": "a shard of ice: a wide asymmetric angular crystal bar with sharp irregular faceted ends, like a broken ice blade."
   },
   "v3": {
    "name": "熔火神铸",
@@ -290,7 +292,8 @@
    "btn2": "Dark ember red button face with a blackened iron bevelled rim.",
    "footer": "A forge scene: anvils, hammers, glowing lava cracks, stacks of freshly forged shields, chains, piles of gold coins, embers, at both sides.",
    "fx_a": "a plain shiny round gold coin with a simple embossed shield shape and a warm glow, no characters.",
-   "fx_b": "one small iron shield, one glowing ember, one orange spark star, one orange confetti streamer."
+   "fx_b": "one small iron shield, one glowing ember, one orange spark star, one orange confetti streamer.",
+   "btn_shape": "a forged iron plate: a wide rectangle with clipped corners, a heavy hammered rim, one big rivet in each of the four corners and glowing cracks only along the rim."
   },
   "items": {
    "name": "共用盾牌",
