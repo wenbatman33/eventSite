@@ -1,0 +1,175 @@
+{
+ "common": "Polished commercial promotion key art for a VIP members reward campaign on a messaging app, made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, cheerful rewarding mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos, no app store logos. No people, no faces, no hands.",
+ "people_common": "Photorealistic high-end commercial advertising photograph for an international club football tournament campaign, as if shot by a professional photographer on a full-frame camera with an 85mm lens. All people are East Asian (Chinese) adult models in their late twenties to thirties with natural, believable looks: real skin texture with fine pores, realistic individual hair strands, natural makeup, relaxed genuine expressions, natural body proportions. Every person has a clearly different face, hairstyle and build. Soft key light with a gentle rim light, realistic fabric with natural wrinkles and weight, accurate shadows, subtle film grain, true-to-life colours. Tasteful, modest styling. Avoid the typical AI-generated look: no waxy airbrushed skin, no doll-like or identical faces, no oversized eyes, no exaggerated body proportions, no painterly or illustrated rendering, no over-saturated colours, no glowing outlines. They are original fictional people who do not resemble any real person, athlete or celebrity. Correct anatomy, natural hands with five fingers. No watermark, no signature, no text, no logos.",
+ "items": [
+  {
+   "id": "bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Wide landscape background plate for a VIP members reward campaign web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "bg-h5",
+   "size": "1024x1536",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Tall portrait background plate for the mobile version of a VIP members reward campaign web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "title",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1100
+   },
+   "prompt": "Game logo lettering in one centred line: the Simplified Chinese text「专属线下活动」. It must contain exactly these six glyphs in this order: 专 属 线 下 活 动, each Chinese character written correctly with standard strokes. {title} Nothing else in the image: no subtitle, no other words, no English, no digits, no objects. The lettering fills about 92% of the width, centred."
+  },
+  {
+   "id": "hero",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1200
+   },
+   "prompt": "Key visual illustration for a messaging-app reward campaign, one compact composition, centred, filling about 90% of the canvas. A modern smartphone standing upright in the centre whose screen shows only one big simple generic rounded speech bubble shape (a plain chat bubble, not any real app logo), with shiny coins bursting out around it, two ribboned gift boxes at the sides and one blank reward coupon ticket in front. {hero} The coins carry only a plain embossed star, the coupon is blank: no text, no letters, no digits, no currency symbols anywhere. No people, no faces, no hands, no logos."
+  },
+  {
+   "id": "icons",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "icon-download",
+     "icon-friend",
+     "icon-bonus",
+     "icon-coupon",
+     "icon-web",
+     "icon-copy"
+    ],
+    "square": 160
+   },
+   "prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a smartphone with a downward arrow; (2) a simple person bust silhouette badge with a plus sign; (3) a gift box with gold coins; (4) a blank reward coupon ticket with a star; (5) a globe with a cursor arrow; (6) two overlapping blank sheets (a copy symbol). No text, no letters, no digits on any icon."
+  },
+  {
+   "id": "plaque",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 800,
+    "ratio": "--plaque-ratio"
+   },
+   "prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+  },
+  {
+   "id": "btns",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 1,
+    "rows": 2,
+    "names": [
+     "btn",
+     "btn2"
+    ],
+    "w": 640,
+    "ratios": [
+     "--btn-ratio",
+     "--btn2-ratio"
+    ]
+   },
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size and same silhouette. Button shape (important, NOT a plain rounded pill or capsule): {btn_shape} Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, slightly convex face with a soft highlight across the upper half and a darker lower edge. The centre of both faces is completely empty: absolutely no text, no letters, no icons, no symbols in the middle. Wide proportions (about 3.6:1), each filling about 80% of the image width."
+  },
+  {
+   "id": "footer",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1920,
+    "ratio": "--footer-ratio"
+   },
+   "prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+  },
+  {
+   "id": "fx",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 4,
+    "rows": 2,
+    "thumb": 160,
+    "names": [
+     "fx/coin-1",
+     "fx/coin-2",
+     "fx/coin-3",
+     "fx/coin-4",
+     "fx/ribbon-1",
+     "fx/ribbon-2",
+     "fx/ribbon-3",
+     "fx/ribbon-4"
+    ]
+   },
+   "prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+  }
+ ],
+ "themes": {
+  "v1": {
+   "name": "金橙礼遇",
+   "style": "Palette: warm sunny orange, golden yellow, cream white, a little coral red. Bright festive daytime reward mood, light and warm overall.",
+   "bg": "A bright warm orange-to-golden-yellow celebration backdrop: soft flowing light ribbons, a few blurred shiny coins and confetti pieces at the two top corners, gentle sun glow at the top; below it becomes a plain soft cream-orange. The whole image is light and bright.",
+   "title": "Chunky rounded bold custom display lettering, coral red faces with a white outline, a golden yellow second outline and a soft orange drop shadow.",
+   "hero": "White smartphone with an orange speech bubble, gold coins, white gift boxes with gold ribbons, a cream coupon.",
+   "icon_style": "Rendered in warm orange, gold and cream white with soft highlights.",
+   "plaque": "A coral-red ribbon banner bar with a golden border, folded swallow-tail ends and one small gold coin ornament at the left end and the right end.",
+   "btn": "Glossy coral red button face with a golden bevelled rim.",
+   "btn2": "Glossy cream white button face with an orange bevelled rim.",
+   "btn_shape": "a reward bar: a wide rectangle with softly rounded corners and a thick rim, with one small round gold coin stud set into the rim at the far left end and the far right end.",
+   "footer": "A celebration ground edge: white gift boxes with gold ribbons, piles of gold coins, orange confetti and streamers, at both sides, on a transparent background.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed star pattern, no characters.",
+   "fx_b": "one gold star, one orange confetti streamer, one small white gift box, one red confetti piece."
+  },
+  "v2": {
+   "name": "深蓝星讯",
+   "style": "Palette: deep navy and royal blue, bright cyan glow, a little gold accent. Sleek night-time tech messaging mood.",
+   "bg": "A deep navy night-sky tech backdrop: soft cyan light arcs, faint floating rounded chat-bubble outlines (empty, no text) and tiny glowing dots at the two top corners, a subtle horizon glow; below it fades into plain deep navy.",
+   "title": "Sleek bold geometric custom display lettering, white-to-cyan gradient faces with a bright cyan glow outline and a deep blue extrusion below.",
+   "hero": "Dark blue smartphone with a glowing cyan speech bubble, gold coins, navy gift boxes with cyan ribbons, a blue coupon.",
+   "icon_style": "Rendered in royal blue and cyan with small gold accents and glowing highlights.",
+   "plaque": "A royal blue tech banner bar with a glowing cyan bevelled border, angled cut ends and one small cyan dot light at the left end and the right end.",
+   "btn": "Glossy bright cyan-to-blue button face with a chrome bevelled rim.",
+   "btn2": "Glossy deep navy button face with a cyan glowing bevelled rim.",
+   "btn_shape": "a chat bubble bar: a wide rounded rectangle speech bubble with one small pointed tail at the bottom left corner, thick glowing rim.",
+   "footer": "A night scene edge in blue light: navy gift boxes with cyan ribbons, stacks of gold coins, glowing blue crystals, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed star pattern, no characters.",
+   "fx_b": "one cyan star, one blue confetti streamer, one small empty chat bubble, one gold star."
+  },
+  "v3": {
+   "name": "薄荷清风",
+   "style": "Palette: fresh mint green, soft teal, clean white, a little sunny yellow. Bright airy friendly mood, light overall.",
+   "bg": "A fresh airy mint-green and white backdrop: soft rounded cloud shapes, a few floating leaves and pale yellow coins at the two top corners, gentle diagonal light; below it becomes plain very light mint white. The whole image is light and bright.",
+   "title": "Friendly rounded bold custom display lettering, deep teal-green faces with a white outline and a soft mint drop shadow, one tiny leaf accent.",
+   "hero": "White smartphone with a mint green speech bubble, yellow-gold coins, white gift boxes with mint ribbons, a pale green coupon.",
+   "icon_style": "Rendered in mint green, teal and white with small yellow accents.",
+   "plaque": "A teal-green rounded banner bar with a white border, softly rounded ends and one small green leaf ornament at the left end and the right end.",
+   "btn": "Glossy teal-green button face with a white bevelled rim.",
+   "btn2": "Glossy white button face with a mint green bevelled rim.",
+   "btn_shape": "a leaf tag: a wide bar whose top-left and bottom-right corners are very round while the top-right and bottom-left corners are sharp, like a stylised leaf, with a thick rim.",
+   "footer": "A fresh garden edge: white gift boxes with mint ribbons, yellow-gold coins, green leaves and small white flowers, at both sides, on a transparent background.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed star pattern, no characters.",
+   "fx_b": "one green leaf, one mint confetti streamer, one yellow star, one small white flower."
+  }
+ }
+}

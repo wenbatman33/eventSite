@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>VIP Letstalk 专属线下活动 · {{NAME}}</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+{{VARS}}
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="vips yci {{LAYOUT}}">
+		<div class="page">
+			<header class="hero {{HERO}}">
+				<div class="hero__text">
+					<p class="vip-chip"><img src="{{IMG}}/icon-bonus.png" alt="" />新利 <b>VIP</b> 会员 · Letstalk</p>
+					<h1 class="sr-only">新利VIP会员 Letstalk 专属线下活动</h1>
+					<span class="hero__title shine" style="--mask: url({{IMG}}/title.png)"><img src="{{IMG}}/title.png" alt="专属线下活动" /></span>
+					<p class="hero__lead">下载 Letstalk 并添加专员好友<b>即可领取免费彩金</b></p>
+				</div>
+				<div class="hero__stage">
+					<img class="hero__art" src="{{IMG}}/hero.png" alt="" />
+				</div>
+			</header>
+
+			<main class="content">
+				<!-- 參與流程：原頁首屏下方的三步驟 -->
+				<section class="panel flow">
+					<h2 class="plaque">参与流程</h2>
+					<ol class="steps">
+						<li class="step"><i class="step__no num">1</i><img src="{{IMG}}/icon-download.png" alt="" /><b>下载</b><span>LETSTALK</span></li>
+						<li class="step"><i class="step__no num">2</i><img src="{{IMG}}/icon-friend.png" alt="" /><b>添加</b><span>专员好友</span></li>
+						<li class="step"><i class="step__no num">3</i><img src="{{IMG}}/icon-bonus.png" alt="" /><b>申请</b><span>免费彩金</span></li>
+					</ol>
+				</section>
+
+				<!-- 專屬領取 ID 與下載點 -->
+				<section class="panel contact">
+					<h2 class="plaque">专属领取</h2>
+					<div class="contact__card">
+						<div class="contact__row">
+							<img class="contact__icon" src="{{IMG}}/icon-friend.png" alt="" />
+							<div class="contact__info">
+								<small>软件专属领取 ID</small>
+								<b class="num" data-account>t131043131</b>
+							</div>
+							<button class="cta is-live" data-copy>复制 ID</button>
+						</div>
+						<div class="contact__row contact__row--dl">
+							<img class="contact__icon" src="{{IMG}}/icon-download.png" alt="" />
+							<div class="contact__info">
+								<small>下载点</small>
+								<span>选择下载方式</span>
+							</div>
+							<div class="dl">
+								<a class="cta cta--alt" href="https://www.letstelk.com/" target="_blank" rel="noopener noreferrer" data-dl="官网下载页">官网下载</a>
+								<a class="cta cta--alt" href="https://apps.apple.com/us/app/letstalk-im/id1270059337?l=zh-Hans-CN" target="_blank" rel="noopener noreferrer" data-dl="App Store">App Store</a>
+								<a class="cta cta--alt" href="https://play.google.com/store/apps/details?id=com.onelab.securecomm" target="_blank" rel="noopener noreferrer" data-dl="Google Play">Google Play</a>
+							</div>
+						</div>
+					</div>
+					<p class="apple-note">苹果下载：手机中用户设置里的地区切换香港或其他地区再行下载软件</p>
+				</section>
+
+				<!-- 一重禮：表格內容由腳本繪製 -->
+				<section class="panel gift" id="gift1">
+					<h2 class="plaque">一重礼</h2>
+					<div class="gift__head">
+						<img src="{{IMG}}/icon-bonus.png" alt="" />
+						<div>
+							<h3>添加好友领免费彩金</h3>
+							<p>下载Letstalk并添加专员好友<br />即可领取免费彩金</p>
+						</div>
+					</div>
+					<div class="gtable" data-gift1></div>
+				</section>
+
+				<!-- 二重禮：表格內容由腳本繪製 -->
+				<section class="panel gift" id="gift2">
+					<h2 class="plaque">二重礼</h2>
+					<div class="gift__head">
+						<img src="{{IMG}}/icon-coupon.png" alt="" />
+						<div>
+							<h3>线下推荐活动</h3>
+							<p>会员推荐好友注册并完成首存及续存，即可依被推荐人的存款金额获得对应礼金（现金卷），彩金由专员审核后发送</p>
+						</div>
+					</div>
+					<div class="gtable" data-gift2></div>
+					<p class="gift__note">推荐奖励对照表依被推荐人首存、续存金额计算</p>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 靜態稿專用：切換示意的會員等級，看一重禮表格的對應列 -->
+		<div class="demo-bar">
+			<span>示意等级</span>
+			<button data-tier="-1">未登录</button>
+			<button data-tier="0">VIP1</button>
+			<button data-tier="1">VIP4</button>
+			<button data-tier="2">VIP8</button>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {{CONFIG}};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/yci.js"></script>
+	</body>
+</html>
