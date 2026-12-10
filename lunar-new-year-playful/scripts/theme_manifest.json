@@ -108,7 +108,7 @@
      "--btn2-ratio"
     ]
    },
-   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size and same silhouette. Button shape (important, NOT a plain rounded pill or capsule): {btn_shape} Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, slightly convex face with a soft highlight across the upper half and a darker lower edge. The centre of both faces is a large calm empty area for a label: absolutely no text, no letters, no icons, no symbols in the middle; any ornament stays small and only at the far left and far right ends. Wide proportions (about 3.6:1), each filling about 80% of the image width."
   },
   {
    "id": "footer",
@@ -232,7 +232,8 @@
    "btn2": "Glossy vermilion red button face with a gold bevelled rim.",
    "footer": "A New Year market scene: red lanterns, plum blossom branches in vases, piles of red envelopes, gold ingots, tangerines in baskets, firecracker strings, at both sides.",
    "fx_a": "a plain shiny round gold coin with a square hole in the centre, no characters.",
-   "fx_b": "one small plain red envelope, one gold ingot, one pink plum blossom, one red confetti streamer."
+   "fx_b": "one small plain red envelope, one gold ingot, one pink plum blossom, one red confetti streamer.",
+   "btn_shape": "a traditional Chinese gilt plaque: a wide rectangle with ruyi-cloud curled corners and a thick gilded frame."
   },
   "v2": {
    "name": "桃花春晓",
@@ -261,7 +262,8 @@
    "btn2": "Glossy jade green button face with a pale gold bevelled rim.",
    "footer": "A spring garden scene: peach blossom branches, green grass, small red envelopes hanging from branches, jade ornaments, paper kites, baskets of peaches, at both sides.",
    "fx_a": "a plain shiny round pale gold coin with a simple embossed blossom shape, no characters.",
-   "fx_b": "one pink peach blossom, one small plain coral red envelope, one green leaf, one pink confetti streamer."
+   "fx_b": "one pink peach blossom, one small plain coral red envelope, one green leaf, one pink confetti streamer.",
+   "btn_shape": "a spring blossom label: a wide bar with softly wavy cloud-like top and bottom edges and one five-petal peach blossom ornament at the far left end and the far right end."
   },
   "v3": {
    "name": "灯会夜色",
@@ -290,7 +292,8 @@
    "btn2": "Glossy crimson red button face with a gold bevelled rim.",
    "footer": "A lantern festival scene: glowing paper lanterns of many shapes, sheep-shaped lanterns, fireworks sparks, red envelopes, gold ingots, a small arched bridge, at both sides.",
    "fx_a": "a plain shiny round gold coin with a simple embossed lantern shape, no characters.",
-   "fx_b": "one small glowing paper lantern, one small plain red envelope, one gold firework spark star, one gold confetti streamer."
+   "fx_b": "one small glowing paper lantern, one small plain red envelope, one gold firework spark star, one gold confetti streamer.",
+   "btn_shape": "a horizontal festival lantern: a wide barrel shape that bulges gently in the middle, with flat metal end caps at left and right and thin vertical rib lines only near the caps."
   },
   "items": {
    "name": "共用红包",
