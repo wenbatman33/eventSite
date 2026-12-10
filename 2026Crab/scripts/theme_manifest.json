@@ -118,7 +118,7 @@
      "--btn2-ratio"
     ]
    },
-   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size and same silhouette. Button shape (important, NOT a plain rounded pill or capsule): {btn_shape} Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, slightly convex face with a soft highlight across the upper half and a darker lower edge. The centre of both faces is a large calm empty area for a label: absolutely no text, no letters, no icons, no symbols in the middle; any ornament stays small and only at the far left and far right ends. Wide proportions (about 3.6:1), each filling about 80% of the image width."
   },
   {
    "id": "footer",
@@ -200,7 +200,8 @@
     "btns",
     "footer",
     "fx"
-   ]
+   ],
+   "btn_shape": "an autumn plaque: a wide rectangle with softly notched bracket-shaped ends, and one small maple leaf ornament at the far left end and the far right end."
   },
   "v2": {
    "name": "月夜青瓷",
@@ -229,7 +230,8 @@
     "btns",
     "footer",
     "fx"
-   ]
+   ],
+   "btn_shape": "a Chinese ruyi cloud plaque: a wide bar whose left and right ends curl into rounded ruyi cloud-head scrolls, with a thin porcelain-like rim."
   },
   "v3": {
    "name": "朱漆喜宴",
@@ -258,7 +260,8 @@
     "btns",
     "footer",
     "fx"
-   ]
+   ],
+   "btn_shape": "a Chinese lacquer signboard: a wide rectangle with inward stepped notched corners (traditional indented corners) and a thick lacquered frame."
   },
   "crab": {
    "name": "會走動的螃蟹",
