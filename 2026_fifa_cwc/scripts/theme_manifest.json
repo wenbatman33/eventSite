@@ -143,7 +143,7 @@
      "--btn2-ratio"
     ]
    },
-   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size and same silhouette. Button shape (important, NOT a plain rounded pill or capsule): {btn_shape} Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, slightly convex face with a soft highlight across the upper half and a darker lower edge. The centre of both faces is a large calm empty area for a label: absolutely no text, no letters, no icons, no symbols in the middle; any ornament stays small and only at the far left and far right ends. Wide proportions (about 3.6:1), each filling about 80% of the image width."
   },
   {
    "id": "footer",
@@ -194,7 +194,8 @@
    "btn2": "Glossy charcoal black button face with an orange bevelled rim.",
    "footer": "A night pitch edge: dark grass under floodlights, several footballs of different designs, corner flags, a silver cup, orange smoke, training cones, at both sides.",
    "fx_a": "a plain shiny round gold coin with a simple embossed football pattern, no characters.",
-   "fx_b": "one small football, one orange star, one silver whistle, one orange confetti streamer."
+   "fx_b": "one small football, one orange star, one silver whistle, one orange confetti streamer.",
+   "btn_shape": "a stadium speed bar: a wide parallelogram leaning to the right with one corner cut off diagonally at top left and bottom right, sharp and sporty."
   },
   "v2": {
    "name": "烈红荣耀",
@@ -210,7 +211,8 @@
    "btn2": "Glossy deep crimson button face with a gold bevelled rim.",
    "footer": "A champions' podium scene: red carpet, gold cups of different sizes, gold medals with ribbons, footballs, laurel wreaths, piles of gold confetti, at both sides.",
    "fx_a": "a plain shiny round gold coin with a simple embossed laurel pattern, no characters.",
-   "fx_b": "one small gold cup, one gold star, one crimson ribbon rosette, one gold confetti streamer."
+   "fx_b": "one small gold cup, one gold star, one crimson ribbon rosette, one gold confetti streamer.",
+   "btn_shape": "a champion ribbon: a wide flat bar in front with folded ribbon swallow-tail ends peeking out behind it at left and right."
   },
   "v3": {
    "name": "极光紫电",
@@ -226,7 +228,8 @@
    "btn2": "Glossy violet-magenta button face with a chrome bevelled rim.",
    "footer": "A futuristic pitch edge: glowing turf lines, footballs of different designs, chrome cups, light tubes, hexagon panels, cyan sparks, at both sides.",
    "fx_a": "a plain shiny round gold coin with a cyan rim and a simple embossed football pattern, no characters.",
-   "fx_b": "one small football, one cyan star, one magenta lightning bolt, one violet confetti streamer."
+   "fx_b": "one small football, one cyan star, one magenta lightning bolt, one violet confetti streamer.",
+   "btn_shape": "a tech bar: a wide elongated hexagon with double chevron notches at the left and right ends and a thin glowing edge line. The face is a plain smooth surface: no ball, no star emblem, no chart, no pictogram, no pattern of any kind on it."
   }
  }
 }
