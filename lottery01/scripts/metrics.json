@@ -3,24 +3,24 @@
 		"--env-closed-ratio": "0.76",
 		"--env-open-ratio": "0.59",
 		"--plaque-ratio": "8.79",
-		"--btn-ratio": "3.18",
-		"--btn2-ratio": "3.15",
+		"--btn-ratio": "4.35",
+		"--btn2-ratio": "4.32",
 		"--footer-ratio": "2.59"
 	},
 	"img/v2": {
 		"--env-closed-ratio": "0.73",
 		"--env-open-ratio": "0.56",
 		"--plaque-ratio": "7.48",
-		"--btn-ratio": "2.79",
-		"--btn2-ratio": "2.75",
+		"--btn-ratio": "2.75",
+		"--btn2-ratio": "2.72",
 		"--footer-ratio": "2.51"
 	},
 	"img/v3": {
 		"--env-closed-ratio": "0.66",
 		"--env-open-ratio": "0.54",
 		"--plaque-ratio": "7.84",
-		"--btn-ratio": "3.11",
-		"--btn2-ratio": "3.06",
+		"--btn-ratio": "3.93",
+		"--btn2-ratio": "3.9",
 		"--footer-ratio": "2.8"
 	}
 }
