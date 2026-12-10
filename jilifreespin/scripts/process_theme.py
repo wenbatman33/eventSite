@@ -109,6 +109,9 @@ def process(key):
     out = os.path.join(ROOT, 'img', key)
     m = {}
     for item in MANIFEST['items']:
+        # 環境變數 ONLY=btns,icons 時只處理指定項目，避免重切時蓋掉手動修過的圖
+        if os.environ.get('ONLY') and item['id'] not in os.environ['ONLY'].split(','):
+            continue
         src = os.path.join(raw, f"{item['id']}.png")
         if not os.path.exists(src):
             continue
