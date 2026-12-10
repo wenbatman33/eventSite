@@ -1,0 +1,175 @@
+{
+ "common": "Polished commercial luxury VIP members club promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, elegant premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+ "people_common": "Photorealistic high-end commercial advertising photograph for an international club football tournament campaign, as if shot by a professional photographer on a full-frame camera with an 85mm lens. All people are East Asian (Chinese) adult models in their late twenties to thirties with natural, believable looks: real skin texture with fine pores, realistic individual hair strands, natural makeup, relaxed genuine expressions, natural body proportions. Every person has a clearly different face, hairstyle and build. Soft key light with a gentle rim light, realistic fabric with natural wrinkles and weight, accurate shadows, subtle film grain, true-to-life colours. Tasteful, modest styling. Avoid the typical AI-generated look: no waxy airbrushed skin, no doll-like or identical faces, no oversized eyes, no exaggerated body proportions, no painterly or illustrated rendering, no over-saturated colours, no glowing outlines. They are original fictional people who do not resemble any real person, athlete or celebrity. Correct anatomy, natural hands with five fingers. No watermark, no signature, no text, no logos.",
+ "items": [
+  {
+   "id": "bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Wide landscape background plate for a luxury VIP members club invitation web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "bg-h5",
+   "size": "1024x1536",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Tall portrait background plate for the mobile version of a luxury VIP members club invitation web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "title",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1100
+   },
+   "prompt": "Game logo lettering in one centred line: the Simplified Chinese text「尊享线下特邀」. It must contain exactly these six glyphs in this order: 尊 享 线 下 特 邀, each Chinese character written correctly with standard strokes. {title} Nothing else in the image: no subtitle, no other words, no English, no digits, no objects. The lettering fills about 92% of the width, centred."
+  },
+  {
+   "id": "hero",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1200
+   },
+   "prompt": "Key visual illustration for a luxury VIP members club invitation, one compact composition, centred, filling about 90% of the canvas. A jewelled crown resting on a velvet cushion in the centre, two champagne flutes clinking with a sparkling splash beside it, one blank membership card with a simple diamond emblem leaning in front, a ribboned gift box and a few scattered coins. {hero} The card face is blank: no text, no letters, no digits. No people, no faces, no hands, no logos."
+  },
+  {
+   "id": "icons",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "icon-download",
+     "icon-chat",
+     "icon-bonus",
+     "icon-crown",
+     "icon-copy",
+     "icon-diamond"
+    ],
+    "square": 160
+   },
+   "prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a smartphone with a downward arrow; (2) a speech bubble with a headset; (3) a gift box with gold coins; (4) a jewelled crown; (5) two overlapping blank sheets (a copy symbol); (6) a cut diamond. No text, no letters, no digits on any icon."
+  },
+  {
+   "id": "plaque",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 800,
+    "ratio": "--plaque-ratio"
+   },
+   "prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+  },
+  {
+   "id": "btns",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 1,
+    "rows": 2,
+    "names": [
+     "btn",
+     "btn2"
+    ],
+    "w": 640,
+    "ratios": [
+     "--btn-ratio",
+     "--btn2-ratio"
+    ]
+   },
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size and same silhouette. Button shape (important, NOT a plain rounded pill or capsule): {btn_shape} Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, slightly convex face with a soft highlight across the upper half and a darker lower edge. The centre of both faces is completely empty: absolutely no text, no letters, no icons, no symbols in the middle. Wide proportions (about 3.6:1), each filling about 80% of the image width."
+  },
+  {
+   "id": "footer",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1920,
+    "ratio": "--footer-ratio"
+   },
+   "prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+  },
+  {
+   "id": "fx",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 4,
+    "rows": 2,
+    "thumb": 160,
+    "names": [
+     "fx/coin-1",
+     "fx/coin-2",
+     "fx/coin-3",
+     "fx/coin-4",
+     "fx/ribbon-1",
+     "fx/ribbon-2",
+     "fx/ribbon-3",
+     "fx/ribbon-4"
+    ]
+   },
+   "prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+  }
+ ],
+ "themes": {
+  "v1": {
+   "name": "黑金酒会",
+   "style": "Palette: deep black and dark espresso brown, rich polished gold, warm amber bokeh. Exclusive evening gala lounge mood.",
+   "bg": "A luxurious private club lounge at night with no people: dark panelled walls, gold geometric light strips, soft warm amber bokeh lights at the two top corners, a faint diagonal gold light beam; below it fades into deep black-brown.",
+   "title": "Elegant bold serif custom display lettering, polished gold metal faces with a bright rim light and a dark brown extrusion below.",
+   "hero": "Gold crown with red velvet, golden champagne, a black and gold card, a black gift box with gold ribbon, gold coins, gold sparkles.",
+   "icon_style": "Rendered in polished gold and black with warm amber highlights.",
+   "plaque": "A black lacquer banner bar with a polished gold bevelled border, pointed ends and one small gold crown ornament at the left end and the right end.",
+   "btn": "Glossy polished gold button face with a darker gold bevelled rim.",
+   "btn2": "Glossy black button face with a gold bevelled rim.",
+   "footer": "A gala table edge: champagne bottles in an ice bucket, flutes, gold gift boxes, gold coins, black and gold ribbons, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed crown pattern, no characters.",
+   "fx_b": "one gold star, one gold confetti streamer, one small diamond, one gold crown charm.",
+   "btn_shape": "an art-deco plate: a wide rectangle with sharply chamfered 45-degree cut corners (elongated octagon), a double stepped metal rim, and one small art-deco fan ornament at the far left end and the far right end of the rim."
+  },
+  "v2": {
+   "name": "午夜蓝钻",
+   "style": "Palette: deep midnight navy and sapphire blue, platinum silver, icy white diamond sparkle. Cool refined high-jewellery mood.",
+   "bg": "An elegant midnight-blue ballroom with no people: tall dark navy velvet curtains at the two sides, a crystal chandelier glow at the top, tiny diamond-like sparkles, soft silver light rays at the two top corners; below it fades into deep midnight navy.",
+   "title": "Refined high-contrast serif custom display lettering, platinum silver metal faces with an icy white rim light and a sapphire blue extrusion below, one tiny diamond sparkle.",
+   "hero": "Platinum crown with sapphires on navy velvet, pale champagne, a navy and silver card, a navy gift box with silver ribbon, silver coins, diamond sparkles.",
+   "icon_style": "Rendered in sapphire blue and platinum silver with icy white highlights.",
+   "plaque": "A sapphire blue velvet banner bar with a platinum silver bevelled border, pointed ends and one small cut diamond ornament at the left end and the right end.",
+   "btn": "Glossy sapphire blue button face with a platinum silver bevelled rim.",
+   "btn2": "Glossy platinum silver button face with a sapphire blue bevelled rim.",
+   "footer": "A ballroom table edge in cool blue light: crystal flutes, navy gift boxes with silver ribbons, scattered diamonds, silver coins, white orchids, at both sides.",
+   "fx_a": "a plain shiny round silver coin with a simple embossed crown pattern, no characters.",
+   "fx_b": "one silver star, one blue confetti streamer, one small diamond, one silver crown charm.",
+   "btn_shape": "a faceted gemstone bar: a wide elongated hexagon whose left and right ends come to a point, with crisp angular cut facets along the rim like a cut jewel, set in a thin metal bezel."
+  },
+  "v3": {
+   "name": "香槟玫瑰",
+   "style": "Palette: warm ivory and champagne beige, rose gold, soft blush pink, a little cream white. Bright daytime garden-party elegance, light and airy overall.",
+   "bg": "A bright airy ivory marble hall with no people: tall arched windows with soft daylight, rose-gold geometric trims, blush pink roses and champagne-coloured drapes at the two top corners; below it becomes plain light ivory. The whole image is light and bright.",
+   "title": "Graceful bold serif custom display lettering, rose gold metal faces with a cream highlight and a deeper rose-brown thin outline and soft shadow.",
+   "hero": "Rose gold crown on a blush velvet cushion, pink champagne, an ivory and rose-gold card, a cream gift box with rose-gold ribbon, rose-gold coins, pink rose petals.",
+   "icon_style": "Rendered in rose gold, ivory and blush pink with soft highlights.",
+   "plaque": "A rose-gold ribbon banner bar with a cream border, folded swallow-tail ends and one small blush rose ornament at the left end and the right end.",
+   "btn": "Glossy rose gold button face with a cream bevelled rim.",
+   "btn2": "Glossy ivory white button face with a rose gold bevelled rim.",
+   "footer": "A garden-party table edge: pink champagne flutes, cream gift boxes with rose-gold ribbons, blush roses, macarons, rose-gold coins, at both sides, on a transparent background.",
+   "fx_a": "a plain shiny round rose-gold coin with a simple embossed crown pattern, no characters.",
+   "fx_b": "one rose-gold star, one blush pink confetti streamer, one pink rose petal, one small diamond.",
+   "btn_shape": "a ribbon label plaque: a wide rectangle with concave scooped-in corners (ticket shape) and a delicate thin filigree scroll rim, with one tiny rose bud ornament at the far left end and the far right end."
+  }
+ }
+}

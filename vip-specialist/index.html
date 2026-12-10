@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hans">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>VIP 尊享线下特邀 · 黑金酒会</title>
+		<!-- 本檔由 scripts/build_pages.py 依 scripts/page_template.html 產生，請勿直接手改 -->
+		<style>
+			:root {
+				--plaque-ratio: 7.92;
+				--btn-ratio: 3.44;
+				--btn2-ratio: 3.44;
+				--footer-ratio: 2.86;
+				--base: #0c0704;
+				--ink: #ffffff;
+				--soft: rgba(246, 234, 210, 0.86);
+				--accent: #ffd56a;
+				--glow: rgba(255, 205, 90, 0.45);
+				--panel-a: rgba(52, 32, 14, 0.93);
+				--panel-b: rgba(16, 9, 4, 0.97);
+				--sticky: #2a190a;
+				--panel-line: rgba(255, 213, 106, 0.6);
+				--panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(255, 255, 255, 0.03);
+				--tile: rgba(255, 255, 255, 0.07);
+				--tile-line: rgba(255, 213, 106, 0.3);
+				--tile-today: rgba(255, 205, 90, 0.16);
+				--plaque-ink: #fff3cc;
+				--plaque-shadow: 0 2px 0 #0c0704;
+				--cta-ink: #3a2400;
+				--cta-shadow: 0 1px 0 rgba(255, 250, 220, 0.8);
+				--cta2-ink: #ffe7a8;
+				--cta2-shadow: 0 2px 0 #000;
+				--me-ink: #2a1c00;
+				--hero-shadow: 0 2px 0 #0c0704;
+				--hero-en-bg: rgba(16, 9, 4, 0.72);
+				--img-bg: url(img/v1/bg.jpg);
+				--img-bg-h5: url(img/v1/bg-h5.jpg);
+				--img-plaque: url(img/v1/plaque.png);
+				--img-btn: url(img/v1/btn.png);
+				--img-btn2: url(img/v1/btn2.png);
+				--img-footer: url(img/v1/footer.png);
+				--img-coin: url(img/v1/fx/coin-1.png);
+			}
+		</style>
+		<link rel="stylesheet" href="page.css" />
+	</head>
+	<body class="vips ">
+		<div class="page">
+			<header class="hero">
+				<div class="hero__text">
+					<p class="vip-chip"><img src="img/v1/icon-crown.png" alt="" />新利体育 <b>VIP</b></p>
+					<h1 class="sr-only">VIP 尊享线下特邀</h1>
+					<span class="hero__title shine" style="--mask: url(img/v1/title.png)"><img src="img/v1/title.png" alt="尊享线下特邀" /></span>
+					<p class="hero__lead">下载 YeeChat 联系专属客服<b>领取免费彩金</b></p>
+				</div>
+				<div class="hero__stage">
+					<img class="hero__art" src="img/v1/hero.png" alt="" />
+				</div>
+			</header>
+
+			<main class="content">
+				<!-- 專屬客服：帳號為原頁內容，複製後提示 -->
+				<section class="panel contact">
+					<h2 class="plaque">专属客服</h2>
+					<div class="contact__card">
+						<div class="contact__row">
+							<img class="contact__icon" src="img/v1/icon-chat.png" alt="" />
+							<div class="contact__info">
+								<small>YeeChat 客服</small>
+								<b class="num" data-account>aa1195688</b>
+							</div>
+							<button class="cta is-live" data-copy>复制账号</button>
+						</div>
+						<div class="contact__row contact__row--sub">
+							<img class="contact__icon" src="img/v1/icon-download.png" alt="" />
+							<div class="contact__info">
+								<small>还没有账号？</small>
+								<span>点击下载，注册账号！</span>
+							</div>
+							<a class="cta cta--alt" href="https://www.yeechat1.cc/" target="_blank" rel="noopener noreferrer" data-download>下载 YeeChat</a>
+						</div>
+					</div>
+				</section>
+
+				<!-- 領取流程：依原頁「下载 YeeChat 联系专属客服领取免费彩金」整理成圖解 -->
+				<section class="panel flow">
+					<h2 class="plaque">领取流程</h2>
+					<ol class="steps">
+						<li class="step"><i class="step__no num">1</i><img src="img/v1/icon-download.png" alt="" /><b>下载 YeeChat</b><span>安装并注册账号</span></li>
+						<li class="step"><i class="step__no num">2</i><img src="img/v1/icon-chat.png" alt="" /><b>联系专属客服</b><span>添加客服 aa1195688</span></li>
+						<li class="step"><i class="step__no num">3</i><img src="img/v1/icon-bonus.png" alt="" /><b>领取免费彩金</b><span>由专属客服为您办理</span></li>
+					</ol>
+				</section>
+			</main>
+
+			<footer class="footer"></footer>
+		</div>
+
+		<div class="toast" data-toast role="status"></div>
+
+		<!-- 靜態稿專用：本頁沒有登入或活動狀態，只保留回總覽的連結 -->
+		<div class="demo-bar">
+			<span>本页无状态切换</span>
+			<a href="../index.html">总览</a>
+		</div>
+
+		<script>
+			window.EVENT_CONFIG = {"img": "img/v1"};
+		</script>
+		<script src="assets/fall.js"></script>
+		<script src="assets/vip.js"></script>
+	</body>
+</html>
