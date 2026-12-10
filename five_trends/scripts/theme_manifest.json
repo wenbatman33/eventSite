@@ -1,0 +1,218 @@
+{
+ "common": "Polished commercial sports entertainment European club football league match-analysis hub promotion key art made by a professional game studio art team. Hand-painted digital illustration with clean confident shapes, crisp edges, believable materials and controlled lighting, exciting premium mood. Avoid the typical AI-generated look: no plastic over-smooth surfaces, no random meaningless ornaments, no warped or melted details, no garbled glyphs, no excessive lens flares. No watermark, no signature, no extra text, no brand logos. No people, no faces, no hands.",
+ "people_common": "Photorealistic high-end commercial advertising photograph for an international club football tournament campaign, as if shot by a professional photographer on a full-frame camera with an 85mm lens. All people are East Asian (Chinese) adult models in their late twenties to thirties with natural, believable looks: real skin texture with fine pores, realistic individual hair strands, natural makeup, relaxed genuine expressions, natural body proportions. Every person has a clearly different face, hairstyle and build. Soft key light with a gentle rim light, realistic fabric with natural wrinkles and weight, accurate shadows, subtle film grain, true-to-life colours. Tasteful, modest styling. Avoid the typical AI-generated look: no waxy airbrushed skin, no doll-like or identical faces, no oversized eyes, no exaggerated body proportions, no painterly or illustrated rendering, no over-saturated colours, no glowing outlines. They are original fictional people who do not resemble any real person, athlete or celebrity. Correct anatomy, natural hands with five fingers. No watermark, no signature, no text, no logos.",
+ "items": [
+  {
+   "id": "bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Wide landscape background plate for a European club football league match-analysis hub web page. {bg} The lower half is calm, even and uncluttered so that body text stays readable on top of it. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "bg-h5",
+   "size": "1024x1536",
+   "transparent": false,
+   "proc": {
+    "t": "jpg"
+   },
+   "prompt": "Tall portrait background plate for the mobile version of a European club football league match-analysis hub web page. {bg} From the middle downward it becomes calm, even and uncluttered so that body text stays readable. Absolutely no text, no letters, no people, no objects in the centre."
+  },
+  {
+   "id": "title",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1100
+   },
+   "prompt": "Game logo lettering in one centred line: the Simplified Chinese text「五大联赛」. It must contain exactly these four glyphs in this order: 五 大 联 赛, each Chinese character written correctly with standard strokes. {title} Nothing else in the image: no subtitle, no other words, no English, no digits, no objects. The lettering fills about 90% of the width, centred."
+  },
+  {
+   "id": "hero",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1200
+   },
+   "prompt": "Key visual illustration for a football league match-analysis hub, one compact composition, centred, filling about 90% of the canvas. One football in the centre bursting forward with a motion trail, a pair of football boots beside it, a tactics board with plain arrows and circles behind, and exactly five small plain pennant flags in five different colours with simple geometric stripes only fanned out behind. {hero} No people, no faces, no text, no letters, no digits, no real club crests, no logos."
+  },
+  {
+   "id": "crests",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 4,
+    "rows": 3,
+    "names": [
+     "crest-1",
+     "crest-2",
+     "crest-3",
+     "crest-4",
+     "crest-5",
+     "crest-6",
+     "crest-7",
+     "crest-8",
+     "crest-9",
+     "crest-10",
+     "crest-11",
+     "crest-12"
+    ],
+    "square": 140
+   },
+   "prompt": "12 separate game UI icons arranged in a strict grid of 4 columns and 3 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: twelve different invented football club crest badges, each a different shield or roundel shape and a different two-colour scheme (red and white, royal blue, sky blue, black and gold, green and white, claret, orange, navy and red, purple, yellow and black, teal, burgundy and gold), each with a simple abstract emblem such as a star, a stripe pattern, a ball, a tower, a wave, a geometric bird silhouette, a crown or a chevron. No text, no letters, no digits on any icon."
+  },
+  {
+   "id": "icons",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 3,
+    "rows": 2,
+    "names": [
+     "icon-hot",
+     "icon-calendar",
+     "icon-gift",
+     "icon-top",
+     "icon-home",
+     "icon-away"
+    ],
+    "square": 160
+   },
+   "prompt": "6 separate game UI icons arranged in a strict grid of 3 columns and 2 rows, each fully inside the centre of its own cell with clear empty gaps between them and from the edges, never touching, same scale, chunky readable 3D shapes, same lighting. {icon_style} Read left to right, top to bottom: (1) a football wrapped in flames; (2) a wall calendar with a small football; (3) a gift box with a ribbon; (4) a bold upward-pointing arrow on a round button; (5) a small football stadium; (6) a team coach bus. No text, no letters, no digits on any icon."
+  },
+  {
+   "id": "plaque",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 800,
+    "ratio": "--plaque-ratio"
+   },
+   "prompt": "One blank horizontal section-heading plaque for a game promotion page. {plaque} The central area of the plaque is a completely empty smooth surface reserved for a heading, with absolutely no text, no letters and no symbols. Wide and slim proportions (about 7:1), centred, filling about 85% of the image width."
+  },
+  {
+   "id": "btns",
+   "size": "1024x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 1,
+    "rows": 2,
+    "names": [
+     "btn",
+     "btn2"
+    ],
+    "w": 640,
+    "ratios": [
+     "--btn-ratio",
+     "--btn2-ratio"
+    ]
+   },
+   "prompt": "Two separate blank call-to-action game UI buttons stacked vertically in a strict grid of 1 column and 2 rows, each a wide rounded pill shape seen straight from the front, each fully inside the centre of its own half with a clear empty gap between them, same size. Top (primary button): {btn} Bottom (secondary button): {btn2} Both look like real crafted 3D game buttons: thick bevelled rim, glossy convex face with a soft highlight band across the upper half and a darker lower edge. Both faces are completely empty: absolutely no text, no letters, no icons, no symbols. Wide proportions (about 4:1), each filling about 80% of the image width."
+  },
+  {
+   "id": "footer",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "trim",
+    "w": 1920,
+    "ratio": "--footer-ratio"
+   },
+   "prompt": "A wide panoramic foreground decoration strip for the very bottom of a game promotion web page. {footer} The arrangement spans the full image width, running off the left edge, the right edge and the bottom edge. Its top silhouette is irregular and natural: tallest near the left and right sides, lowest in the middle. It occupies only the lower 45% of the image; everything above it is completely empty and transparent. Every object is individually drawn and unique: no repeated, cloned, tiled or mirrored objects, no left-right symmetry. No text, no letters, no currency symbols."
+  },
+  {
+   "id": "fx",
+   "size": "1536x1024",
+   "transparent": true,
+   "proc": {
+    "t": "grid",
+    "cols": 4,
+    "rows": 2,
+    "thumb": 160,
+    "names": [
+     "fx/coin-1",
+     "fx/coin-2",
+     "fx/coin-3",
+     "fx/coin-4",
+     "fx/ribbon-1",
+     "fx/ribbon-2",
+     "fx/ribbon-3",
+     "fx/ribbon-4"
+    ]
+   },
+   "prompt": "Eight separate small game particle sprites arranged in a strict grid of 4 columns and 2 rows, each sprite fully inside the centre of its own cell with clear empty gaps between sprites and from the edges, never touching, all at a similar size. Top row, four variations seen from slightly different angles: {fx_a} Bottom row, four different pieces: {fx_b} No glow halos, no shadows, no text, no letters."
+  },
+  {
+   "id": "promos",
+   "size": "1024x1536",
+   "transparent": false,
+   "proc": {
+    "t": "grid",
+    "cols": 1,
+    "rows": 3,
+    "names": [
+     "promo-1",
+     "promo-2",
+     "promo-3"
+    ],
+    "w": 900
+   },
+   "prompt": "Three separate wide promotional banner illustrations stacked vertically in a strict grid of 1 column and 3 rows, each a wide rounded rectangle of about 3:1 proportions, each fully inside the centre of its own third with a clear empty plain gap between them, same size. {promo} In each banner the illustrated objects sit in the right third, and the left two thirds are a calm, even, darker empty area reserved for a headline. Top banner: a gift box bursting open with gold coins and a football. Middle banner: a football hitting a goal net with sparks. Bottom banner: a stack of gold coins with a whistle and a stopwatch. Absolutely no text, no letters, no digits, no people, no logos."
+  }
+ ],
+ "themes": {
+  "v1": {
+   "name": "绿茵金杯",
+   "style": "Palette: deep pitch green and dark emerald, polished gold, warm cream highlights. Classic prestigious match-night mood.",
+   "bg": "A football pitch at dusk seen from behind one goal with no people: mown grass stripes receding, a goal net at one side, blurred dark green stands, warm golden floodlight beams at the two top corners; below it fades into very dark emerald green.",
+   "title": "Bold condensed custom sports display lettering, polished gold metal faces with a dark green extrusion below and a thin cream rim light.",
+   "hero": "A white and gold football, gold boots, a dark green tactics board with cream chalk marks, pennants in green, gold, cream, red, blue.",
+   "icon_style": "Rendered in emerald green, gold and cream with gold rims.",
+   "plaque": "A dark emerald green banner bar with a polished gold bevelled border, pointed ends and one small gold laurel ornament at the left end and the right end.",
+   "btn": "Glossy polished gold button face with a darker gold bevelled rim.",
+   "btn2": "Glossy emerald green button face with a gold bevelled rim.",
+   "footer": "A pitch edge at dusk: grass, several footballs of different designs, corner flags, gold boots, a gold whistle, training cones, at both sides.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed football pattern, no characters.",
+   "fx_b": "one small football, one gold star, one green confetti streamer, one gold whistle.",
+   "promo": "Each banner has a deep emerald green background with a thin gold border."
+  },
+  "v2": {
+   "name": "冰蓝钢铁",
+   "style": "Palette: deep navy and midnight blue, icy cyan-blue light, brushed silver chrome, white highlights. Cool modern data-analysis broadcast mood.",
+   "bg": "A futuristic football broadcast studio view of a stadium at night with no people: cool blue light beams, faint abstract tactical lines and translucent hexagon panels floating at the two sides, silver steel trusses at the top corners; below it fades into deep midnight navy.",
+   "title": "Sharp angular modern custom display lettering, brushed silver chrome faces with an icy blue glow edge and a navy extrusion below.",
+   "hero": "A white and ice-blue football, silver boots, a glowing translucent blue tactics board, pennants in navy, ice blue, silver, white, teal.",
+   "icon_style": "Rendered in ice blue, navy and white with brushed silver rims.",
+   "plaque": "A navy blue angular banner bar with a brushed silver bevelled border, slanted cut ends and one small icy blue light strip at the left end and the right end.",
+   "btn": "Glossy icy blue button face with a brushed silver bevelled rim.",
+   "btn2": "Glossy navy blue button face with a silver bevelled rim.",
+   "footer": "A night pitch edge in cool blue light: grass, several footballs of different designs, silver steel barriers, blue light bars, corner flags, at both sides.",
+   "fx_a": "a plain shiny round silver coin with a simple embossed football pattern, no characters.",
+   "fx_b": "one small football, one ice-blue star, one silver confetti streamer, one blue hexagon chip.",
+   "promo": "Each banner has a deep navy blue background with a thin silver border."
+  },
+  "v3": {
+   "name": "画报红白",
+   "style": "Palette: warm cream paper white, bold signal red, ink black, a little mustard yellow. Bright daytime retro sports-magazine poster mood with flat confident shapes and light paper grain. Light, bright overall.",
+   "bg": "A bright light cream paper-textured backdrop in a retro sports magazine style with no people: bold red and black diagonal stripes and halftone dot patterns at the two top corners, a simplified stadium silhouette in pale grey along the top; below it becomes plain light cream. The whole image is light and bright.",
+   "title": "Chunky bold retro poster custom lettering, solid signal red faces with a thick ink black outline and a mustard yellow offset shadow.",
+   "hero": "A black and white classic football, red boots, a cream tactics board with red and black marks, pennants in red, black, mustard, cream, navy.",
+   "icon_style": "Rendered in signal red, ink black and cream with mustard accents, bold outlines.",
+   "plaque": "A signal red ribbon banner bar with an ink black outline, folded swallow-tail ends and one small mustard star at the left end and the right end.",
+   "btn": "Glossy signal red button face with an ink black bevelled rim.",
+   "btn2": "Glossy cream white button face with a red bevelled rim.",
+   "footer": "A sunny pitch edge in retro poster style: grass, several footballs of different designs, red and white corner flags, red boots, a megaphone, at both sides, on a transparent background.",
+   "fx_a": "a plain shiny round gold coin with a simple embossed football pattern, no characters.",
+   "fx_b": "one small football, one red star, one mustard confetti streamer, one red whistle.",
+   "promo": "Each banner has a signal red background with an ink black outline."
+  }
+ }
+}
