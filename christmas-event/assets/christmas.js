@@ -147,10 +147,57 @@
 		const own = state.owned.has(id);
 		openModal({ eyebrow: 'THE CHRISTMAS COLLECTION', art: i.img, title: i.name, note: `${own ? '已收入收藏册' : '尚未收藏'} · 对应奖励 RMB ${i.bonus}` });
 	}
-	// 點擊聖誕樹：樹不動，從樹上掉下一份禮物，落地後打開得到一款還沒有的裝飾物
+	// 點擊聖誕樹：樹與掛飾一起抖動，甩出好幾份禮物散落在樹下（每次點都會，純粹好玩）
+	let shaking = false;
+	function shakeTree() {
+		if (reduceMotion || shaking) return;
+		shaking = true;
+		setTimeout(() => (shaking = false), 700);
+		const tree = $('[data-tree]');
+		// 以樹根為軸左右搖，幅度逐漸變小
+		const swing = [0, -5, 4.5, -4, 3, -2, 1, 0].map((d) => ({ transform: `rotate(${d}deg)` }));
+		[tree.querySelector('.hero__art'), $('[data-hang]')].forEach((el) => {
+			el.style.transformOrigin = '50% 92%';
+			el.animate(swing, { duration: 650, easing: 'ease-in-out' });
+		});
+		const rnd = (a, b) => a + Math.random() * (b - a);
+		const count = 9;
+		// 落點往樹的兩側散開，但不超出畫面左右邊界
+		const box = tree.getBoundingClientRect();
+		const minX = Math.max(-45, ((24 - box.left) / box.width) * 100 + 10);
+		const maxX = Math.min(145, ((innerWidth - 24 - box.left) / box.width) * 100 - 10);
+		for (let k = 0; k < count; k++) {
+			const gift = document.createElement('img');
+			gift.className = 'tree__gift tree__gift--scatter';
+			gift.src = `${IMG}/gift.png`;
+			gift.alt = '';
+			gift.style.width = `${rnd(15, 23)}%`;
+			tree.appendChild(gift);
+			// 從樹身隨機位置甩出，左右平均散開，落在樹下彈一下
+			const sx = rnd(32, 68);
+			const sy = rnd(26, 62);
+			const ex = Math.min(maxX, Math.max(minX, minX + ((maxX - minX) / (count - 1)) * k + rnd(-6, 6)));
+			const ey = rnd(84, 98);
+			const spin = rnd(-40, 40);
+			const pos = (x, y) => ({ left: `${x}%`, top: `${y}%` });
+			const fly = gift.animate(
+				[
+					{ ...pos(sx, sy), scale: 0.2, rotate: `${-spin}deg`, opacity: 0, easing: 'ease-out' },
+					{ ...pos(sx + (ex - sx) * 0.45, sy - 14), scale: 0.8, rotate: '0deg', opacity: 1, offset: 0.3, easing: 'ease-in' },
+					{ ...pos(ex, ey), scale: 1, rotate: `${spin}deg`, opacity: 1, offset: 0.62, easing: 'ease-out' },
+					{ ...pos(ex + (ex - sx) * 0.06, ey - 7), scale: 1, rotate: `${spin * 0.6}deg`, opacity: 1, offset: 0.74, easing: 'ease-in' },
+					{ ...pos(ex + (ex - sx) * 0.1, ey), scale: 1, rotate: `${spin * 0.5}deg`, opacity: 1, offset: 0.84 },
+					{ ...pos(ex + (ex - sx) * 0.1, ey), scale: 0.9, rotate: `${spin * 0.5}deg`, opacity: 0 },
+				],
+				{ duration: 1700, delay: k * 45 + rnd(0, 60), fill: 'both' }
+			);
+			fly.onfinish = () => gift.remove();
+		}
+	}
 	let dropping = false;
 	function findToday() {
 		if (dropping) return;
+		shakeTree();
 		if (!state.login) return showToast('示意：前往「登录」');
 		const missing = ITEMS.filter((i) => !state.owned.has(i.id));
 		if (!missing.length) return showToast('已集齐18种装饰物');

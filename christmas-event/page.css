@@ -2518,7 +2518,7 @@ button:focus-visible {
 	translate: -50% -50%;
 	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
 }
-/* 樹本身與掛飾都不動；可尋禮時才能點擊 */
+/* 樹平常靜止，點擊時才抖動並甩出禮物（見 christmas.js 的 shakeTree） */
 .tree[data-tree] {
 	cursor: pointer;
 	-webkit-tap-highlight-color: transparent;
@@ -2919,4 +2919,9 @@ button:focus-visible {
 		animation: none;
 		opacity: 0;
 	}
+}
+/* 點樹時甩出來的禮物：位置與動作由腳本控制，這裡只取消原本的單份掉落動畫 */
+.tree__gift--scatter {
+	animation: none;
+	opacity: 0;
 }
