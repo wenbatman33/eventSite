@@ -96,7 +96,8 @@
 
 ## 預覽與驗證
 
-- 在專案根目錄啟動本機靜態伺服器（port 8791）再預覽：`python3 -m http.server 8791 --bind 127.0.0.1`。Claude Code 可直接用 `.claude/launch.json` 的 `event-pages`。
+- 在專案根目錄啟動本機靜態伺服器（port 8791）再預覽：`python3 -m http.server 8791 --bind 127.0.0.1`。Claude Code 可直接用 `.claude/launch.json`：Mac 用 `event-pages`，Windows 用 `event-pages-windows`。
+- **Windows 的 Python 指令是 `python`**（沒有的話試 `py`），本專案文件裡寫的 `python3` 都要換掉；執行腳本前先設環境變數 `PYTHONUTF8=1`，避免中文訊息出錯。「`ONLY=btns python3 …`」這種寫法在 PowerShell 要改成先 `$env:ONLY="btns"` 再執行，用完移除。
 - 不要用 `file://` 直接開檔驗證，部分預覽環境不會執行腳本。
 - 每次改完都要檢查：桌機 1440、手機 375、無橫向捲動、主要互動流程、主控台沒有新錯誤、各示意狀態。
 - 手機 375 每個版本都要整頁逐屏看，不只看首屏；特別注意卡片內圖示與文字的對齊是否一致、按鈕有沒有蓋到文字、標題牌下方留白是否過大。

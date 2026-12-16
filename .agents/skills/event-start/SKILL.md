@@ -18,13 +18,14 @@ description: 活動網頁專案的開工準備。使用者說「開工」「開�
    | 工具 | 檢查 | 缺了會怎樣 |
    |---|---|---|
    | Git | `git --version` | 不能拿最新版、不能上傳 |
-   | Python | `python3 -V`（Windows 用 `python -V`） | 不能預覽、不能產生頁面 |
-   | Pillow | `python3 -c "import PIL"` | 不能裁切圖片 |
+   | Python | `python3 -V`（Windows 用 `python -V`，沒有再試 `py -V`） | 不能預覽、不能產生頁面 |
+   | Pillow | `python3 -c "import PIL"`（Windows 用 `python`） | 不能裁切圖片 |
    | Node.js | `node -v` | Claude 不能批次生圖 |
    | Codex | `codex login status` | Claude 不能生圖（在 Codex 裡作業則不需要這項） |
    | 上傳權限 | `git push --dry-run origin main` | 可以做稿，但不能上傳 |
 5. **缺的東西**：說明要裝什麼、為什麼，徵得同意後再裝。需要登入的步驟請使用者自己在瀏覽器完成，不要代為輸入密碼。GitHub 還沒登入時，用 `gh auth login --web` 開網頁讓他自己登入（沒有 gh 就先徵得同意再裝），接著 `gh auth setup-git`。Pillow 若因系統限制裝不進去，在專案根目錄建 `.venv` 安裝（已排除，不會上傳），之後用 `.venv` 裡的 python 跑切圖腳本。
-6. **打開預覽**：啟動 8791 的本機伺服器（見 `AGENTS.md`「預覽與驗證」），打開總覽頁。
+6. **打開預覽**：先看 http://localhost:8791/ 是否已經開著，沒有才啟動本機伺服器。Mac 與 Windows 的指令不同，見 `AGENTS.md`「預覽與驗證」。啟動後確認總覽頁真的打得開再回報。
+   - Windows 打 `python` 卻跳出 Microsoft Store，代表還沒安裝 Python：徵得同意後用 `winget install Python.Python.3.13` 安裝，裝完要重新打開 AI 才抓得到。
 
 第一次使用的人要安裝或登入時，一次只帶一步，等他說好了再講下一步。
 

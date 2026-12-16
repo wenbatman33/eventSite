@@ -6,6 +6,12 @@
 			"runtimeExecutable": "python3",
 			"runtimeArgs": ["-m", "http.server", "8791", "--bind", "127.0.0.1"],
 			"port": 8791
+		},
+		{
+			"name": "event-pages-windows",
+			"runtimeExecutable": "python",
+			"runtimeArgs": ["-m", "http.server", "8791", "--bind", "127.0.0.1"],
+			"port": 8791
 		}
 	]
 }
