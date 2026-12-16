@@ -6,8 +6,8 @@
 `event0061/` 是第一個完成的活動；說明型活動頁（沒有轉盤這類主要道具）以較新的 `vip-specialist/`、`vip-yeechat-invite/` 為參考實作，新活動照它們的結構與流程做。
 
 - 正式專案（Nuxt）：`/Users/batman_work/workspace3.0/globe/pwa_nuxt_source`（只有部分電腦有；路徑不存在時，改請使用者提供原頁截圖與文案）
-- 原專案倉庫：https://github.com/wenbatman33/eventSite（公開），線上預覽 https://wenbatman33.github.io/eventSite/ ，推送到 `main` 後自動更新，任何人都看得到
-- 設計師與 PM 各自 fork 一份：`origin` 是他自己的 fork，`upstream` 是原專案。線上預覽是 `https://<他的帳號>.github.io/eventSite/`，以 `git remote get-url origin` 判斷是誰的，不要寫死成原專案的網址
+- 公司共用一個私人倉庫（`origin`），不用 fork。倉庫網址與正式網址都寫在 `guide/site.js`，只改那裡；還沒填時問管理者，不要自己猜
+- Cloudflare Pages 連著倉庫：推送任何分支會產生該分支的預覽連結，推送到 `main` 會更新正式網址。倉庫是私人的，但網址除非設了 Cloudflare Access，否則拿到連結的人都能打開
 - 給設計師與 PM 的教學：`guide/index.html`
 
 ## 資料夾結構
@@ -17,7 +17,9 @@
 ├── index.html              總覽頁，每個活動一段，列出該活動的所有版本
 ├── AGENTS.md               本規則檔（Codex 讀取）
 ├── CLAUDE.md               只有一行，引用 AGENTS.md（Claude Code 讀取）
-├── guide/                  給設計師與 PM 的操作教學頁
+├── thumbs/                 總覽頁的卡片縮圖（由腳本拍攝，不要手改）
+├── scripts/                整個專案共用的腳本（拍縮圖、Cloudflare 打包）
+├── guide/                  給設計師與 PM 的操作教學頁；works.js 是兩頁共用的首屏作品，site.js 是倉庫與網站網址
 ├── .agents/skills/         工作技能（Codex 讀取，內容只改這裡）
 ├── .claude/skills/         同名技能，只引用上面那份（Claude Code 讀取）
 └── event00XX/              每個活動一個資料夾，以正式專案的活動代號命名
@@ -32,7 +34,8 @@
     └── scripts/            生圖清單、生圖腳本、切圖腳本、頁面範本與產生腳本
 ```
 
-新增活動時：建立 `event00XX/`，並在根目錄 `index.html` 加一段該活動的卡片。
+新增活動時：建立 `event00XX/`，並在根目錄 `index.html` 複製一段 `<section class="event">` 改成該活動（索引、數量與燈光會自動產生），再執行 `python3 scripts/shoot_overview.py` 拍縮圖。
+改過頁面首屏後，用 `python3 scripts/shoot_overview.py <活動資料夾>` 重拍，總覽頁才不會停在舊畫面。這個工具會開瀏覽器，執行前要先開預覽，而且不可和其他瀏覽器檢查同時跑。
 
 ## 製作流程
 
@@ -108,6 +111,8 @@
 
 - 刪除檔案前先列出「刪」與「留」，用檔案級別指令逐一刪除；圖片替換時舊的原圖改名保留在 `raw/`。
 - commit 與 push 都要先問過使用者，不可自行推版。
+- 分支名稱用 `人名-活動`，只用小寫英文、數字和連字號，28 個字以內，例如 `amy-christmas`。預覽連結就是 `https://<分支名稱>.<專案>.pages.dev`。
+- Cloudflare 用 `scripts/build_site.py` 把網頁需要的檔案整理到 `dist/` 再發布；`raw/`、`scripts/`、規則與技能不會上網。單一檔案不可超過 25MB。新增其他類型的素材時，副檔名要加進這支腳本的 `KEEP`。
 - `.DS_Store` 與生圖紀錄檔（`*.out`）不進版控。
 
 ## 工作技能
@@ -119,7 +124,7 @@
 | 修改、換圖、改回去 | `event-edit` |
 | 決定風格、生圖、太像 AI 做的 | `event-style` |
 | 檢查、可以交了嗎 | `event-check` |
-| 上傳、推版、給同事看、交給管理者 | `event-publish` |
+| 上傳、給同事看、上線、正式網站變回上一版 | `event-publish` |
 
 技能都跟著專案走，下載專案就有，不用另外安裝；也不依賴任何人電腦裡的個人技能。使用者不需要記技能名稱，聽到對應的需求就主動使用。流程有變時改 `.agents/skills/`；名稱或 description 有變時，`.claude/skills/` 的同名檔案要一起改。
 
@@ -133,8 +138,9 @@
 - **教操作時說清楚三件事**：按哪裡、按了會怎樣、看到什麼就是成功。句子要短，不用縮寫和專有名詞；非用不可時，用生活中的東西比喻。
 - **改之前說要改什麼，改完給連結**，讓對方用看的確認，不要請對方讀程式碼。
 - **先保住東西再動手**：不可使用 `rm -rf`、`git reset --hard`、`git clean`、`git push --force`。看到不認得的檔案或修改，可能是別人做到一半的，先問。
-- **每個人只改自己的 fork**，完成後才送回原專案。不可直接推送到 `upstream`。
-- **一次只送回一個活動**，避免把做到一半的東西一起送出去。
+- **一個活動一個人、一條分支**：開工前先看有沒有別人正在做同一個活動，有就先問。不可直接在 `main` 上做活動。
+- **上傳和上線是兩件事**：「上傳」只推到自己的分支、拿預覽連結；「上線」才併入 `main`。使用者只說上傳時，不可順便上線。
+- **一次只上線一個活動**，避免把做到一半的東西一起放上正式網站。
 - **沒做到的要講**：沒看過的畫面、沒測過的功能、自己補上的文案，都要明確告訴對方。
 
 ## 溝通

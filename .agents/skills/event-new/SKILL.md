@@ -30,6 +30,7 @@ description: 製作一個全新的活動頁設計稿（三個美術版本）。�
 
 ## 3. 建資料夾與生圖
 
+0. 還在 `main` 就先開這個活動的分支（命名見 `AGENTS.md`）。已有同事在做同一個活動就先問。
 1. 從最接近的活動複製骨架：說明型活動用 `vip-yeechat-invite/`，有轉盤或主要道具的用 `event0061/`。只複製 `scripts/` 的腳本、範本與清單，以及 `page.css`、`assets/`；不要複製 `img/`、`metrics.json`、`*.out`。
 2. 改寫 `scripts/theme_manifest.json`。清掉前一個活動的文字與主題，每個主題都要有自己的 `btn_shape`。
 3. 先只生一個版本的標題字與主視覺，看過沒問題再生其他的。
@@ -39,7 +40,7 @@ description: 製作一個全新的活動頁設計稿（三個美術版本）。�
 
 ## 4. 排頁面
 
-切圖 → 改範本與 `build_pages.py` → 產生三個頁面 → 加入總覽頁的卡片。不要直接改產出的 HTML。
+切圖 → 改範本與 `build_pages.py` → 產生三個頁面 → 加入總覽頁的卡片，並執行 `python3 scripts/shoot_overview.py` 拍縮圖。不要直接改產出的 HTML。
 
 ## 5. 檢查與回報
 

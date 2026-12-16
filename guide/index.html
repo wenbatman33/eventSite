@@ -384,6 +384,7 @@
 			.step p + ol,
 			.step p + ul,
 			.step ol + p,
+			.step ol + ul,
 			.step ul + p,
 			.step div > p + p {
 				margin-top: 10px;
@@ -783,9 +784,9 @@
 					<img class="obj" id="obj" alt="" />
 					<div class="copy wrap">
 						<h1>你說想法，<br />AI 做活動頁</h1>
-						<p>選一件要做的事，照著一步一步來。</p>
+						<p>選一件事，照著步驟做。</p>
 						<div class="acts">
-							<button type="button" id="go-make">做一個新活動</button>
+							<button type="button" id="go-make">做新活動</button>
 							<button type="button" id="go-first">第一次使用</button>
 						</div>
 					</div>
@@ -796,12 +797,12 @@
 				</header>
 				<div class="menu wrap" id="menu"></div>
 				<div class="keep"><div class="wrap">
-					<h2>開始前先知道</h2>
+					<h2>四個約定</h2>
 					<ul>
+						<li>一個活動，一個人負責。</li>
+						<li>「上傳」只會更新預覽連結，「上線」才會改到正式網站。</li>
 						<li>不要把密碼打給 AI。</li>
-						<li>上傳以後，全世界都看得到。還要保密的活動先不要上傳。</li>
-						<li>你改的是自己那一份，弄壞也不會影響別人，放心試。</li>
-						<li>想看大家做好的網頁，打開<a href="../index.html">全部活動</a>。</li>
+						<li>看做好的網頁：<a href="../index.html">活動總覽</a>。管理者看這裡：<a href="#admin-1">第一次設定</a>。</li>
 					</ul>
 				</div></div>
 			</div>
@@ -824,103 +825,99 @@
 			</div></div>
 		</main>
 
+		<script src="site.js"></script>
+		<script src="works.js"></script>
 		<script>
-			// 每個任務由很多步組成：t 標題、d 說明（HTML）、img 截圖檔名、say 要貼給 AI 的話（{me} 會換成使用者的帳號）、ok 成功的樣子、form 顯示修改小幫手、ask 要填的題目（見 ASK）、out 顯示用答案組好的提示詞
+			// 每個任務由很多步組成：t 標題、d 說明（HTML）、img 截圖檔名、say 要貼給 AI 的話（{repo} 會換成 site.js 的網址）、ok 成功的樣子、form 顯示修改小幫手、ask 要填的題目（見 ASK）、out 顯示用答案組好的提示詞
 			const TASKS = {
 				first: {
 					name: '第一次使用',
-					sub: '申請帳號、準備電腦，只要做一次',
+					sub: '只要做一次',
 					steps: [
-						{ t: '申請 GitHub 帳號', d: '<p>GitHub 是放檔案的雲端櫃子。打開 <a href="https://github.com/signup" target="_blank" rel="noopener">申請頁</a>，照號碼填：</p><ol><li>信箱</li><li>密碼：至少 8 個字，要有數字和小寫英文</li><li>帳號名稱：只能用英文和數字，自己取</li><li>按綠色的 Create account</li></ol><p>已經有帳號，就登入後直接按下一步。</p>', img: 'signup', alt: 'GitHub 申請表單，依序標出信箱、密碼、帳號名稱、送出按鈕', ok: '畫面叫你輸入信箱收到的號碼。' },
-						{ t: '去信箱收號碼', d: '<ol><li>打開 GitHub 寄來的信</li><li>把信裡的號碼填回網頁</li></ol><p>找不到信，就看看垃圾信件匣。中間可能會請你做個小測驗，證明你是真人。</p>', ok: '登入 GitHub 了，右上角有你的小圖案。' },
-						{ t: '按 Fork，複製一份', d: '<p>Fork 就是「影印一份」。你改的是自己那一份，<b>弄壞也不會影響別人</b>。</p><p>打開 <a href="https://github.com/wenbatman33/eventSite" target="_blank" rel="noopener">eventSite</a>，按右上方的 <b>Fork</b>。</p>', img: 'fork', alt: 'eventSite 頁面右上方的 Fork 按鈕', ok: '畫面出現 Create a new fork。' },
-						{ t: '按 Create fork', d: '<p>什麼都不用改，直接按右下角的綠色按鈕。</p><p>圖是黑底，你的畫面可能是白底，按鈕位置一樣。</p>', img: 'create-fork', alt: '建立 fork 的畫面，右下角標出綠色的 Create fork 按鈕', ok: '左上角變成「你的帳號 / eventSite」。' },
-						{ t: '按 Settings', d: '<p>接下來要開啟你自己的網站。在你那一份的上面找到 <b>Settings</b>，按下去。</p><p>看不到的話，先確認左上角是不是你的帳號。</p>', img: 'settings', alt: '頁面上方選單最右邊的 Settings', ok: '左邊出現一長排選單。' },
-						{ t: '開啟你的網站', d: '<ol><li>左邊選單按 <b>Pages</b></li><li>把 None 改成 <b>main</b></li><li>按 <b>Save</b></li></ol>', img: 'pages', alt: 'Pages 設定畫面，依序標出 Pages、main、Save', ok: '上面出現「儲存成功」的英文訊息。網站要過幾分鐘才會好，先往下做。' },
-						{ t: '安裝 Codex', d: '<p>Codex 就是幫你做事的 AI。</p><ol><li>打開 <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex 網站</a></li><li>下載電腦版，安裝</li><li>打開它，登入帳號</li></ol><p>想用 Claude 也可以，但 Codex 還是要裝，因為圖片是它畫的。</p>', ok: '看得到一個可以打字的框框。' },
-						{ t: '在桌面建一個空資料夾', d: '<p>名字叫「活動頁」。接著在 Codex 裡選這個資料夾。</p><p>按鈕可能寫 Open folder 或 Add project。找不到就問管理者。</p>', ok: '畫面上看得到「活動頁」這個名字。' },
-						{ t: '請 AI 把檔案搬到你的電腦', d: '<p>先填你的 GitHub 帳號，再按「複製」，貼到打字的框框送出。檔案很多，要等一下。</p>', say: '我沒有寫過程式，請用簡單的中文，一次帶我做一步。\n請把 https://github.com/{me}/eventSite 下載到這個資料夾，這是我自己 fork 的一份。\n下載完，讀裡面的 AGENTS.md，再檢查我的電腦還缺什麼。\n要安裝東西前先問我。', ok: 'AI 說下載好了。' },
-						{ t: '如果 AI 問你問題', d: '<ul><li>照你的意思回答就好</li><li>它說得不清楚時，貼下面這句話問它</li><li>要登入 GitHub 時，自己在跳出來的網頁登入，不要把密碼打給 AI</li></ul>', say: '這是要做什麼？按了會怎樣？請說得簡單一點。', ok: 'AI 說你的電腦都準備好了。' },
-						{ t: '改成打開 eventSite 資料夾', d: '<p>「活動頁」裡面多了一個 eventSite。在 Codex 裡改選它。以後每次都開這一個。</p>', say: '開工', ok: '跳出一個網頁，上面有很多活動。以後想做什麼，直接跟 AI 說就好！' },
+						{ t: '申請 GitHub 帳號', d: '<p>GitHub 是大家放檔案的地方。打開<a href="https://github.com/signup" target="_blank" rel="noopener">申請頁</a>，照號碼填，再到信箱收驗證碼。</p><p>已經有帳號，直接下一步。</p>', img: 'signup', alt: 'GitHub 申請表單，依序標出信箱、密碼、帳號名稱、送出按鈕', ok: '登入後，右上角有你的頭像。' },
+						{ t: '加入公司專案', d: '<ol><li>把你的 GitHub 帳號名稱傳給管理者</li><li>到信箱打開 GitHub 的邀請信</li><li>按信裡的按鈕，接受邀請</li></ol>', ok: '打得開公司專案的頁面。' },
+						{ t: '安裝 Codex', d: '<p>Codex 是幫你做事的 AI。到 <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex 網站</a>下載，安裝後登入。</p><p>想用 Claude 也可以，但 Codex 還是要裝，圖片是它畫的。</p>', ok: '看到可以打字的框框。' },
+						{ t: '下載專案', d: '<ol><li>在桌面新增一個資料夾，叫「活動頁」</li><li>在 Codex 裡打開它</li><li>把下面的話貼給 AI</li></ol><p>跳出 GitHub 登入頁時，自己登入，不要把密碼打給 AI。檔案很大，要等一下。</p>', say: '請下載這個專案到這個資料夾：\n{repo}\n下載完先讀 AGENTS.md，再檢查我的電腦還缺什麼。\n我不寫程式，請一次帶我做一步，安裝東西前先問我。', ok: 'AI 說都準備好了。' },
+						{ t: '開工', d: '<p>「活動頁」裡多了一個資料夾。在 Codex 改成打開它，以後都開這一個。</p>', say: '開工', ok: '跳出活動總覽的網頁。' },
 					],
 				},
 				daily: {
-					name: '每天開始做事',
-					sub: '先拿到同事最新的檔案',
+					name: '每天開始',
+					sub: '先拿到同事的最新版',
 					steps: [
-						{ t: '打開 Codex，選 eventSite', d: '<p>用 Claude 的人，就打開 Claude，選同一個資料夾。</p>', ok: '畫面上看得到 eventSite。' },
-						{ t: '跟它說「開工」', d: '<p>它會自己拿最新的檔案，再打開網頁給你看。</p>', say: '開工', ok: '跳出活動網頁，AI 也告訴你最近改了什麼。' },
-						{ t: '做完要下班時', d: '<p>沒有上傳的東西，只在你的電腦裡，同事看不到。</p>', say: '今天先到這裡。幫我看看有什麼還沒上傳。', ok: 'AI 告訴你還有沒有東西沒上傳。' },
+						{ t: '跟 AI 說「開工」', d: '<p>它會拿最新的檔案，打開網頁，再告訴你誰正在做哪個活動。</p>', say: '開工', ok: '跳出活動總覽的網頁。' },
+						{ t: '下班前，上傳', d: '<p>沒上傳的只在你的電腦裡。還沒做完也可以上傳，不會動到正式網站。</p>', say: '今天先到這裡，幫我上傳。', ok: 'AI 給你一個預覽連結。' },
 					],
 				},
 				make: {
-					name: '做一個新活動',
-					sub: 'AI 會做三種樣子給你選',
+					name: '做新活動',
+					sub: 'AI 會做三種風格給你選',
 					steps: [
-						{ t: '先準備這三樣東西', d: '<ol><li>原本活動頁的截圖，電腦版和手機版都要</li><li>活動的文字和獎金數字</li><li>標題要寫什麼字</li></ol><p>有喜歡的圖片也可以一起準備。</p>', ok: '東西都放在桌面，找得到。' },
-						{ t: '填活動內容', d: '<p>接下來四步，填完就會幫你組好要給 AI 的話。還沒想好的可以留空，AI 會再問你。</p>', ask: ['name', 'title', 'prize', 'cta', 'url'] },
+						{ t: '準備資料', d: '<ol><li>原本活動頁的截圖，電腦版和手機版</li><li>活動文字、獎金、日期</li></ol>', ok: '資料都在桌面。' },
+						{ t: '填活動內容', d: '<p>沒想好的先留空，AI 會再問你。</p>', ask: ['name', 'title', 'prize', 'cta', 'url'] },
 						{ t: '選玩法', ask: ['play', 'fun'] },
-						{ t: '頁面要放什麼？', ask: ['blocks', 'states'] },
-						{ t: '選三種風格', d: '<p>一種做一個版本。圖是做過的活動，用來參考感覺，不會照抄。選不滿三種，其餘由 AI 提議。</p>', ask: ['styles', 'mood', 'avoid'] },
-						{ t: '複製，貼給 AI', d: '<p>都組好了。按「複製」，貼到打字的框框，把截圖一起拖進去，送出。</p>', out: 'new', ok: 'AI 開始整理需求，或問你還沒填的地方。' },
-						{ t: '一題一題回答', d: '<p>不知道怎麼回答，就貼下面這句話。</p>', say: '這題我不知道，你建議怎麼做？', ok: 'AI 把你的答案整理成一份清單。' },
-						{ t: '檢查清單有沒有寫錯', d: '<p>慢慢看這三個地方：</p><ol><li>標題的字</li><li>獎金數字</li><li>活動日期</li></ol><p>有錯就直接跟它說哪裡錯。</p>', say: '清單沒問題，繼續。', ok: 'AI 說要給你看三種風格。' },
-						{ t: '看三種風格，喜歡嗎？', d: '<p>這時候還沒畫圖，想改最快。不喜歡就說你想要什麼，例如「第二個換成海邊」。</p>', say: '三種風格都可以，開始畫圖。', ok: 'AI 開始畫圖。' },
-						{ t: '等它畫圖', d: '<p>一張大約 1 分鐘，全部大約 30 張。你可以先去做別的事，電腦不要關。</p>', ok: 'AI 拿標題和主圖給你看。' },
-						{ t: '看標題有沒有錯字', d: '<p>把圖放大，一個字一個字看。AI 畫中文字有時會少一筆。</p>', say: '標題和主圖都沒問題，繼續做網頁。', ok: 'AI 給你三個連結。' },
-						{ t: '打開三個連結看看', d: '<p>從最上面滑到最下面，按鈕都按按看。</p><p>想改的地方，回到選單選「改一個地方」。</p>', ok: '三個網頁都看過了。' },
+						{ t: '選頁面內容', ask: ['blocks', 'states'] },
+						{ t: '選三種風格', d: '<p>圖是做過的活動，只參考感覺，不會照抄。</p>', ask: ['styles', 'mood', 'avoid'] },
+						{ t: '貼給 AI', d: '<p>按「複製」，貼給 AI，把截圖一起拖進去。</p><p>它會問你幾題。不會答，就說「你建議怎麼做？」</p>', out: 'new', ok: 'AI 說明三種風格各長什麼樣子。' },
+						{ t: '同意後開始畫圖', d: '<p>先看標題、獎金、日期對不對。要改就直接說，畫圖前改最快。</p><p>全部約 30 張，一張約 1 分鐘，電腦不要關。</p>', say: '內容和風格都可以，開始畫圖。', ok: 'AI 拿標題和主圖給你看。' },
+						{ t: '檢查錯字', d: '<p>把標題圖放大，一個字一個字看。</p>', say: '標題和主圖都沒問題，繼續做網頁。', ok: 'AI 給你三個連結。' },
+						{ t: '看三個版本', d: '<p>從頭滑到尾，按鈕都按按看。</p><p>要改，回選單選「修改」。可以了，選「給同事看」。</p>', ok: '三個版本都看過了。' },
 					],
 				},
 				edit: {
-					name: '改一個地方',
-					sub: '字太小、顏色不對、想換圖',
+					name: '修改',
+					sub: '改文字、改顏色、換圖',
 					steps: [
-						{ t: '把不喜歡的地方截圖', d: '<p>Mac 按 <b>Command + Shift + 4</b>，Windows 按 <b>Windows 鍵 + Shift + S</b>，再用滑鼠框起來。</p>', ok: '你有一張截圖。' },
-						{ t: '填四個空格', d: '<p>填好後按「複製」。用平常講話的方式寫就好。</p>', form: true, ok: '下面的話讀起來就是你想說的。' },
-						{ t: '貼給 AI，再附上截圖', d: '<p>如果你只負責看稿，就傳給做網頁的同事，這樣就完成了。</p>', ok: 'AI 說改好了，給你一個連結。' },
-						{ t: '打開連結看看', d: '<p>還是不滿意，就繼續跟它說。想變回原本的樣子，就貼這句話。</p>', say: '我不喜歡剛剛改的，請變回原本的樣子，其他地方不要動。', ok: '你覺得可以了。' },
+						{ t: '截圖', d: '<p>框起要改的地方。</p><ul><li>Mac：<b>Command + Shift + 4</b></li><li>Windows：<b>Windows 鍵 + Shift + S</b></li></ul>', ok: '你有一張截圖。' },
+						{ t: '填四格，貼給 AI', d: '<p>填好按「複製」，和截圖一起貼給 AI。</p>', form: true, ok: 'AI 給你一個連結。' },
+						{ t: '打開連結看看', d: '<p>不滿意就繼續說。想變回原本的樣子，貼這句話。</p>', say: '我不喜歡剛剛改的，請變回原本的樣子，其他地方不要動。', ok: '改成你要的樣子了。' },
 					],
 				},
 				share: {
 					name: '給同事看',
-					sub: '上傳到網路，拿到連結',
+					sub: '上傳，拿到預覽連結',
 					steps: [
-						{ t: '先想一下：可以公開嗎？', d: '<p>上傳以後，<b>全世界都看得到</b>。</p><p>如果活動還要保密，先停在這裡，去問管理者。</p>', ok: '確定可以公開。' },
-						{ t: '請 AI 先檢查', d: '<p>它會把電腦版和手機版都看一遍。</p>', say: '幫我檢查這次做的網頁，電腦和手機都要看。沒看到的地方要告訴我。', ok: 'AI 說檢查完了。' },
-						{ t: '你自己也看一次', d: '<ol><li>標題沒有錯字</li><li>獎金和日期是對的</li><li>按鈕按了有反應</li><li>沒有真的明星、球隊標誌、別家公司的商標</li></ol>', ok: '四個都沒問題。' },
-						{ t: '跟 AI 說要上傳', d: '<p>它會先列出這次改了什麼，再問你可不可以。</p>', say: '上傳這次做的東西，好了給我連結。', ok: 'AI 問你要不要上傳。' },
-						{ t: '看一下清單，再答應', d: '<p>清單裡有你沒做過的東西，先不要答應，問它「這是什麼？」</p>', say: '好，上傳。', ok: 'AI 給你一個連結，裡面有你的帳號名稱。' },
-						{ t: '用手機打開連結', d: '<p>要等幾分鐘才會變新的。還是舊的，就過一下再重新整理。</p><p>沒問題，就把連結傳給同事。</p>', ok: '手機上看到新的樣子。完成！' },
+						{ t: '請 AI 檢查', say: '幫我檢查這次做的網頁，電腦和手機都要看。沒看到的地方要告訴我。', ok: 'AI 說檢查完了。' },
+						{ t: '上傳', d: '<p>AI 會先列出改了什麼。看過沒錯，回它「好」。</p>', say: '上傳，給我預覽連結。', ok: 'AI 給你一個預覽連結。' },
+						{ t: '把連結傳給同事', d: '<p>先用手機打開看一次，再傳出去。</p><p>之後再改、再上傳，連結都不會變。</p>', ok: '同事看得到你的頁面。' },
 					],
 				},
 				hand: {
-					name: '做完了，交給管理者',
-					sub: '把你做好的活動送回大家共用的那一份',
+					name: '上線',
+					sub: '放到正式網站',
 					steps: [
-						{ t: '先確認做完了', d: '<p>要先做過「給同事看」，而且大家都說可以了。</p>', ok: '你知道要交哪一個活動、選第幾個版本。' },
-						{ t: '請 AI 幫你送出去', d: '<p>把空格改成你的活動名稱。</p>', say: '把我做好的＿＿＿＿活動送回原本的 eventSite，請管理者收下。只送這個活動，送出前先給我看內容。', ok: 'AI 問你內容對不對。' },
-						{ t: '看一下，沒錯就答應', d: '<p>只能有你做的那個活動。有別的東西，就問它「這是什麼？」</p>', say: '內容沒錯，送出。', ok: 'AI 給你一個 github.com 的連結。' },
-						{ t: '把連結傳給管理者', d: '<p>他看過按下「收下」，你的活動就會出現在大家的網站。他要你改的話，改完再請 AI 重新送一次就好。</p>', ok: '管理者回你「收到了」。' },
+						{ t: '確認可以上線', d: '<ol><li>同事看過預覽連結，說可以</li><li>標題、獎金、日期都對</li><li>沒有真實的明星、隊徽、商標</li></ol>', ok: '三項都沒問題。' },
+						{ t: '跟 AI 說「上線」', d: '<p>AI 會先列出要上線的活動。看過沒錯，回它「好」。</p>', say: '這個活動可以上線了。', ok: 'AI 給你正式網址。' },
+						{ t: '打開正式網址', d: '<p>要等幾分鐘。還是舊的，就重新整理。</p><p>有問題馬上說，AI 可以變回上一版。</p>', say: '先把正式網站變回上一版。', who: '有問題才貼這句話', ok: '正式網站上看得到你的活動。完成！' },
 					],
 				},
 				style: {
-					name: '看起來很像 AI 做的',
-					sub: '塑膠感、錯字、每頁都長一樣',
+					name: '太像 AI 做的',
+					sub: '塑膠感、錯字、每頁都一樣',
 					steps: [
-						{ t: '先找出哪裡怪', d: '<p>把圖放大，看看有沒有這些：</p><ul><li>字少一筆，或花紋像字又不是字</li><li>表面像塑膠或蠟</li><li>裝飾說不出是什麼東西</li><li>左右兩邊一模一樣</li><li>主圖和按鈕不像同一套</li><li>三個版本只有顏色不同</li></ul>', ok: '你說得出哪一張圖、哪裡怪。' },
-						{ t: '說材質，不要說形容詞', d: '<p>「更高級、更漂亮」AI 只會加更多裝飾。說出像什麼東西，它才畫得準：</p><ul><li>不要說「按鈕高級一點」，改說「像切過的藍寶石，兩端是尖的」</li><li>不要說「背景華麗一點」，改說「上面有紅燈籠，下面留空」</li></ul>', ok: '你想好要像什麼東西。' },
-						{ t: '選要重做的圖', ask: ['spot', 'kind', 'faults', 'wish'] },
-						{ t: '複製，貼給 AI', d: '<p>按「複製」，貼給 AI。有截圖就一起附上。</p>', out: 'image', ok: 'AI 只重做那一張，舊圖還留著。' },
-						{ t: '三個版本排在一起看', d: '<p>瞇起眼睛看，不管顏色，三個版本還分得出來嗎？分不出來，就貼這句話。</p>', say: '三個版本太像了。照 event-style 重新檢查題材、明暗、材質、按鈕造型和排版，先告訴我你打算怎麼拉開差別，我同意再做。', ok: '一眼就看得出是三種風格。' },
+						{ t: '選要重做的圖', d: '<p>想要的樣子，說像什麼東西最準。例如不要說「高級一點」，改說「像切過的藍寶石，兩端是尖的」。</p>', ask: ['spot', 'kind', 'faults', 'wish'] },
+						{ t: '貼給 AI', d: '<p>按「複製」，和截圖一起貼給 AI。</p>', out: 'image', ok: 'AI 只重做那一張，舊圖還留著。' },
+						{ t: '三個版本一起看', d: '<p>不看顏色，還分得出三個版本嗎？分不出來，貼這句話。</p>', say: '三個版本太像了。照 event-style 重新檢查題材、明暗、材質、按鈕造型和排版，先告訴我你打算怎麼拉開差別，我同意再做。', who: '太像才貼這句話', ok: '一眼看得出是三種風格。' },
 					],
 				},
 				help: {
-					name: '怪怪的，怎麼辦',
-					sub: '網頁打不開、越改越醜、AI 說不清楚',
+					name: '遇到問題',
+					sub: '打不開、沒更新、想變回去',
 					steps: [
-						{ t: '先不要緊張', d: '<p>上傳過的東西都找得回來。不要關視窗，先把畫面截圖。</p>', ok: '你有一張截圖。' },
-						{ t: '選一個最像的情況', pick: [['網頁打不開', '網頁打不開，幫我重新打開。'], ['改了卻沒有變', '我看到的還是舊的，幫我看看是哪裡出問題。'], ['越改越醜', '先停。告訴我最近有哪幾個版本，我要選一個變回去。'], ['標題有錯字', '標題有錯字，正確的是：＿＿＿＿。只重畫這一張。'], ['跟同事改到同一個地方', '先不要動。告訴我是誰改了什麼，我去問他。'], ['AI 說得不清楚', '請換個簡單的說法，再說明一次。'], ['AI 一直說英文', '請用繁體中文，並重新讀一次 AGENTS.md。'], ['電腦變很慢', '先全部停下來，把沒用到的東西關掉。']], ok: 'AI 告訴你發生什麼事，也告訴你怎麼做。' },
-						{ t: '試兩次還是不行', d: '<p>找管理者，給他兩樣東西：</p><ol><li>畫面的截圖</li><li>你最後跟 AI 說的那句話</li></ol>', ok: '有人來幫你了。' },
+						{ t: '選你的情況', d: '<p>上傳過的東西都找得回來，放心。</p>', pick: [['網頁打不開', '網頁打不開，幫我重新打開。'], ['改了卻沒有變', '我看到的還是舊的，幫我看看是哪裡出問題。'], ['預覽連結打不開', '預覽連結打不開，幫我看看是還在更新，還是出問題了。'], ['越改越醜', '先停。告訴我最近有哪幾個版本，我要選一個變回去。'], ['標題有錯字', '標題有錯字，正確的是：＿＿＿＿。只重畫這一張。'], ['跟同事改到同一個地方', '先不要動。告訴我是誰改了什麼，我去問他。'], ['AI 說得不清楚', '請換個簡單的說法，再說明一次。'], ['AI 一直說英文', '請用繁體中文，並重新讀一次 AGENTS.md。'], ['電腦變很慢', '先全部停下來，把沒用到的東西關掉。']], ok: 'AI 告訴你怎麼處理。' },
+						{ t: '還是不行，找管理者', d: '<p>傳給他兩樣東西：</p><ol><li>畫面截圖</li><li>你最後跟 AI 說的話</li></ol>', ok: '有人來幫你了。' },
+					],
+				},
+				admin: {
+					name: '管理者設定',
+					icon: 'first',
+					steps: [
+						{ t: '建立私人倉庫', d: '<ol><li>用公司帳號打開 <a href="https://github.com/new" target="_blank" rel="noopener">GitHub 新增頁</a></li><li>Owner 選公司，名稱填 <b>eventSite</b></li><li>選 <b>Private</b>，其他都不要勾</li><li>按 <b>Create repository</b></li></ol>', ok: '出現一個空的倉庫頁面。' },
+						{ t: '把專案搬過去', d: '<p>把空格換成新倉庫的網址。</p>', say: '把這個專案推到公司的新倉庫：＿＿＿＿。\n舊倉庫的連結改名留著，不要刪。\n把新網址寫進 guide/site.js。先給我看要上傳什麼，我同意再傳。', ok: '重新整理倉庫頁面，看得到檔案。' },
+						{ t: '連上 Cloudflare', d: '<ol><li>打開 <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages" target="_blank" rel="noopener">Workers &amp; Pages</a>，按 <b>Create application</b></li><li>在最下面選 <b>Pages</b>，再選 <b>Import an existing Git repository</b></li><li>選 GitHub，只開放 eventSite 這一個倉庫</li><li>照下面填，按 <b>Save and Deploy</b></li></ol><ul><li>Production branch：<b>main</b></li><li>Build command：<b>python3 scripts/build_site.py</b></li><li>Build output directory：<b>dist</b></li></ul>', ok: '拿到一個 pages.dev 結尾的網址，打得開活動總覽。' },
+						{ t: '限制誰能看', d: '<p>倉庫是私人的，但網址<b>預設任何人都打得開</b>。只給公司看，要多做這步：</p><ol><li>在 Cloudflare 打開這個專案</li><li>按 <b>Settings</b> → <b>General</b> → <b>Enable access policy</b></li></ol><p>這只會鎖住預覽連結。正式網址要照<a href="https://developers.cloudflare.com/pages/platform/known-issues/#enable-access-on-your-pagesdev-domain" target="_blank" rel="noopener">官方說明</a>再設一次。</p>', ok: '用無痕視窗打開兩種網址，都要先登入。' },
+						{ t: '邀請同事', d: '<ol><li>在倉庫按 <b>Settings</b> → <b>Collaborators and teams</b></li><li>加入同事的 GitHub 帳號，權限選 <b>Write</b></li></ol>', ok: '同事收到邀請信。' },
+						{ t: '試跑一次', d: '<p>把空格換成 Cloudflare 給的網址。</p>', say: '正式網址是：＿＿＿＿。寫進 guide/site.js。\n改一個小地方，照 event-publish 走一次上傳和上線，確認預覽連結和正式網址都會更新。每次上傳前先問我。', ok: '兩個網址都會更新。把教學頁傳給同事就可以開始了。' },
 					],
 				},
 			};
@@ -947,28 +944,12 @@
 				btn.textContent = ok ? '複製好了' : '請自己複製選起來的字';
 				setTimeout(() => (btn.textContent = old), 1800);
 			}
-			// 記住使用者填過的 GitHub 帳號，只存在他自己的瀏覽器
-			let me = '';
-			try {
-				me = localStorage.getItem('guide-me') || '';
-			} catch {}
+			const fillSite = (text) => text.replaceAll('{repo}', SITE.repo || '（公司專案網址，跟管理者拿）');
 			function sayBox(text, who = '把這句話貼給 AI') {
-				const p = el('p');
-				const fill = () => (p.textContent = text.replaceAll('{me}', me || '你的帳號'));
-				fill();
+				const p = el('p', { textContent: fillSite(text) });
 				const b = el('button', { type: 'button', textContent: '複製' });
 				b.addEventListener('click', () => copy(p, b));
-				const box = el('div', { className: 'say' }, el('small', { textContent: who }), p, b);
-				if (!text.includes('{me}')) return box;
-				const i = el('input', { id: 'f-me', value: me, placeholder: '例：amy-design', autocomplete: 'off', spellcheck: false });
-				i.addEventListener('input', () => {
-					me = i.value.trim().replace(/^@/, '');
-					try {
-						localStorage.setItem('guide-me', me);
-					} catch {}
-					fill();
-				});
-				return el('div', { className: 'form' }, el('label', {}, '你的 GitHub 帳號', i), box);
+				return el('div', { className: 'say' }, el('small', { textContent: who }), p, b);
 			}
 
 			// 修改小幫手：四個空格組成一段話；填過的內容在換步驟後保留
@@ -1191,7 +1172,7 @@
 				const total = task.steps.length;
 				const i = Math.min(total, Math.max(1, Number(n) || 1));
 				const s = task.steps[i - 1];
-				$('icon').src = `img/icon-${key}.webp`;
+				$('icon').src = `img/icon-${task.icon || key}.webp`;
 				$('name').textContent = task.name;
 				$('prog').replaceChildren(...task.steps.map((_, x) => el('i', { className: x < i ? 'on' : '' })));
 				$('prog').setAttribute('aria-label', `第 ${i} 步，共 ${total} 步`);
@@ -1234,17 +1215,6 @@
 				}
 				$('menu').append(box);
 			}
-			// 首屏作品：代號、名稱、頁面、底色、亮色；light 代表背景是淺色，文字改深色
-			const WORKS = [
-				['2026Crab', '深秋賞蟹', 'v2-moon.html', '#06282f', '#f2b84b'],
-				['vip-specialist', '尊享線下特邀', 'v2-sapphire.html', '#0a1433', '#b7cbf5'],
-				['lunar-new-year-playful', '喜氣羊羊', 'v2-blossom.html', '#4d1422', '#ffbfb8', 'light'],
-				['nba_trends', 'NBA 賽事', 'v2-neon.html', '#130b2c', '#3fe3cf'],
-				['christmas-event', '聖誕樹', 'index.html', '#2b080a', '#f0b862'],
-				['rebate', '返水活動', 'v3-lagoon.html', '#033d46', '#ffd152'],
-				['easterlottery', '復活節抽獎', 'index.html', '#19120a', '#e6bb6c'],
-				['divine_shields', '神之盾', 'v3-forge.html', '#1d0a06', '#ff9a52'],
-			];
 			function showWork(id, first) {
 				const w = WORKS.find((x) => x[0] === id) || WORKS[0];
 				const [key, name, page, deep, accent, light] = w;

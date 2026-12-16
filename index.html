@@ -3,656 +3,1031 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>活動頁改版 · 設計稿總覽</title>
+		<title>活動設計稿總覽</title>
 		<style>
-			/* 活動頁改版總覽：之後每個活動新增一個 <section class="event"> 即可 */
+			/* 和教學頁同一套質感：首屏是作品，整頁底色與亮色跟著作品走
+			   新增活動：複製一個 <section class="event">，再執行 python3 scripts/shoot_overview.py 產生縮圖 */
+			:root {
+				color-scheme: light;
+				--deep: #06282f;
+				--accent: #f2b84b;
+				--hero-ink: #fff;
+				--cta: var(--accent);
+				--cta-ink: var(--deep);
+				--art: url(guide/img/works/2026Crab-bg.webp);
+				--font: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+			}
 			* {
 				box-sizing: border-box;
 				margin: 0;
 			}
+			html {
+				scroll-behavior: smooth;
+			}
 			body {
-				font-family: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
-				background: #f4f2ee;
-				color: #1d1b18;
-				line-height: 1.6;
-				padding: 48px 20px 80px;
+				font: 18px/1.7 var(--font);
+				color: #fff;
+				background: var(--deep);
+			}
+			a {
+				color: inherit;
+			}
+			:focus-visible {
+				outline: 3px solid var(--accent);
+				outline-offset: 4px;
 			}
 			.wrap {
-				width: min(1040px, 100%);
+				width: min(1240px, 100%);
 				margin-inline: auto;
+				padding-inline: 32px;
+			}
+
+			/* ---------- 首屏 ---------- */
+			.hero {
+				position: relative;
+				overflow: hidden;
+				color: var(--hero-ink);
+			}
+			.bg,
+			.bg::after {
+				position: absolute;
+				inset: 0;
+			}
+			.bg {
+				background: var(--art) center top / 100% auto no-repeat var(--deep);
+			}
+			.bg::after {
+				content: '';
+				background: linear-gradient(to top, var(--deep) 34%, transparent 78%), radial-gradient(ellipse 46% 52% at 16% 30%, rgba(255, 236, 228, 0.72), transparent);
+			}
+			.dark .bg::after {
+				background: linear-gradient(to top, var(--deep) 34%, transparent 78%), linear-gradient(90deg, color-mix(in srgb, var(--deep) 78%, transparent), transparent 58%);
+			}
+			.top {
+				position: relative;
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+				align-items: center;
+				gap: 32px;
+				min-height: 560px;
+				padding-block: 36px 24px;
+			}
+			.copy {
+				display: grid;
+				justify-items: start;
+				gap: 22px;
 			}
 			h1 {
-				font-size: 32px;
-				font-weight: 800;
+				font-size: 80px;
+				font-weight: 600;
+				line-height: 1.16;
+				letter-spacing: -0.03em;
 			}
-			.lead {
-				margin-top: 6px;
-				color: #6f6a62;
+			.copy p {
+				font-size: 22px;
+				text-wrap: balance;
 			}
+			.btn {
+				margin-top: 8px;
+				padding: 15px 32px;
+				border-radius: 4px;
+				background: var(--cta);
+				color: var(--cta-ink);
+				font-weight: 600;
+				text-decoration: none;
+				transition: translate 0.2s ease-out;
+			}
+			.btn:hover {
+				translate: 0 -2px;
+			}
+			.obj {
+				display: block;
+				width: 100%;
+				height: 500px;
+				object-fit: contain;
+				object-position: right center;
+				filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.42));
+			}
+			/* 活動索引：全部名稱一眼看完，點了就跳過去 */
+			.index {
+				position: relative;
+				padding-block: 8px 64px;
+				color: #fff;
+			}
+			.index ul {
+				columns: 4;
+				column-gap: 32px;
+				padding: 0;
+				list-style: none;
+			}
+			.index a {
+				display: block;
+				break-inside: avoid;
+				padding: 9px 0;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+				line-height: 1.5;
+				text-decoration: none;
+			}
+			.index a:hover {
+				border-color: var(--accent);
+				color: var(--accent);
+			}
+
+			/* ---------- 活動：三個版本並排，燈光取自作品本身 ---------- */
 			.event {
-				margin-top: 40px;
+				position: relative;
+				padding-block: 56px 72px;
+				overflow: hidden;
+				background: #0b0d10;
+			}
+			.glow {
+				position: absolute;
+				inset: -12% -6%;
+				width: 112%;
+				height: 124%;
+				object-fit: cover;
+				filter: blur(70px) saturate(1.25) brightness(0.42);
+			}
+			.event .wrap {
+				position: relative;
+			}
+			.event header {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) auto;
+				align-items: baseline;
+				gap: 4px 32px;
+				margin-bottom: 26px;
 			}
 			.event h2 {
-				font-size: 20px;
+				font-size: 38px;
+				font-weight: 600;
+				line-height: 1.3;
+				letter-spacing: -0.02em;
+				text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
 			}
-			.event h2 code {
-				margin-right: 8px;
-				padding: 2px 8px;
+			details {
+				display: contents;
+			}
+			summary {
+				font-size: 16px;
+				text-decoration: underline;
+				text-underline-offset: 4px;
+				cursor: pointer;
+				list-style: none;
+			}
+			summary::-webkit-details-marker {
+				display: none;
+			}
+			.note {
+				grid-column: 1 / -1;
+				max-width: 46em;
+				margin-top: 10px;
+				padding: 18px 22px;
 				border-radius: 6px;
-				background: #1d1b18;
-				color: #fff;
-				font-size: 14px;
-			}
-			.event > p {
-				color: #6f6a62;
-				font-size: 14px;
+				background: rgba(0, 0, 0, 0.55);
+				font-size: 16px;
 			}
 			.cards {
 				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-				gap: 16px;
-				margin-top: 16px;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 28px;
 			}
 			.card {
-				display: block;
-				overflow: hidden;
-				border-radius: 16px;
-				background: #fff;
-				color: inherit;
-				text-decoration: none;
-				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-				transition: transform 0.15s, box-shadow 0.15s;
-			}
-			.card:hover {
-				transform: translateY(-3px);
-				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-			}
-			.swatch {
-				height: 120px;
 				display: grid;
-				place-items: center;
-				font-size: 26px;
-				font-weight: 900;
-				letter-spacing: 0.08em;
+				align-content: start;
+				text-decoration: none;
 			}
-			.card div:last-child {
-				padding: 16px 18px 18px;
+			.card img {
+				display: block;
+				width: 100%;
+				height: auto;
+				aspect-ratio: 16 / 10;
+				margin-bottom: 18px;
+				border-radius: 6px;
+				background: rgba(255, 255, 255, 0.08);
+				box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 44px rgba(0, 0, 0, 0.55);
+				transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+			}
+			.card:hover img {
+				transform: translateY(-6px);
+			}
+			.card small {
+				font-size: 16px;
+				color: rgba(255, 255, 255, 0.82);
 			}
 			.card h3 {
-				font-size: 17px;
+				font-size: 24px;
+				font-weight: 600;
+				line-height: 1.4;
+			}
+			.card:hover h3 {
+				text-decoration: underline;
+				text-decoration-thickness: 2px;
+				text-underline-offset: 6px;
 			}
 			.card p {
 				margin-top: 4px;
-				font-size: 14px;
-				color: #6f6a62;
+				font-size: 16px;
+				line-height: 1.6;
+				text-wrap: pretty;
+				color: rgba(255, 255, 255, 0.86);
+			}
+
+			@media (max-width: 1000px) {
+				h1 {
+					font-size: 56px;
+				}
+				.top {
+					min-height: 440px;
+				}
+				.obj {
+					height: 380px;
+				}
+				.index ul {
+					columns: 2;
+				}
+				.cards {
+					gap: 18px;
+				}
+			}
+			@media (max-width: 640px) {
+				.wrap {
+					padding-inline: 16px;
+				}
+				.bg {
+					background-size: auto 62%;
+				}
+				.dark .bg::after {
+					background: linear-gradient(to top, var(--deep) 42%, transparent 82%), linear-gradient(color-mix(in srgb, var(--deep) 62%, transparent), transparent 50%);
+				}
+				.top {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 8px;
+					min-height: 0;
+					padding-block: 32px 12px;
+				}
+				.copy {
+					gap: 12px;
+				}
+				h1 {
+					font-size: 46px;
+				}
+				.copy p {
+					font-size: 18px;
+				}
+				.btn {
+					padding: 12px 22px;
+				}
+				.obj {
+					height: 290px;
+					object-position: center;
+				}
+				.index {
+					padding-bottom: 40px;
+				}
+				.index ul {
+					column-gap: 18px;
+				}
+				.index a {
+					font-size: 16px;
+				}
+				.event {
+					padding-block: 36px 40px;
+				}
+				.event header {
+					margin-bottom: 18px;
+				}
+				.event h2 {
+					grid-column: 1 / -1;
+					font-size: 28px;
+				}
+				/* 三個版本左右滑，露出下一張的邊 */
+				.cards {
+					grid-template-columns: none;
+					grid-auto-flow: column;
+					grid-auto-columns: 82%;
+					gap: 14px;
+					margin-inline: -16px;
+					padding: 8px 16px 14px;
+					overflow-x: auto;
+					scroll-snap-type: x mandatory;
+					scroll-padding-inline: 16px;
+				}
+				.card {
+					scroll-snap-align: start;
+				}
+				.card img {
+					margin-bottom: 14px;
+					box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+				}
+				.card h3 {
+					font-size: 21px;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+				*,
+				*::after {
+					transition: none !important;
+				}
 			}
 		</style>
 	</head>
 	<body>
-		<div class="wrap">
-			<h1>活動頁改版 · 設計稿總覽</h1>
-			<p class="lead">每個活動一個資料夾，內含數個靜態方案供挑選。頁面右下角可切換示意狀態。</p>
-			<p class="lead"><a href="guide/index.html">給設計師與 PM 的製作教學</a></p>
+		<header class="hero dark" id="hero">
+			<div class="bg"></div>
+			<div class="top wrap">
+				<div class="copy">
+					<h1>活動<br />設計稿總覽</h1>
+					<p id="total">點畫面就能打開。</p>
+					<a class="btn" href="guide/index.html">看製作教學</a>
+				</div>
+				<img class="obj" id="obj" alt="" />
+			</div>
+			<nav class="index wrap" aria-label="活動索引">
+				<ul id="index"></ul>
+			</nav>
+		</header>
 
-			<section class="event">
-				<h2><code>event0061</code>每日轉盤（幸運大轉盤）</h2>
-				<p>原頁：/event/event0061　·　三個版本內容與功能相同，素材皆為生成圖，含桌機與手機 RWD</p>
-				<div class="cards">
-					<a class="card" href="event0061/index.html">
-						<div class="swatch" style="background: #2a0d52 url(event0061/img/title.png) center / 80% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 紫金舞台</h3>
+		<main>
+			<section class="event" id="event0061">
+				<div class="wrap">
+					<header>
+						<h2>每日轉盤（幸運大轉盤）</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/event0061<br />三個版本內容與功能相同，素材皆為生成圖，含桌機與手機 RWD</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="event0061/index.html">
+							<img src="thumbs/event0061-1.webp" alt="每日轉盤（幸運大轉盤）版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>紫金舞台</h3>
 							<p>紫色舞台配金色，左轉盤右說明。</p>
-						</div>
-					</a>
-					<a class="card" href="event0061/v2-red.html">
-						<div class="swatch" style="background: #7a0c12 url(event0061/img/v2/title.png) center / 80% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 紅金喜慶</h3>
+						</a>
+						<a class="card" href="event0061/v2-red.html">
+							<img src="thumbs/event0061-2.webp" alt="每日轉盤（幸運大轉盤）版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>紅金喜慶</h3>
 							<p>大紅配金、燈籠祥雲，轉盤置中在上，說明區並排在下。</p>
-						</div>
-					</a>
-					<a class="card" href="event0061/v3-black.html">
-						<div class="swatch" style="background: #0d0d10 url(event0061/img/v3/title.png) center / 80% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 黑金尊爵</h3>
+						</a>
+						<a class="card" href="event0061/v3-black.html">
+							<img src="thumbs/event0061-3.webp" alt="每日轉盤（幸運大轉盤）版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>黑金尊爵</h3>
 							<p>黑金配祖母綠的精品感，說明在左、轉盤在右。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>event0067</code>每日簽到領現金券（新人禮遇）</h2>
-				<p>原頁：/event/event0067　·　三個版本內容與功能相同，素材皆為生成圖，含桌機與手機 RWD；活動條款為示意文案</p>
-				<div class="cards">
-					<a class="card" href="event0067/index.html">
-						<div class="swatch" style="background: #ffe9d2 url(event0067/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 紅金禮物派對</h3>
+			<section class="event" id="event0067">
+				<div class="wrap">
+					<header>
+						<h2>每日簽到領現金券（新人禮遇）</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/event0067<br />三個版本內容與功能相同，素材皆為生成圖，含桌機與手機 RWD；活動條款為示意文案</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="event0067/index.html">
+							<img src="thumbs/event0067-1.webp" alt="每日簽到領現金券（新人禮遇）版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>紅金禮物派對</h3>
 							<p>明亮奶油底配紅金氣球，每天拆一個禮物盒，七天置中排列。</p>
-						</div>
-					</a>
-					<a class="card" href="event0067/v2-night.html">
-						<div class="swatch" style="background: #0b1238 url(event0067/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 星夜尋寶</h3>
+						</a>
+						<a class="card" href="event0067/v2-night.html">
+							<img src="thumbs/event0067-2.webp" alt="每日簽到領現金券（新人禮遇）版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>星夜尋寶</h3>
 							<p>深藍星空的尋寶路線，每天開一個小寶箱，七天沿路徑上下錯落。</p>
-						</div>
-					</a>
-					<a class="card" href="event0067/v3-pitch.html">
-						<div class="swatch" style="background: #06281a url(event0067/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 綠茵冠軍</h3>
+						</a>
+						<a class="card" href="event0067/v3-pitch.html">
+							<img src="thumbs/event0067-3.webp" alt="每日簽到領現金券（新人禮遇）版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>綠茵冠軍</h3>
 							<p>足球場主題，每天射進一球，簽到在左、冠軍獎盃累計獎在右。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>vip-rules2022</code>VIP 規則（VIP 俱樂部）</h2>
-				<p>原頁：/event/vip-rules2022　·　原本整張圖的等級表改為可互動的等級探索器、升級試算與 HTML 對照表；活動細則為示意文案</p>
-				<div class="cards">
-					<a class="card" href="vip-rules2022/index.html">
-						<div class="swatch" style="background: #0d0907 url(vip-rules2022/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 黑金私人會所</h3>
+			<section class="event" id="vip-rules2022">
+				<div class="wrap">
+					<header>
+						<h2>VIP 規則（VIP 俱樂部）</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/vip-rules2022<br />原本整張圖的等級表改為可互動的等級探索器、升級試算與 HTML 對照表；活動細則為示意文案</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="vip-rules2022/index.html">
+							<img src="thumbs/vip-rules2022-1.webp" alt="VIP 規則（VIP 俱樂部）版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>黑金私人會所</h3>
 							<p>黑金配酒紅絲絨，大徽章在左、權益卡在右。</p>
-						</div>
-					</a>
-					<a class="card" href="vip-rules2022/v2-royal.html">
-						<div class="swatch" style="background: #1a0838 url(vip-rules2022/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 皇家紫晶宮殿</h3>
+						</a>
+						<a class="card" href="vip-rules2022/v2-royal.html">
+							<img src="thumbs/vip-rules2022-2.webp" alt="VIP 規則（VIP 俱樂部）版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>皇家紫晶宮殿</h3>
 							<p>皇家紫配水晶，大徽章置中在上、權益卡橫向展開在下。</p>
-						</div>
-					</a>
-					<a class="card" href="vip-rules2022/v3-sky.html">
-						<div class="swatch" style="background: #061433 url(vip-rules2022/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 蔚藍雲端頭等艙</h3>
+						</a>
+						<a class="card" href="vip-rules2022/v3-sky.html">
+							<img src="thumbs/vip-rules2022-3.webp" alt="VIP 規則（VIP 俱樂部）版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>蔚藍雲端頭等艙</h3>
 							<p>深藍夜空與私人飛機，權益卡在左、大徽章在右。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>18day</code>新利會員日轉盤（尊享黃金萬兩）</h2>
-				<p>原頁：/event/18day　·　轉盤盤面與獎品由程式繪製，新增會員日倒數、累計存款與抽獎次數階梯；含確認抽獎、中獎、記錄分頁流程</p>
-				<div class="cards">
-					<a class="card" href="18day/index.html">
-						<div class="swatch" style="background: #3a0508 url(18day/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 朱紅金殿</h3>
+			<section class="event" id="18day">
+				<div class="wrap">
+					<header>
+						<h2>新利會員日轉盤（尊享黃金萬兩）</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/18day<br />轉盤盤面與獎品由程式繪製，新增會員日倒數、累計存款與抽獎次數階梯；含確認抽獎、中獎、記錄分頁流程</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="18day/index.html">
+							<img src="thumbs/18day-1.webp" alt="新利會員日轉盤（尊享黃金萬兩）版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>朱紅金殿</h3>
 							<p>大紅配金的中式金殿，轉盤在左、次數階梯與獎品在右。</p>
-						</div>
-					</a>
-					<a class="card" href="18day/v2-vault.html">
-						<div class="swatch" style="background: #060b18 url(18day/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 午夜金庫</h3>
+						</a>
+						<a class="card" href="18day/v2-vault.html">
+							<img src="thumbs/18day-2.webp" alt="新利會員日轉盤（尊享黃金萬兩）版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>午夜金庫</h3>
 							<p>深藍鋼鐵金庫，轉盤置中在上、次數階梯與獎品並排在下。</p>
-						</div>
-					</a>
-					<a class="card" href="18day/v3-jade.html">
-						<div class="swatch" style="background: #04261c url(18day/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 翡翠金樓</h3>
+						</a>
+						<a class="card" href="18day/v3-jade.html">
+							<img src="thumbs/18day-3.webp" alt="新利會員日轉盤（尊享黃金萬兩）版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>翡翠金樓</h3>
 							<p>翡翠綠配金的老字號金樓，次數階梯在左、轉盤在右。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>biggift2020</code>超高返水（投注即送 1.2%）</h2>
-				<p>原頁：/event/biggift2020　·　原本整張圖的返水表改為可互動的返水試算與 HTML 對照表；活動細則為示意文案</p>
-				<div class="cards">
-					<a class="card" href="biggift2020/index.html">
-						<div class="swatch" style="background: #bfe3ff url(biggift2020/img/v1/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 蔚藍球場</h3>
+			<section class="event" id="biggift2020">
+				<div class="wrap">
+					<header>
+						<h2>超高返水（投注即送 1.2%）</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/biggift2020<br />原本整張圖的返水表改為可互動的返水試算與 HTML 對照表；活動細則為示意文案</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="biggift2020/index.html">
+							<img src="thumbs/biggift2020-1.webp" alt="超高返水（投注即送 1.2%）版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>蔚藍球場</h3>
 							<p>明亮的藍白球場配橘色，試算在左、結果卡在右。</p>
-						</div>
-					</a>
-					<a class="card" href="biggift2020/v2-neon.html">
-						<div class="swatch" style="background: #0b0620 url(biggift2020/img/v2/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 霓虹電競夜</h3>
+						</a>
+						<a class="card" href="biggift2020/v2-neon.html">
+							<img src="thumbs/biggift2020-2.webp" alt="超高返水（投注即送 1.2%）版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>霓虹電競夜</h3>
 							<p>深紫霓虹電競館，結果橫幅置頂、試算在下。</p>
-						</div>
-					</a>
-					<a class="card" href="biggift2020/v3-champion.html">
-						<div class="swatch" style="background: #3a0d08 url(biggift2020/img/v3/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 金色頒獎台</h3>
+						</a>
+						<a class="card" href="biggift2020/v3-champion.html">
+							<img src="thumbs/biggift2020-3.webp" alt="超高返水（投注即送 1.2%）版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>金色頒獎台</h3>
 							<p>紅金頒獎典禮，結果卡在左、試算在右。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>rebate</code>老虎機與捕魚返利</h2>
-				<p>原頁：/event/rebate　·　吉祥物切換遊戲、數字滾輪顯示幕試算返利與每日上限，另有返利流程圖解與對照表</p>
-				<div class="cards">
-					<a class="card" href="rebate/index.html">
-						<div class="swatch" style="background: #04103a url(rebate/img/v1/title.png) center / 80% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 深海霓虹</h3>
+			<section class="event" id="rebate">
+				<div class="wrap">
+					<header>
+						<h2>老虎機與捕魚返利</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/rebate<br />吉祥物切換遊戲、數字滾輪顯示幕試算返利與每日上限，另有返利流程圖解與對照表</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="rebate/index.html">
+							<img src="thumbs/rebate-1.webp" alt="老虎機與捕魚返利版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>深海霓虹</h3>
 							<p>深藍海底霓虹，吉祥物在左、試算在右。</p>
-						</div>
-					</a>
-					<a class="card" href="rebate/v2-casino.html">
-						<div class="swatch" style="background: #2a0508 url(rebate/img/v2/title.png) center / 80% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 賭城金紅</h3>
+						</a>
+						<a class="card" href="rebate/v2-casino.html">
+							<img src="thumbs/rebate-2.webp" alt="老虎機與捕魚返利版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>賭城金紅</h3>
 							<p>紅金燈泡招牌的賭場舞台，吉祥物並排在上、試算置中。</p>
-						</div>
-					</a>
-					<a class="card" href="rebate/v3-lagoon.html">
-						<div class="swatch" style="background: #06505c url(rebate/img/v3/title.png) center / 80% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 珊瑚晴海</h3>
+						</a>
+						<a class="card" href="rebate/v3-lagoon.html">
+							<img src="thumbs/rebate-3.webp" alt="老虎機與捕魚返利版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>珊瑚晴海</h3>
 							<p>明亮的熱帶海灣，試算在左、吉祥物在右。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>2025_fifa_cwc</code>2025 世俱杯專區</h2>
-				<p>原頁：/event/2025_fifa_cwc　·　賽程、比分與積分為示意資料；人物為虛構球員、隊徽為通用徽章；可設定我的主隊、開賽倒數、賽程篩選</p>
-				<div class="cards">
-					<a class="card" href="2025_fifa_cwc/index.html">
-						<div class="swatch" style="background: #050505 url(2025_fifa_cwc/img/v1/title.png) center / 55% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 黑金之夜</h3>
+			<section class="event" id="2025_fifa_cwc">
+				<div class="wrap">
+					<header>
+						<h2>2025 世俱杯專區</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/2025_fifa_cwc<br />賽程、比分與積分為示意資料；人物為虛構球員、隊徽為通用徽章；可設定我的主隊、開賽倒數、賽程篩選</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="2025_fifa_cwc/index.html">
+							<img src="thumbs/2025_fifa_cwc-1.webp" alt="2025 世俱杯專區版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>黑金之夜</h3>
 							<p>黑金夜城決賽氛圍，賽程雙欄卡片、積分榜在下。</p>
-						</div>
-					</a>
-					<a class="card" href="2025_fifa_cwc/v2-pitch.html">
-						<div class="swatch" style="background: #0b5a2c url(2025_fifa_cwc/img/v2/title.png) center / 55% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 綠茵晴空</h3>
+						</a>
+						<a class="card" href="2025_fifa_cwc/v2-pitch.html">
+							<img src="thumbs/2025_fifa_cwc-2.webp" alt="2025 世俱杯專區版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>綠茵晴空</h3>
 							<p>明亮的白天球場，賽程改為單欄寬列。</p>
-						</div>
-					</a>
-					<a class="card" href="2025_fifa_cwc/v3-volt.html">
-						<div class="swatch" style="background: #040a24 url(2025_fifa_cwc/img/v3/title.png) center / 55% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 藍紅電光</h3>
+						</a>
+						<a class="card" href="2025_fifa_cwc/v3-volt.html">
+							<img src="thumbs/2025_fifa_cwc-3.webp" alt="2025 世俱杯專區版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>藍紅電光</h3>
 							<p>藍紅轉播風格，積分榜固定在左、賽程在右並排。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>2026Crab</code>2026 深秋賞蟹 · 新利感恩大回饋</h2>
-				<p>原頁：/event/2026Crab　·　兩份好禮並列、紅包即領取鈕（搖晃後開啟、金額跳動）、領取倒數、參加流程圖解；示意狀態可切換未開始、未登入、可領取、已領取</p>
-				<div class="cards">
-					<a class="card" href="2026Crab/index.html">
-						<div class="swatch" style="background: #140a04 url(2026Crab/img/v1/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 楓紅暖金</h3>
+			<section class="event" id="2026Crab">
+				<div class="wrap">
+					<header>
+						<h2>2026 深秋賞蟹 · 新利感恩大回饋</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/2026Crab<br />兩份好禮並列、紅包即領取鈕（搖晃後開啟、金額跳動）、領取倒數、參加流程圖解；示意狀態可切換未開始、未登入、可領取、已領取</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="2026Crab/index.html">
+							<img src="thumbs/2026Crab-1.webp" alt="2026 深秋賞蟹 · 新利感恩大回饋版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>楓紅暖金</h3>
 							<p>深色胡桃木桌與楓葉的暖金秋宴，兩份好禮左右並列。</p>
-						</div>
-					</a>
-					<a class="card" href="2026Crab/v2-moon.html">
-						<div class="swatch" style="background: #041c24 url(2026Crab/img/v2/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 月夜青瓷</h3>
+						</a>
+						<a class="card" href="2026Crab/v2-moon.html">
+							<img src="thumbs/2026Crab-2.webp" alt="2026 深秋賞蟹 · 新利感恩大回饋版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>月夜青瓷</h3>
 							<p>滿月湖畔的青瓷色調，主視覺左右對調、好禮上下排。</p>
-						</div>
-					</a>
-					<a class="card" href="2026Crab/v3-feast.html">
-						<div class="swatch" style="background: #4a0806 url(2026Crab/img/v3/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 朱漆喜宴</h3>
+						</a>
+						<a class="card" href="2026Crab/v3-feast.html">
+							<img src="thumbs/2026Crab-3.webp" alt="2026 深秋賞蟹 · 新利感恩大回饋版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>朱漆喜宴</h3>
 							<p>朱紅金飾的喜慶宴席，禮金在左、大閘蟹在右。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>jilifreespin</code>JILI 免費旋轉</h2>
-				<p>原頁：/event/jilifreespin　·　輪盤盤面依獎項表由程式繪製，抽中後累加免費旋轉次數並寫入記錄；獎項內容為示意資料（正式版來自 API）；示意狀態可切換未登錄、可抽獎、次數用完、尚未存款</p>
-				<div class="cards">
-					<a class="card" href="jilifreespin/index.html">
-						<div class="swatch" style="background: #12041f url(jilifreespin/img/v1/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 霓虹紫金</h3>
+			<section class="event" id="jilifreespin">
+				<div class="wrap">
+					<header>
+						<h2>JILI 免費旋轉</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/jilifreespin<br />輪盤盤面依獎項表由程式繪製，抽中後累加免費旋轉次數並寫入記錄；獎項內容為示意資料（正式版來自 API）；示意狀態可切換未登錄、可抽獎、次數用完、尚未存款</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="jilifreespin/index.html">
+							<img src="thumbs/jilifreespin-1.webp" alt="JILI 免費旋轉版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>霓虹紫金</h3>
 							<p>紫色霓虹賭場夜景，輪盤在左、次數與按鈕在右。</p>
-						</div>
-					</a>
-					<a class="card" href="jilifreespin/v2-candy.html">
-						<div class="swatch" style="background: #2f8fe0 url(jilifreespin/img/v2/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 糖果樂園</h3>
+						</a>
+						<a class="card" href="jilifreespin/v2-candy.html">
+							<img src="thumbs/jilifreespin-2.webp" alt="JILI 免費旋轉版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>糖果樂園</h3>
 							<p>明亮的糖果嘉年華，主視覺左右對調、輪盤置中。</p>
-						</div>
-					</a>
-					<a class="card" href="jilifreespin/v3-jungle.html">
-						<div class="swatch" style="background: #04231a url(jilifreespin/img/v3/title.png) center / 60% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 叢林寶藏</h3>
+						</a>
+						<a class="card" href="jilifreespin/v3-jungle.html">
+							<img src="thumbs/jilifreespin-3.webp" alt="JILI 免費旋轉版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>叢林寶藏</h3>
 							<p>叢林神殿尋寶，輪盤在右、次數與按鈕在左。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>lottery01</code>進球紅包活動</h2>
-				<p>原頁：/event/lottery01　·　賽事卡片、倒數、資格與紀錄皆由程式繪製（示意資料）；「紅包雨開啟」狀態會出現搶紅包入口，可實際搶一次並寫入紀錄；原頁的官方吉祥物與會徽不沿用，主視覺為原創；操作說明的步驟為依活動內容整理的示意</p>
-				<div class="cards">
-					<a class="card" href="lottery01/index.html">
-						<div class="swatch" style="background: #04160f url(lottery01/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 綠茵金夜</h3>
+			<section class="event" id="lottery01">
+				<div class="wrap">
+					<header>
+						<h2>進球紅包活動</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/lottery01<br />賽事卡片、倒數、資格與紀錄皆由程式繪製（示意資料）；「紅包雨開啟」狀態會出現搶紅包入口，可實際搶一次並寫入紀錄；原頁的官方吉祥物與會徽不沿用，主視覺為原創；操作說明的步驟為依活動內容整理的示意</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="lottery01/index.html">
+							<img src="thumbs/lottery01-1.webp" alt="進球紅包活動版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>綠茵金夜</h3>
 							<p>夜間球場的綠與金，資格條件在左、檢查按鈕在右。</p>
-						</div>
-					</a>
-					<a class="card" href="lottery01/v2-carnival.html">
-						<div class="swatch" style="background: #2a8ee6 url(lottery01/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 熱力嘉年華</h3>
+						</a>
+						<a class="card" href="lottery01/v2-carnival.html">
+							<img src="thumbs/lottery01-2.webp" alt="進球紅包活動版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>熱力嘉年華</h3>
 							<p>晴空下的球迷嘉年華，主視覺左右對調、內容置中單欄。</p>
-						</div>
-					</a>
-					<a class="card" href="lottery01/v3-blaze.html">
-						<div class="swatch" style="background: #2a0408 url(lottery01/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 烈焰紅金</h3>
+						</a>
+						<a class="card" href="lottery01/v3-blaze.html">
+							<img src="thumbs/lottery01-3.webp" alt="進球紅包活動版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>烈焰紅金</h3>
 							<p>決賽夜的火焰紅金，資格區左右對調。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>easterlottery</code>復活節彩蛋活動</h2>
-				<p>原頁：/event/easterlottery　·　原頁只有兩張英文說明圖加條款，設計稿補上本場階段時間軸、倒數與投注進度（示意資料），並把砸彩蛋做成可實際操作；圖中英文說明已譯為簡體；示意狀態可切換即將開始、未達標、等待抽獎、可砸蛋</p>
-				<div class="cards">
-					<a class="card" href="easterlottery/index.html">
-						<div class="swatch" style="background: #0a0906 url(easterlottery/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 黑金盛典</h3>
+			<section class="event" id="easterlottery">
+				<div class="wrap">
+					<header>
+						<h2>復活節彩蛋活動</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/easterlottery<br />原頁只有兩張英文說明圖加條款，設計稿補上本場階段時間軸、倒數與投注進度（示意資料），並把砸彩蛋做成可實際操作；圖中英文說明已譯為簡體；示意狀態可切換即將開始、未達標、等待抽獎、可砸蛋</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="easterlottery/index.html">
+							<img src="thumbs/easterlottery-1.webp" alt="復活節彩蛋活動版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>黑金盛典</h3>
 							<p>延續原頁的黑金調性，金銀銅三色金屬蛋。</p>
-						</div>
-					</a>
-					<a class="card" href="easterlottery/v2-garden.html">
-						<div class="swatch" style="background: #3f9c4c url(easterlottery/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 春日花園</h3>
+						</a>
+						<a class="card" href="easterlottery/v2-garden.html">
+							<img src="thumbs/easterlottery-2.webp" alt="復活節彩蛋活動版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>春日花園</h3>
 							<p>粉彩春日草地，主視覺左右對調、時間軸拉寬置中。</p>
-						</div>
-					</a>
-					<a class="card" href="easterlottery/v3-starry.html">
-						<div class="swatch" style="background: #0e0a2e url(easterlottery/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 幻彩星夜</h3>
+						</a>
+						<a class="card" href="easterlottery/v3-starry.html">
+							<img src="thumbs/easterlottery-3.webp" alt="復活節彩蛋活動版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>幻彩星夜</h3>
 							<p>極光星夜與水晶彩蛋，槌子與彩蛋左右對調。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>christmas-event</code>18 聖誕樹</h2>
-				<p>原頁：/event/christmas-event　·　18 款裝飾物的名稱與彩金沿用原頁，已收藏的會掛到主視覺的聖誕樹上；收藏冊可篩選、點開預覽；示意列的「尋獲今日禮物」可實際收到一款裝飾物，集齊後可兌換終極彩金；活動規則為後台內容，已由繁體轉為簡體</p>
-				<div class="cards">
-					<a class="card" href="christmas-event/index.html">
-						<div class="swatch" style="background: #1c0508 url(christmas-event/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 壁爐紅金</h3>
+			<section class="event" id="christmas-event">
+				<div class="wrap">
+					<header>
+						<h2>18 聖誕樹</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/christmas-event<br />18 款裝飾物的名稱與彩金沿用原頁，已收藏的會掛到主視覺的聖誕樹上；收藏冊可篩選、點開預覽；示意列的「尋獲今日禮物」可實際收到一款裝飾物，集齊後可兌換終極彩金；活動規則為後台內容，已由繁體轉為簡體</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="christmas-event/index.html">
+							<img src="thumbs/christmas-event-1.webp" alt="18 聖誕樹版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>壁爐紅金</h3>
 							<p>壁爐旁的經典紅綠金，聖誕樹在右。</p>
-						</div>
-					</a>
-					<a class="card" href="christmas-event/v2-frost.html">
-						<div class="swatch" style="background: #081a3a url(christmas-event/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 冰雪銀藍</h3>
+						</a>
+						<a class="card" href="christmas-event/v2-frost.html">
+							<img src="thumbs/christmas-event-2.webp" alt="18 聖誕樹版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>冰雪銀藍</h3>
 							<p>雪夜森林的冰藍與銀白，聖誕樹在左、規則單欄。</p>
-						</div>
-					</a>
-					<a class="card" href="christmas-event/v3-candy.html">
-						<div class="swatch" style="background: #2f8f7c url(christmas-event/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 糖果工坊</h3>
+						</a>
+						<a class="card" href="christmas-event/v3-candy.html">
+							<img src="thumbs/christmas-event-3.webp" alt="18 聖誕樹版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>糖果工坊</h3>
 							<p>薑餅糖果村的粉紅與薄荷綠，終極獎勵區左右對調。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>lunar-new-year-playful</code>18 新利喜氣羊羊</h2>
-				<p>原頁：/event/lunar-new-year-playful　·　18 款紅包的名稱與彩金沿用原頁；收藏冊可篩選、點開預覽；示意列的「尋獲今日紅包」可實際收到一款紅包，集齊後可兌換終極彩金；活動規則為後台內容，已由繁體轉為簡體</p>
-				<div class="cards">
-					<a class="card" href="lunar-new-year-playful/index.html">
-						<div class="swatch" style="background: #fbeedb url(lunar-new-year-playful/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 朱紅鎏金</h3>
+			<section class="event" id="lunar-new-year-playful">
+				<div class="wrap">
+					<header>
+						<h2>18 新利喜氣羊羊</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/lunar-new-year-playful<br />18 款紅包的名稱與彩金沿用原頁；收藏冊可篩選、點開預覽；示意列的「尋獲今日紅包」可實際收到一款紅包，集齊後可兌換終極彩金；活動規則為後台內容，已由繁體轉為簡體</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="lunar-new-year-playful/index.html">
+							<img src="thumbs/lunar-new-year-playful-1.webp" alt="18 新利喜氣羊羊版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>朱紅鎏金</h3>
 							<p>年節老街的朱紅與金，小羊在右。</p>
-						</div>
-					</a>
-					<a class="card" href="lunar-new-year-playful/v2-blossom.html">
-						<div class="swatch" style="background: #fbe6e2 url(lunar-new-year-playful/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 桃花春曉</h3>
+						</a>
+						<a class="card" href="lunar-new-year-playful/v2-blossom.html">
+							<img src="thumbs/lunar-new-year-playful-2.webp" alt="18 新利喜氣羊羊版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>桃花春曉</h3>
 							<p>桃花春晨的粉白淺色調，小羊在左、規則單欄。</p>
-						</div>
-					</a>
-					<a class="card" href="lunar-new-year-playful/v3-lantern.html">
-						<div class="swatch" style="background: #0c0c2c url(lunar-new-year-playful/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 燈會夜色</h3>
+						</a>
+						<a class="card" href="lunar-new-year-playful/v3-lantern.html">
+							<img src="thumbs/lunar-new-year-playful-3.webp" alt="18 新利喜氣羊羊版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>燈會夜色</h3>
 							<p>元宵燈會的靛藍夜色與燈火金，終極獎勵區左右對調。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>divine_shields</code>18 神之盾現世</h2>
-				<p>原頁：/event/divine_shields　·　測試站後台尚未設定盾牌資料，18 面盾的名稱與彩金為示意；版面依原頁順序：任務進度、收藏冊、召喚終極寶藏、活動規則；示意列的「尋獲今日盾牌」可實際收到一面盾，集滿後可召喚</p>
-				<div class="cards">
-					<a class="card" href="divine_shields/index.html">
-						<div class="swatch" style="background: #0a0806 url(divine_shields/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 暗金聖殿</h3>
+			<section class="event" id="divine_shields">
+				<div class="wrap">
+					<header>
+						<h2>18 神之盾現世</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/divine_shields<br />測試站後台尚未設定盾牌資料，18 面盾的名稱與彩金為示意；版面依原頁順序：任務進度、收藏冊、召喚終極寶藏、活動規則；示意列的「尋獲今日盾牌」可實際收到一面盾，集滿後可召喚</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="divine_shields/index.html">
+							<img src="thumbs/divine_shields-1.webp" alt="18 神之盾現世版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>暗金聖殿</h3>
 							<p>黑金聖殿的莊嚴感，神盾在右。</p>
-						</div>
-					</a>
-					<a class="card" href="divine_shields/v2-frost.html">
-						<div class="swatch" style="background: #07142c url(divine_shields/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 冰霜符文</h3>
+						</a>
+						<a class="card" href="divine_shields/v2-frost.html">
+							<img src="thumbs/divine_shields-2.webp" alt="18 神之盾現世版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>冰霜符文</h3>
 							<p>北境冰川的鋼銀與冰藍，神盾在左、規則單欄。</p>
-						</div>
-					</a>
-					<a class="card" href="divine_shields/v3-forge.html">
-						<div class="swatch" style="background: #120806 url(divine_shields/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 熔火神鑄</h3>
+						</a>
+						<a class="card" href="divine_shields/v3-forge.html">
+							<img src="thumbs/divine_shields-3.webp" alt="18 神之盾現世版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>熔火神鑄</h3>
 							<p>火山鍛爐的熔岩橘與炭黑，任務與終極寶藏區左右對調。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>event_sign_in</code>簽到月曆</h2>
-				<p>原頁：/event/event_sign_in/:codeId　·　原頁需登入且測試站找不到上架中的簽到活動，內容依正式專案原始碼製作；每日獎金、累計獎勵與規則文字為示意（正式版由後台提供）；點月曆上的今日或「立即簽到」可實際簽到，連續天數達標後可領累計獎勵</p>
-				<div class="cards">
-					<a class="card" href="event_sign_in/index.html">
-						<div class="swatch" style="background: #070d24 url(event_sign_in/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 星河金庫</h3>
+			<section class="event" id="event_sign_in">
+				<div class="wrap">
+					<header>
+						<h2>簽到月曆</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/event_sign_in/:codeId<br />原頁需登入且測試站找不到上架中的簽到活動，內容依正式專案原始碼製作；每日獎金、累計獎勵與規則文字為示意（正式版由後台提供）；點月曆上的今日或「立即簽到」可實際簽到，連續天數達標後可領累計獎勵</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="event_sign_in/index.html">
+							<img src="thumbs/event_sign_in-1.webp" alt="簽到月曆版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>星河金庫</h3>
 							<p>深藍星空配金色，月曆在左、累計獎勵與規則在右。</p>
-						</div>
-					</a>
-					<a class="card" href="event_sign_in/v2-island.html">
-						<div class="swatch" style="background: #bfeaf2 url(event_sign_in/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 晴空海島</h3>
+						</a>
+						<a class="card" href="event_sign_in/v2-island.html">
+							<img src="thumbs/event_sign_in-2.webp" alt="簽到月曆版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>晴空海島</h3>
 							<p>明亮的晴空與海島，淺色調；月曆橫跨整排，下方兩欄。</p>
-						</div>
-					</a>
-					<a class="card" href="event_sign_in/v3-neon.html">
-						<div class="swatch" style="background: #12052a url(event_sign_in/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 霓虹街機</h3>
+						</a>
+						<a class="card" href="event_sign_in/v3-neon.html">
+							<img src="thumbs/event_sign_in-3.webp" alt="簽到月曆版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>霓虹街機</h3>
 							<p>紫粉霓虹的街機風，月曆與右側區塊左右對調。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>2026_fifa_cwc</code>2026 世界盃</h2>
-				<p>原頁：/event/2026_fifa_cwc　·　測試站目前只有空的積分榜，內容依正式專案原始碼製作；賽程、比分、積分、推單與競猜皆為示意資料（正式版由 API 提供）；隊徽為生成的通用徽章，不含真實球員、國旗與官方獎盃；可實際操作競猜、切換日期與篩選、切換小組積分榜；右下角可切換賽況與競猜結果</p>
-				<div class="cards">
-					<a class="card" href="2026_fifa_cwc/index.html">
-						<div class="swatch" style="background: #11181f url(2026_fifa_cwc/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 暗夜橙焰</h3>
+			<section class="event" id="2026_fifa_cwc">
+				<div class="wrap">
+					<header>
+						<h2>2026 世界盃</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/2026_fifa_cwc<br />測試站目前只有空的積分榜，內容依正式專案原始碼製作；賽程、比分、積分、推單與競猜皆為示意資料（正式版由 API 提供）；隊徽為生成的通用徽章，不含真實球員、國旗與官方獎盃；可實際操作競猜、切換日期與篩選、切換小組積分榜；右下角可切換賽況與競猜結果</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="2026_fifa_cwc/index.html">
+							<img src="thumbs/2026_fifa_cwc-1.webp" alt="2026 世界盃版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>暗夜橙焰</h3>
 							<p>炭黑配橙色，標題在左、獎盃在右，賽事卡兩欄。</p>
-						</div>
-					</a>
-					<a class="card" href="2026_fifa_cwc/v2-glory.html">
-						<div class="swatch" style="background: #2a0508 url(2026_fifa_cwc/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 烈紅榮耀</h3>
+						</a>
+						<a class="card" href="2026_fifa_cwc/v2-glory.html">
+							<img src="thumbs/2026_fifa_cwc-2.webp" alt="2026 世界盃版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>烈紅榮耀</h3>
 							<p>深紅配金的慶典風，獎盃在左；內容置中單欄、推單四欄。</p>
-						</div>
-					</a>
-					<a class="card" href="2026_fifa_cwc/v3-aurora.html">
-						<div class="swatch" style="background: #0c0630 url(2026_fifa_cwc/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 極光紫電</h3>
+						</a>
+						<a class="card" href="2026_fifa_cwc/v3-aurora.html">
+							<img src="thumbs/2026_fifa_cwc-3.webp" alt="2026 世界盃版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>極光紫電</h3>
 							<p>紫靛配青與洋紅的電競風，競猜與路子左右並排。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>five_trends</code>五大聯賽</h2>
-				<p>原頁：/event/five_trends　·　內容依正式專案原始碼製作；賽事、比分、分析文章與活動橫幅皆為示意資料（正式版由 API 提供）；隊徽為生成的通用徽章；首屏以哈蘭德與姆巴佩的實拍照片為參考，呈現 AI 編輯的衝刺與慶祝動作；原頁的積分榜區塊目前是關閉的，設計稿未做；可切換五個聯賽、點賽事卡切換分析文章、展開更多賽事，活動橫幅自動輪播</p>
-				<div class="cards">
-					<a class="card" href="five_trends/index.html">
-						<div class="swatch" style="background: #04160d url(five_trends/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 綠茵金杯</h3>
+			<section class="event" id="five_trends">
+				<div class="wrap">
+					<header>
+						<h2>五大聯賽</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/five_trends<br />內容依正式專案原始碼製作；賽事、比分、分析文章與活動橫幅皆為示意資料（正式版由 API 提供）；隊徽為生成的通用徽章；首屏以哈蘭德與姆巴佩的實拍照片為參考，呈現 AI 編輯的衝刺與慶祝動作；原頁的積分榜區塊目前是關閉的，設計稿未做；可切換五個聯賽、點賽事卡切換分析文章、展開更多賽事，活動橫幅自動輪播</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="five_trends/index.html">
+							<img src="thumbs/five_trends-1.webp" alt="五大聯賽版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>綠茵金杯</h3>
 							<p>墨綠球場配金色，標題在左、主視覺在右，賽事卡兩欄。</p>
-						</div>
-					</a>
-					<a class="card" href="five_trends/v2-ice.html">
-						<div class="swatch" style="background: #040d22 url(five_trends/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 冰藍鋼鐵</h3>
+						</a>
+						<a class="card" href="five_trends/v2-ice.html">
+							<img src="thumbs/five_trends-2.webp" alt="五大聯賽版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>冰藍鋼鐵</h3>
 							<p>深藍配冰藍與銀的數據轉播風，主視覺在左、內容置中。</p>
-						</div>
-					</a>
-					<a class="card" href="five_trends/v3-poster.html">
-						<div class="swatch" style="background: #f4ecd8 url(five_trends/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 畫報紅白</h3>
+						</a>
+						<a class="card" href="five_trends/v3-poster.html">
+							<img src="thumbs/five_trends-3.webp" alt="五大聯賽版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>畫報紅白</h3>
 							<p>米白底的復古體育畫報，淺色調；賽程與活動左右並排。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>nba_trends</code>NBA 風雲</h2>
-				<p>原頁：/event/nba_trends　·　內容依正式專案原始碼製作；賽事、比分、分析文章與活動橫幅皆為示意資料（正式版由 API 提供）；標題為純文字設計、隊徽為生成的通用徽章，不含聯盟標誌與真實隊徽；首屏使用 Curry 上籃、LeBron 跟防的同一回合實拍照片；首屏補上賽季標示與焦點賽事倒數；可點賽事卡切換分析文章、展開更多賽事，活動橫幅自動輪播</p>
-				<div class="cards">
-					<a class="card" href="nba_trends/index.html">
-						<div class="swatch" style="background: #170d06 url(nba_trends/img/v1/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 硬木球場</h3>
+			<section class="event" id="nba_trends">
+				<div class="wrap">
+					<header>
+						<h2>NBA 風雲</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/nba_trends<br />內容依正式專案原始碼製作；賽事、比分、分析文章與活動橫幅皆為示意資料（正式版由 API 提供）；標題為純文字設計、隊徽為生成的通用徽章，不含聯盟標誌與真實隊徽；首屏使用 Curry 上籃、LeBron 跟防的同一回合實拍照片；首屏補上賽季標示與焦點賽事倒數；可點賽事卡切換分析文章、展開更多賽事，活動橫幅自動輪播</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="nba_trends/index.html">
+							<img src="thumbs/nba_trends-1.webp" alt="NBA 風雲版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>硬木球場</h3>
 							<p>深木色室內球場配籃球橘，標題在左、主視覺在右。</p>
-						</div>
-					</a>
-					<a class="card" href="nba_trends/v2-neon.html">
-						<div class="swatch" style="background: #0a0620 url(nba_trends/img/v2/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 霓虹街球</h3>
+						</a>
+						<a class="card" href="nba_trends/v2-neon.html">
+							<img src="thumbs/nba_trends-2.webp" alt="NBA 風雲版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>霓虹街球</h3>
 							<p>夜間街頭球場，洋紅與青綠霓虹；主視覺在左、內容置中。</p>
-						</div>
-					</a>
-					<a class="card" href="nba_trends/v3-sky.html">
-						<div class="swatch" style="background: #e6f2fc url(nba_trends/img/v3/title.png) center / 70% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 晴空藍白</h3>
+						</a>
+						<a class="card" href="nba_trends/v3-sky.html">
+							<img src="thumbs/nba_trends-3.webp" alt="NBA 風雲版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>晴空藍白</h3>
 							<p>晴天戶外球場的藍白淺色調，賽程與活動左右並排。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>vip-specialist</code>VIP 尊享線下特邀</h2>
-				<p>原頁：/event/vip-specialist　·　原頁是整張圖片加兩個按鈕（複製客服帳號、下載 YeeChat），文案與帳號沿用原頁；原頁的真人模特兒照片不沿用，主視覺改為皇冠、香檳與會員卡；另把「下載 → 聯繫客服 → 領取彩金」整理成三步驟圖解；本頁沒有登入或活動狀態，下載按鈕在設計稿只顯示提示、不會真的跳轉</p>
-				<div class="cards">
-					<a class="card" href="vip-specialist/index.html">
-						<div class="swatch" style="background: #0c0704 url(vip-specialist/img/v1/title.png) center / 78% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 黑金酒會</h3>
+			<section class="event" id="vip-specialist">
+				<div class="wrap">
+					<header>
+						<h2>VIP 尊享線下特邀</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/vip-specialist<br />原頁是整張圖片加兩個按鈕（複製客服帳號、下載 YeeChat），文案與帳號沿用原頁；原頁的真人模特兒照片不沿用，主視覺改為皇冠、香檳與會員卡；另把「下載 → 聯繫客服 → 領取彩金」整理成三步驟圖解；本頁沒有登入或活動狀態，下載按鈕在設計稿只顯示提示、不會真的跳轉</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="vip-specialist/index.html">
+							<img src="thumbs/vip-specialist-1.webp" alt="VIP 尊享線下特邀版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>黑金酒會</h3>
 							<p>黑金會所夜宴氛圍，標題在左、主視覺在右，內容單欄。</p>
-						</div>
-					</a>
-					<a class="card" href="vip-specialist/v2-sapphire.html">
-						<div class="swatch" style="background: #040a22 url(vip-specialist/img/v2/title.png) center / 78% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 午夜藍鑽</h3>
+						</a>
+						<a class="card" href="vip-specialist/v2-sapphire.html">
+							<img src="thumbs/vip-specialist-2.webp" alt="VIP 尊享線下特邀版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>午夜藍鑽</h3>
 							<p>午夜藍絲絨配鉑金與鑽石，主視覺在左、內容收窄置中。</p>
-						</div>
-					</a>
-					<a class="card" href="vip-specialist/v3-rose.html">
-						<div class="swatch" style="background: #f7efe4 url(vip-specialist/img/v3/title.png) center / 78% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 香檳玫瑰</h3>
+						</a>
+						<a class="card" href="vip-specialist/v3-rose.html">
+							<img src="thumbs/vip-specialist-3.webp" alt="VIP 尊享線下特邀版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>香檳玫瑰</h3>
 							<p>象牙白與玫瑰金的淺色調，流程直排在左、客服卡在右。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
 
-			<section class="event">
-				<h2><code>vip-yeechat-invite</code>VIP Letstalk 專屬線下活動</h2>
-				<p>原頁：/event/vip-yeechat-invite　·　原頁是整張圖片加四個按鈕（複製領取 ID、官網／App Store／Google Play 下載），文案、ID 與表格數字沿用原頁；兩張獎勵表原本畫死在圖裡，改由資料繪製；原頁的真人照片、Letstalk 標誌與商店商標不沿用；右下角可切換示意等級，一重禮表格會標出對應列；下載按鈕在設計稿只顯示提示、不會真的跳轉</p>
-				<div class="cards">
-					<a class="card" href="vip-yeechat-invite/index.html">
-						<div class="swatch" style="background: #ffe9c2 url(vip-yeechat-invite/img/v1/title.png) center / 78% auto no-repeat"></div>
-						<div>
-							<h3>版本 1 · 金橙禮遇</h3>
+			<section class="event" id="vip-yeechat-invite">
+				<div class="wrap">
+					<header>
+						<h2>VIP Letstalk 專屬線下活動</h2>
+						<details>
+							<summary>設計說明</summary>
+							<p class="note">原頁：/event/vip-yeechat-invite<br />原頁是整張圖片加四個按鈕（複製領取 ID、官網／App Store／Google Play 下載），文案、ID 與表格數字沿用原頁；兩張獎勵表原本畫死在圖裡，改由資料繪製；原頁的真人照片、Letstalk 標誌與商店商標不沿用；右下角可切換示意等級，一重禮表格會標出對應列；下載按鈕在設計稿只顯示提示、不會真的跳轉</p>
+						</details>
+					</header>
+					<div class="cards">
+						<a class="card" href="vip-yeechat-invite/index.html">
+							<img src="thumbs/vip-yeechat-invite-1.webp" alt="VIP Letstalk 專屬線下活動版本 1的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 1</small>
+							<h3>金橙禮遇</h3>
 							<p>暖橙金色淺色調，流程與領取各佔一列，兩重禮左右並排。</p>
-						</div>
-					</a>
-					<a class="card" href="vip-yeechat-invite/v2-night.html">
-						<div class="swatch" style="background: #05103a url(vip-yeechat-invite/img/v2/title.png) center / 78% auto no-repeat"></div>
-						<div>
-							<h3>版本 2 · 深藍星訊</h3>
+						</a>
+						<a class="card" href="vip-yeechat-invite/v2-night.html">
+							<img src="thumbs/vip-yeechat-invite-2.webp" alt="VIP Letstalk 專屬線下活動版本 2的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 2</small>
+							<h3>深藍星訊</h3>
 							<p>深藍配青色光暈的夜間科技感，主視覺在左、內容單欄置中。</p>
-						</div>
-					</a>
-					<a class="card" href="vip-yeechat-invite/v3-mint.html">
-						<div class="swatch" style="background: #e4f7ef url(vip-yeechat-invite/img/v3/title.png) center / 78% auto no-repeat"></div>
-						<div>
-							<h3>版本 3 · 薄荷清風</h3>
+						</a>
+						<a class="card" href="vip-yeechat-invite/v3-mint.html">
+							<img src="thumbs/vip-yeechat-invite-3.webp" alt="VIP Letstalk 專屬線下活動版本 3的首屏" width="960" height="600" loading="lazy" />
+							<small>版本 3</small>
+							<h3>薄荷清風</h3>
 							<p>薄荷綠與白的清爽淺色調，左欄流程與領取、右欄兩重禮。</p>
-						</div>
-					</a>
+						</a>
+					</div>
 				</div>
 			</section>
-		</div>
+		</main>
+
+		<script src="guide/works.js"></script>
+		<script>
+			// 首屏沿用教學頁選過的作品；沒選過就用第一個
+			let saved = '';
+			try {
+				saved = localStorage.getItem('guide-work') || '';
+			} catch {}
+			const [key, , , deep, accent, light] = WORKS.find((w) => w[0] === saved) || WORKS[0];
+			const root = document.documentElement.style;
+			root.setProperty('--deep', deep);
+			root.setProperty('--accent', accent);
+			root.setProperty('--art', `url(guide/img/works/${key}-bg.webp)`);
+			root.setProperty('--hero-ink', light ? deep : '#fff');
+			root.setProperty('--cta', light ? deep : accent);
+			root.setProperty('--cta-ink', light ? '#fff' : deep);
+			document.getElementById('hero').classList.toggle('dark', !light);
+			document.getElementById('obj').src = `guide/img/works/${key}-hero.webp`;
+
+			// 索引、數量與區塊燈光都由下面的活動區塊產生，新增活動時不用另外改
+			const events = [...document.querySelectorAll('.event')];
+			document.getElementById('total').textContent = `${events.length} 個活動、${document.querySelectorAll('.card').length} 個版本，點畫面就能打開。`;
+			for (const e of events) {
+				const a = document.createElement('a');
+				a.href = `#${e.id}`;
+				a.textContent = e.querySelector('h2').textContent;
+				const li = document.createElement('li');
+				li.append(a);
+				document.getElementById('index').append(li);
+				const glow = new Image();
+				glow.loading = 'lazy';
+				glow.className = 'glow';
+				glow.alt = '';
+				glow.src = e.querySelector('.card img').getAttribute('src');
+				e.prepend(glow);
+			}
+		</script>
 	</body>
 </html>
