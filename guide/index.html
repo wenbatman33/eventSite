@@ -5,552 +5,1294 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>活動頁製作教學</title>
 		<style>
-			/* 版面：左側目錄固定、右側單欄內文；紅色代表「你」、藍色代表「AI」 */
+			/* 首屏直接用做過的活動當主角；選哪個作品，整頁的底色、亮色與材質就跟著換 */
 			:root {
 				color-scheme: light;
-				--bg: #eef1f4;
-				--paper: #ffffff;
-				--ink: #16212c;
-				--soft: #566473;
-				--line: #d3dae1;
-				--you: #c8321f;
-				--you-bg: #fdeeea;
-				--ai: #1c5aa8;
-				--ai-bg: #e8f0fa;
+				--deep: #06282f;
+				--accent: #f2b84b;
+				--hero-ink: #fff;
+				--cta: var(--accent);
+				--cta-ink: var(--deep);
+				--art: url(img/works/2026Crab-bg.webp);
+				--paper: #fff;
+				--ink: #15191d;
+				--soft: #545c64;
+				--line: #c9ced3;
+				--tint: #eef0f2;
 				--font: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
 			}
 			* {
 				box-sizing: border-box;
 				margin: 0;
 			}
-			html {
-				scroll-behavior: smooth;
-				scroll-padding-top: 24px;
+			[hidden] {
+				display: none !important;
 			}
 			body {
-				font: 16px/1.75 var(--font);
+				min-height: 100vh;
+				font: 18px/1.7 var(--font);
 				color: var(--ink);
-				background: var(--bg);
+				background: var(--deep);
+				transition: background-color 0.5s;
 			}
 			a {
-				color: var(--ai);
+				color: inherit;
+				font-weight: 600;
+				text-underline-offset: 4px;
+			}
+			button {
+				font: 600 18px/1.5 var(--font);
+				color: inherit;
+				cursor: pointer;
 			}
 			:focus-visible {
-				outline: 3px solid var(--ai);
-				outline-offset: 2px;
+				outline: 3px solid var(--accent);
+				outline-offset: 3px;
 			}
-			.page {
+			.wrap {
+				width: min(1240px, 100%);
+				margin-inline: auto;
+				padding-inline: 32px;
+			}
+
+			/* ---------- 首屏：背景、主角、文字分層 ---------- */
+			.hero {
+				position: relative;
 				display: grid;
-				grid-template-columns: 200px minmax(0, 780px);
-				justify-content: center;
-				gap: 56px;
-				padding: 48px 24px 96px;
+				grid-template-rows: minmax(0, 1fr) auto;
+				height: min(900px, 100svh);
+				min-height: 680px;
+				overflow: hidden;
+				color: var(--hero-ink);
 			}
-			.toc {
-				position: sticky;
-				top: 32px;
-				align-self: start;
+			.bg,
+			.bg::after {
+				position: absolute;
+				inset: 0;
+			}
+			.bg {
+				inset: -14px;
+				background: var(--art) center top / cover;
+				transform: translate(calc(var(--mx, 0) * -8px), calc(var(--my, 0) * -5px));
+			}
+			.bg::after {
+				content: '';
+				background: linear-gradient(to top, var(--deep) 4%, transparent 46%);
+			}
+			.hero:not(.dark) .bg::after {
+				background: linear-gradient(to top, var(--deep) 4%, transparent 40%), radial-gradient(ellipse 46% 52% at 16% 42%, rgba(255, 236, 228, 0.72), transparent);
+			}
+			.dark .bg::after {
+				background: linear-gradient(to top, var(--deep) 4%, transparent 46%), linear-gradient(90deg, color-mix(in srgb, var(--deep) 78%, transparent), transparent 58%);
+			}
+			.obj {
+				position: absolute;
+				right: max(24px, calc(50vw - 610px));
+				bottom: 168px;
+				width: min(52vw, 700px);
+				height: calc(100% - 220px);
+				object-fit: contain;
+				object-position: right bottom;
+				filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.42));
+				transform: translate(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 7px));
+			}
+			.swap {
+				animation: swap 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+			}
+			@keyframes swap {
+				from {
+					opacity: 0;
+					scale: 0.95;
+				}
+			}
+			.copy {
+				position: relative;
+				align-self: center;
 				display: grid;
-				gap: 2px;
-				font-size: 15px;
-			}
-			.toc a {
-				padding: 5px 12px;
-				border-left: 3px solid var(--line);
-				color: var(--soft);
-				text-decoration: none;
-			}
-			.toc a:hover {
-				border-color: var(--ai);
-				color: var(--ink);
-			}
-			main {
-				display: grid;
-				gap: 64px;
-				min-width: 0;
-			}
-			section {
-				display: grid;
-				gap: 18px;
-				min-width: 0;
+				justify-items: start;
+				gap: 22px;
 			}
 			h1 {
-				font-size: 38px;
-				line-height: 1.3;
-				font-weight: 800;
-				text-wrap: balance;
+				font-size: 80px;
+				font-weight: 600;
+				line-height: 1.16;
+				letter-spacing: -0.03em;
 			}
-			h2 {
-				padding-top: 14px;
-				border-top: 3px solid var(--ink);
-				font-size: 26px;
+			.copy p {
+				font-size: 22px;
+			}
+			.acts {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+				margin-top: 8px;
+			}
+			.acts button {
+				padding: 15px 32px;
+				border: 2px solid currentColor;
+				border-radius: 4px;
+				background: none;
+			}
+			.acts button:first-child {
+				border-color: var(--cta);
+				background: var(--cta);
+				color: var(--cta-ink);
+			}
+			.acts button:hover {
+				translate: 0 -2px;
+			}
+			/* 作品列 */
+			.works {
+				position: relative;
+				display: grid;
+				gap: 12px;
+				padding-bottom: 28px;
+				color: #fff;
+			}
+			.works p {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 2px 24px;
+				font-size: 16px;
+			}
+			.strip {
+				display: grid;
+				grid-template-columns: repeat(8, minmax(0, 1fr));
+				gap: 10px;
+			}
+			.strip button {
+				padding: 0;
+				border: 0;
+				border-radius: 5px;
+				background: none;
+				box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+				transition: translate 0.2s ease-out;
+			}
+			.strip button:hover {
+				translate: 0 -4px;
+			}
+			.strip img {
+				display: block;
+				width: 100%;
+				height: auto;
+				border-radius: 5px;
+			}
+			.strip [aria-pressed='true'] {
+				outline: 3px solid var(--accent);
+				outline-offset: 3px;
+			}
+
+			/* ---------- 任務：擺在展示架上的實物 ---------- */
+			.menu {
+				display: grid;
+				gap: 64px;
+				padding-block: 72px 80px;
+				color: #fff;
+			}
+			.menu section {
+				display: grid;
+				grid-template-columns: 170px repeat(3, minmax(0, 1fr));
+				gap: 0 0;
+			}
+			.menu h2 {
+				align-self: end;
+				padding-bottom: 86px;
+				font-size: 40px;
+				font-weight: 600;
+				line-height: 1.2;
+				color: var(--accent);
+			}
+			.menu button {
+				display: grid;
+				grid-template-rows: 232px auto;
+				justify-items: center;
+				padding: 0 0 4px;
+				border: 0;
+				background: none;
+				text-align: center;
+			}
+			/* 物件後方一盞燈，腳下是黃銅層板 */
+			.menu button > i {
+				position: relative;
+				display: grid;
+				place-items: end center;
+				width: 100%;
+				padding-bottom: 11px;
+				background: radial-gradient(ellipse 50% 86% at 50% 92%, color-mix(in srgb, var(--accent) 52%, transparent), color-mix(in srgb, var(--accent) 16%, transparent) 55%, transparent 100%);
+			}
+			.menu button > i::after {
+				content: '';
+				position: absolute;
+				inset: auto 0 0;
+				height: 12px;
+				background: linear-gradient(#fff0c4 0 1px, #d8ac5f 2px, #b98a42 60%, #6d4a1b 92%, #3a2509);
+				box-shadow: 0 18px 22px -4px rgba(0, 0, 0, 0.6);
+			}
+			.menu img {
+				width: auto;
+				height: 204px;
+				filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.55));
+				transform-origin: 50% 100%;
+				transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+			}
+			.menu button:hover img {
+				transform: scale(1.07);
+			}
+			.menu button > span {
+				padding: 20px 16px 0;
+			}
+			.menu b {
+				display: block;
+				font-size: 23px;
+				font-weight: 600;
 				line-height: 1.4;
-				font-weight: 800;
 			}
-			h3 {
-				margin-top: 10px;
-				font-size: 18px;
+			.menu button:hover b {
+				color: var(--accent);
 			}
-			.lead {
-				font-size: 18px;
-				color: var(--soft);
+			.menu small {
+				display: block;
+				font-size: 16px;
+				font-weight: 400;
+				line-height: 1.55;
+				color: rgba(255, 255, 255, 0.8);
 			}
-			ul,
-			ol {
+			.keep {
+				background: var(--paper);
+			}
+			.keep > div {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+				gap: 12px 32px;
+				padding-block: 56px 64px;
+			}
+			.keep h2 {
+				font-size: 30px;
+				font-weight: 600;
+			}
+			.keep ul {
+				display: grid;
+				gap: 10px;
+				padding-left: 1.2em;
+			}
+
+			/* ---------- 步驟頁：作品當桌面，白紙放內容 ---------- */
+			.stage {
+				min-height: 100vh;
+				background: linear-gradient(color-mix(in srgb, var(--deep) 66%, transparent), var(--deep) 560px), var(--art) center top / max(100%, 1100px) auto no-repeat var(--deep);
+			}
+			.task {
+				display: grid;
+				grid-template-columns: 280px minmax(0, 1fr);
+				align-items: start;
+				gap: 24px 48px;
+				padding-block: 32px 72px;
+			}
+			.side {
+				position: sticky;
+				top: 24px;
+				display: grid;
+				gap: 12px;
+				color: #fff;
+			}
+			.link {
+				justify-self: start;
+				padding: 6px 0;
+				border: 0;
+				background: none;
+				text-decoration: underline;
+				text-underline-offset: 4px;
+			}
+			.side > img {
+				width: 178px;
+				height: auto;
+				filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.5));
+			}
+			.side > b {
+				margin-top: 6px;
+				font-size: 30px;
+				font-weight: 600;
+				line-height: 1.35;
+			}
+			.toc {
+				display: grid;
+				padding: 0;
+				list-style: none;
+			}
+			.toc button {
+				display: grid;
+				grid-template-columns: 1.9em minmax(0, 1fr);
+				width: 100%;
+				padding: 5px 12px;
+				border: 0;
+				border-radius: 4px;
+				background: none;
+				font-size: 16px;
+				font-weight: 400;
+				text-align: left;
+			}
+			.toc button:hover {
+				background: rgba(255, 255, 255, 0.14);
+			}
+			.toc [aria-current] {
+				background: var(--accent) !important;
+				color: var(--deep);
+				font-weight: 600;
+			}
+			.main {
+				display: grid;
+				min-width: 0;
+				border-radius: 8px;
+				overflow: hidden;
+				background: var(--paper);
+				box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+			}
+			.prog {
+				display: flex;
+				gap: 3px;
+				background: var(--paper);
+			}
+			.prog i {
+				flex: 1;
+				height: 7px;
+				background: var(--line);
+			}
+			.prog i.on {
+				background: var(--accent);
+			}
+			.step {
+				display: grid;
+				gap: 24px;
+				align-content: start;
+				min-height: 430px;
+				padding: 48px 56px 32px;
+			}
+			.step h2 {
+				font-size: 42px;
+				font-weight: 600;
+				line-height: 1.3;
+				letter-spacing: -0.02em;
+			}
+			.step h2:focus {
+				outline: none;
+			}
+			.step ol,
+			.step ul {
 				padding-left: 1.4em;
 			}
-			li + li {
+			.step p + ol,
+			.step p + ul,
+			.step ol + p,
+			.step ul + p,
+			.step div > p + p {
+				margin-top: 10px;
+			}
+			.step li + li {
 				margin-top: 6px;
 			}
-			.shots {
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 12px;
+			.shot {
+				display: block;
+				width: 100%;
+				max-width: 640px;
+				height: auto;
+				border-radius: 6px;
+				box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 12px 28px rgba(0, 0, 0, 0.16);
 			}
-			.shots a {
-				display: grid;
-				place-items: center;
-				aspect-ratio: 3 / 2;
-				border-radius: 8px;
-				background-position: top center;
-				background-size: cover;
-			}
-			.shots img {
-				width: 78%;
-			}
-			.cap {
-				font-size: 14px;
-				color: var(--soft);
-			}
-			.roles {
-				display: grid;
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 16px;
-			}
-			.roles > div {
-				display: grid;
-				align-content: start;
-				gap: 8px;
-				padding: 20px;
-				border: 1px solid var(--line);
-				border-radius: 8px;
-				background: var(--paper);
-			}
-			.roles h3 {
-				margin: 0;
-			}
-			/* 可以直接複製給 AI 的話 */
+			/* 要對 AI 說的話：用作品的材質當底，一眼就找得到 */
 			.say {
-				position: relative;
-				padding: 16px 84px 16px 18px;
-				border-left: 4px solid var(--you);
-				background: var(--paper);
+				display: grid;
+				gap: 14px;
+				padding: 26px 28px;
+				border-radius: 8px;
+				background: linear-gradient(color-mix(in srgb, var(--deep) 84%, transparent), color-mix(in srgb, var(--deep) 94%, transparent)), var(--art) center 12% / cover var(--deep);
+				color: #fff;
+			}
+			.say small {
+				font-size: 16px;
+				font-weight: 600;
+				color: var(--accent);
+			}
+			.say p {
+				font-size: 23px;
+				font-weight: 600;
+				line-height: 1.6;
 				white-space: pre-wrap;
 				overflow-wrap: anywhere;
 			}
-			.copy {
-				position: absolute;
-				top: 12px;
-				right: 12px;
-			}
-			button {
-				padding: 5px 14px;
-				border: 1px solid var(--ink);
-				border-radius: 6px;
-				background: var(--paper);
-				font: 700 14px/1.6 var(--font);
-				color: var(--ink);
-				cursor: pointer;
-			}
-			button:hover {
-				background: var(--ink);
-				color: #fff;
-			}
-			/* 流程：每一步標出誰做 */
-			.flow {
-				display: grid;
-				gap: 0;
-				padding: 0;
-				list-style: none;
-				counter-reset: s;
-				border-top: 1px solid var(--line);
-			}
-			.flow li {
-				display: grid;
-				grid-template-columns: 34px 52px minmax(0, 1fr);
-				gap: 12px;
-				margin: 0;
-				padding: 16px 0;
-				border-bottom: 1px solid var(--line);
-			}
-			.flow li::before {
-				counter-increment: s;
-				content: counter(s);
-				font-size: 22px;
-				line-height: 1.25;
-				font-weight: 800;
-				font-variant-numeric: tabular-nums;
-			}
-			.flow p {
-				color: var(--soft);
-			}
-			.who {
-				align-self: start;
+			.say button {
+				justify-self: start;
+				padding: 10px 32px;
+				border: 0;
 				border-radius: 4px;
-				text-align: center;
-				font-size: 14px;
-				font-weight: 700;
+				background: var(--accent);
+				color: var(--deep);
 			}
-			.who--you {
-				background: var(--you-bg);
-				color: var(--you);
-			}
-			.who--ai {
-				background: var(--ai-bg);
-				color: var(--ai);
-			}
-			.table {
-				overflow-x: auto;
-			}
-			table {
-				width: 100%;
-				border-collapse: collapse;
-				background: var(--paper);
-			}
-			th,
-			td {
-				padding: 11px 14px;
-				border: 1px solid var(--line);
-				text-align: left;
-				vertical-align: top;
-			}
-			th {
-				background: #e2e8ee;
-				font-size: 15px;
-				white-space: nowrap;
-			}
-			.warn {
-				padding: 16px 18px;
-				border: 2px solid var(--you);
-				border-radius: 8px;
-				background: var(--you-bg);
-			}
-			form {
-				display: grid;
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 14px;
-				padding: 20px;
-				border: 1px solid var(--line);
-				border-radius: 8px;
-				background: var(--paper);
-			}
-			label {
-				display: grid;
-				gap: 4px;
-				font-size: 15px;
-				font-weight: 700;
-			}
-			.wide {
-				grid-column: 1 / -1;
-			}
-			input,
-			select,
-			textarea {
-				width: 100%;
-				padding: 9px 11px;
-				border: 1px solid #9aa7b4;
-				border-radius: 6px;
+			.say button:hover {
 				background: #fff;
-				font: 16px/1.5 var(--font);
+			}
+			/* 組好的長提示詞：改用白底好閱讀，可以捲動 */
+			.say.long p {
+				max-height: 46vh;
+				padding: 18px 20px;
+				overflow: auto;
+				border-radius: 5px;
+				background: #fff;
 				color: var(--ink);
-			}
-			.checks {
-				padding: 0;
-				list-style: none;
-			}
-			.checks label {
-				display: flex;
-				gap: 10px;
 				font-size: 16px;
 				font-weight: 400;
+				line-height: 1.7;
 			}
-			.checks input {
-				flex: none;
-				width: 20px;
-				height: 20px;
-				margin-top: 4px;
+			.ok {
+				display: grid;
+				grid-template-columns: auto minmax(0, 1fr);
+				gap: 12px;
+				align-items: start;
+				font-weight: 600;
 			}
-			@media (max-width: 900px) {
-				.page {
+			.ok svg {
+				width: 28px;
+				height: 28px;
+			}
+			.ok circle {
+				fill: var(--deep);
+			}
+			.ok path {
+				stroke: var(--accent);
+			}
+			.nav {
+				display: flex;
+				justify-content: space-between;
+				gap: 12px;
+				padding: 0 56px 44px;
+			}
+			.nav button {
+				padding: 14px 30px;
+				border: 2px solid var(--deep);
+				border-radius: 4px;
+				background: none;
+				color: var(--deep);
+			}
+			.nav .next {
+				background: var(--deep);
+				color: #fff;
+			}
+			.nav .next:hover {
+				color: var(--accent);
+			}
+
+			/* ---------- 填寫與選擇 ---------- */
+			.form {
+				display: grid;
+				gap: 20px;
+			}
+			.form > label {
+				display: grid;
+				gap: 6px;
+				font-weight: 600;
+			}
+			.form input[id],
+			.form select {
+				width: 100%;
+				padding: 11px 14px;
+				border: 2px solid #87919a;
+				border-radius: 4px;
+				background: #fff;
+				font: 18px/1.5 var(--font);
+				color: var(--ink);
+			}
+			.form input::placeholder {
+				color: #69727a;
+			}
+			.form input[id]:focus,
+			.form select:focus {
+				border-color: var(--deep);
+				outline: 3px solid var(--accent);
+				outline-offset: 0;
+			}
+			.q {
+				display: grid;
+				gap: 10px;
+			}
+			.q > b {
+				font-weight: 600;
+			}
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+			.chips label,
+			.styles label {
+				position: relative;
+				display: block;
+				cursor: pointer;
+			}
+			.chips input,
+			.styles input {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				opacity: 0;
+			}
+			.chips span {
+				display: block;
+				padding: 9px 18px;
+				border-radius: 4px;
+				background: var(--tint);
+			}
+			.chips label:hover span {
+				background: #dde1e5;
+			}
+			.chips input:checked + span {
+				background: var(--deep);
+				color: #fff;
+				font-weight: 600;
+			}
+			.chips input:focus-visible + span,
+			.styles input:focus-visible + span {
+				outline: 3px solid var(--accent);
+				outline-offset: 2px;
+			}
+			/* 風格：直接用做過的活動圖當預覽 */
+			.styles {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+				gap: 14px 12px;
+			}
+			.styles span {
+				display: grid;
+				gap: 4px;
+			}
+			.styles i {
+				display: grid;
+				place-items: center;
+				aspect-ratio: 16 / 10;
+				border-radius: 5px;
+				background: center top / cover;
+				box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+			}
+			.styles img {
+				width: 80%;
+				max-height: 76%;
+				object-fit: contain;
+			}
+			.styles b {
+				font-size: 17px;
+				font-weight: 400;
+			}
+			.styles input:checked + span i {
+				outline: 5px solid var(--deep);
+				outline-offset: -1px;
+			}
+			.styles input:checked + span b {
+				font-weight: 600;
+			}
+			.styles em {
+				position: absolute;
+				top: 0;
+				left: 0;
+				padding: 2px 12px;
+				border-radius: 4px 0 4px 0;
+				background: var(--deep);
+				color: #fff;
+				font-style: normal;
+				font-size: 16px;
+				font-weight: 600;
+			}
+
+			@media (max-width: 1000px) {
+				h1 {
+					font-size: 56px;
+				}
+				.menu {
+					gap: 48px;
+				}
+				.menu section {
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+				}
+				.menu h2 {
+					grid-column: 1 / -1;
+					padding-bottom: 8px;
+					font-size: 32px;
+				}
+				.task {
 					grid-template-columns: minmax(0, 1fr);
-					gap: 32px;
-					padding: 28px 16px 64px;
+					gap: 18px;
+					padding-block: 16px 48px;
+				}
+				/* 小螢幕收起目錄，只留任務名稱與進度 */
+				.side {
+					position: static;
+					grid-template-columns: minmax(0, 1fr) auto;
+					align-items: center;
+					gap: 0 12px;
+				}
+				.side .link,
+				.side > b {
+					grid-column: 1;
+					margin: 0;
+				}
+				.side > b {
+					font-size: 23px;
+				}
+				.side > img {
+					grid-area: 1 / 2 / 3 / 3;
+					width: 92px;
 				}
 				.toc {
-					position: static;
-					grid-template-columns: repeat(2, minmax(0, 1fr));
+					display: none;
 				}
 			}
-			@media (max-width: 560px) {
+			@media (max-width: 640px) {
+				.wrap {
+					padding-inline: 16px;
+				}
+				.hero {
+					height: auto;
+					min-height: 0;
+					grid-template-rows: auto auto auto;
+				}
+				.bg {
+					background-size: auto 78%;
+					background-repeat: no-repeat;
+					background-color: var(--deep);
+				}
+				.hero:not(.dark) .bg::after {
+					background: linear-gradient(to top, var(--deep) 24%, transparent 62%);
+				}
+				.dark .bg::after {
+					background: linear-gradient(to top, var(--deep) 24%, transparent 62%), linear-gradient(color-mix(in srgb, var(--deep) 62%, transparent), transparent 60%);
+				}
+				.copy {
+					gap: 12px;
+					padding-top: 32px;
+				}
 				h1 {
+					font-size: 46px;
+				}
+				.copy p {
+					font-size: 18px;
+				}
+				.acts {
+					gap: 8px;
+				}
+				.acts button {
+					padding: 12px 18px;
+				}
+				.obj {
+					position: relative;
+					inset: auto;
+					grid-row: 2;
+					justify-self: center;
+					width: calc(100% - 32px);
+					height: 300px;
+					margin-block: 12px 16px;
+					object-position: center bottom;
+				}
+				.strip button {
+					box-shadow: none;
+				}
+				/* 作品列改成左右滑 */
+				.strip {
+					grid-template-columns: none;
+					grid-auto-flow: column;
+					grid-auto-columns: 116px;
+					margin-inline: -16px;
+					padding: 6px 16px 12px;
+					overflow-x: auto;
+				}
+				.menu {
+					gap: 40px;
+					padding-block: 32px 56px;
+				}
+				.menu section {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 20px;
+				}
+				.menu h2 {
+					padding: 0;
+				}
+				.menu button {
+					grid-template-columns: 124px minmax(0, 1fr);
+					grid-template-rows: auto;
+					align-items: center;
+					text-align: left;
+				}
+				.menu button > i {
+					height: 112px;
+				}
+				.menu img {
+					height: 98px;
+				}
+				.menu button > span {
+					justify-self: start;
+					padding: 0 0 0 16px;
+				}
+				.menu b {
+					font-size: 21px;
+				}
+				.keep > div {
+					grid-template-columns: minmax(0, 1fr);
+					padding-block: 36px 48px;
+				}
+				.step {
+					gap: 18px;
+					min-height: 0;
+					padding: 26px 18px 22px;
+				}
+				.step h2 {
 					font-size: 29px;
 				}
-				.roles,
-				form {
-					grid-template-columns: minmax(0, 1fr);
-				}
 				.say {
-					padding: 54px 14px 16px;
+					padding: 18px;
+				}
+				.say p {
+					font-size: 19px;
+				}
+				.say.long p {
+					padding: 12px;
+				}
+				.styles {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+				.nav {
+					padding: 0 18px 22px;
+				}
+				.nav button {
+					padding: 13px 18px;
+				}
+				.nav .next {
+					flex: 1;
 				}
 			}
 			@media (prefers-reduced-motion: reduce) {
-				html {
-					scroll-behavior: auto;
+				*,
+				*::after {
+					animation: none !important;
+					transition: none !important;
 				}
 			}
 		</style>
 	</head>
 	<body>
-		<div class="page">
-			<nav class="toc" aria-label="目錄">
-				<a href="#role">先選你的角色</a>
-				<a href="#setup">第一次設定</a>
-				<a href="#daily">每天開工與收工</a>
-				<a href="#new">做一個新活動</a>
-				<a href="#edit">提出修改</a>
-				<a href="#check">交稿前檢查</a>
-				<a href="#publish">上傳與分享</a>
-				<a href="#trouble">出狀況怎麼辦</a>
-				<a href="#rules">不能做的事</a>
-				<a href="#words">名詞對照</a>
-			</nav>
-
-			<main>
-				<section>
-					<h1>不會寫程式，也能做活動頁</h1>
-					<p class="lead">你負責決定要做什麼、看成品好不好；AI 負責生圖、寫程式、檢查和上傳。你只需要用中文跟它說話。</p>
-					<div class="shots">
-						<a href="../christmas-event/index.html" style="background-image: url(../christmas-event/img/v1/bg.jpg)"><img src="../christmas-event/img/v1/title.png" alt="聖誕活動版本 1：壁爐紅金" /></a>
-						<a href="../christmas-event/v2-frost.html" style="background-image: url(../christmas-event/img/v2/bg.jpg)"><img src="../christmas-event/img/v2/title.png" alt="聖誕活動版本 2：冰雪銀藍" /></a>
-						<a href="../christmas-event/v3-candy.html" style="background-image: url(../christmas-event/img/v3/bg.jpg)"><img src="../christmas-event/img/v3/title.png" alt="聖誕活動版本 3：糖果工坊" /></a>
-					</div>
-					<p class="cap">每個活動都做三個風格不同的版本，挑一個再交給工程師。點圖可以看實際頁面，全部活動在<a href="../index.html">總覽頁</a>。</p>
-				</section>
-
-				<section id="role">
-					<h2>先選你的角色</h2>
-					<div class="roles">
-						<div>
-							<h3>我只看稿、提意見</h3>
-							<p>不用安裝任何東西，也不用 GitHub 帳號。打開<a href="../index.html">總覽頁</a>看稿，再用「<a href="#edit">提出修改</a>」的表單整理意見，傳給負責製作的同事。</p>
-						</div>
-						<div>
-							<h3>我要自己動手做</h3>
-							<p>從「<a href="#setup">第一次設定</a>」開始，只要做一次。之後每天照「<a href="#daily">開工與收工</a>」走。</p>
+		<main>
+			<div id="home">
+				<header class="hero" id="hero">
+					<div class="bg" id="bg"></div>
+					<img class="obj" id="obj" alt="" />
+					<div class="copy wrap">
+						<h1>你說想法，<br />AI 做活動頁</h1>
+						<p>選一件要做的事，照著一步一步來。</p>
+						<div class="acts">
+							<button type="button" id="go-make">做一個新活動</button>
+							<button type="button" id="go-first">第一次使用</button>
 						</div>
 					</div>
-					<h3>Claude 和 Codex 用哪一個？</h3>
-					<p>兩個讀的是同一份規則，挑習慣的就好，做到一半也能換。差別只有生圖：圖片都是由 Codex 產生的，所以<b>用 Claude 的人，電腦上也要安裝並登入 Codex</b>。</p>
-				</section>
-
-				<section id="setup">
-					<h2>第一次設定</h2>
-					<p>建議找專案管理者陪你做這一次。</p>
-					<ol class="flow">
-						<li><span class="who who--you">你</span><div><b>申請 GitHub 帳號，把帳號名稱傳給專案管理者</b><p>GitHub 是放檔案的雲端。管理者把你加入後，到信箱收邀請信並按接受。</p></div></li>
-						<li><span class="who who--you">你</span><div><b>安裝 Claude 桌面版或 Codex，並登入</b><p>用 Claude 的人，Codex 也要裝。</p></div></li>
-						<li><span class="who who--you">你</span><div><b>在「文件」裡建一個空資料夾，用 Claude 或 Codex 打開它</b><p>Claude 桌面版請切到 Code 分頁再選資料夾。</p></div></li>
-						<li><span class="who who--you">你</span><div><b>貼上這段話</b><div class="say">我不會寫程式，請全程用中文和白話帶我。
-請把 https://github.com/wenbatman33/eventSite 下載到這個資料夾裡，讀完裡面的 AGENTS.md，再照 event-start 檢查這台電腦缺什麼。
-要安裝東西前先告訴我用途；需要我登入的步驟，告訴我要按哪裡。</div></div></li>
-						<li><span class="who who--ai">AI</span><div><b>下載檔案、檢查電腦、安裝缺少的工具</b><p>檔案很多，下載需要等一下。跳出詢問視窗時先看說明，看不懂就問它「這是要做什麼？」</p></div></li>
-						<li><span class="who who--you">你</span><div><b>改為打開下載好的 eventSite 資料夾，說「開工」</b><p>之後每次都開這個資料夾，AI 才讀得到專案規則。看到預覽頁打開，就設定完成了。</p></div></li>
-					</ol>
-				</section>
-
-				<section id="daily">
-					<h2>每天開工與收工</h2>
-					<h3>開工時</h3>
-					<div class="say">開工。拿最新版，打開預覽，告訴我最近改了什麼。</div>
-					<h3>收工時</h3>
-					<div class="say">今天先到這裡。幫我檢查，再整理今天改了什麼，問我要不要上傳。</div>
-					<p>沒有上傳的修改只存在你的電腦裡，同事看不到。<b>同一個活動，同一時間只由一個人改</b>，開始前先在群組說一聲。</p>
-					<p>換一個活動時，開一個新的對話。對話太長，AI 容易忘記前面說過的事。</p>
-				</section>
-
-				<section id="new">
-					<h2>做一個新活動</h2>
-					<p>把需求單填好貼給 AI。寫不出來的欄位留空，它會問你。</p>
-					<div class="say">做新活動，需求如下：
-
-活動名稱：
-活動代號（英文）：
-原頁網址（或附上桌機和手機截圖）：
-標題要寫的字（簡體，一字不差）：
-活動文案與條款：
-獎勵數字：
-有哪些狀態（例：未登入、可參加、已領取、已結束）：
-喜歡的風格、參考圖：
-不要出現的東西：
-希望完成日期：</div>
-					<ol class="flow">
-						<li><span class="who who--you">你</span><div><b>貼上需求單，附截圖</b><p>截圖可以直接拖進對話框。</p></div></li>
-						<li><span class="who who--ai">AI</span><div><b>把需求整理一遍，唸回給你</b></div></li>
-						<li><span class="who who--you">你</span><div><b>確認一：數字、標題、條款有沒有錯</b><p>標題會做成圖片，錯一個字就要重做。</p></div></li>
-						<li><span class="who who--ai">AI</span><div><b>提出三個美術方向</b></div></li>
-						<li><span class="who who--you">你</span><div><b>確認二：方向對不對</b><p>還沒生圖，這時候改最省事。三個方向要真的不一樣，不能只是換顏色。</p></div></li>
-						<li><span class="who who--ai">AI</span><div><b>生圖</b><p>一張約 1 分鐘，一個活動約 27 張，可以先去做別的事。</p></div></li>
-						<li><span class="who who--you">你</span><div><b>確認三：標題有沒有錯字、主視覺喜不喜歡</b><p>請把標題放大，一個字一個字看。</p></div></li>
-						<li><span class="who who--ai">AI</span><div><b>排版、做互動、檢查桌機和手機</b></div></li>
-						<li><span class="who who--you">你</span><div><b>打開三個連結看成品，提修改</b></div></li>
-					</ol>
-				</section>
-
-				<section id="edit">
-					<h2>提出修改</h2>
-					<p>說清楚「哪裡、現在怎樣、想要怎樣」，AI 通常一次就能改對。不用說像素，說感覺也可以，附截圖更好。</p>
-					<div class="table">
-						<table>
-							<tr><th>不容易懂</th><th>一聽就懂</th></tr>
-							<tr><td>按鈕怪怪的</td><td>三個版本的按鈕都長一樣，我希望每個版本造型不同</td></tr>
-							<tr><td>聖誕樹再有趣一點</td><td>點聖誕樹時，樹要抖動，還要掉很多份禮物，不是只掉一個</td></tr>
-							<tr><td>手機版壞了</td><td>版本 3 的手機版，複製按鈕蓋到領取 ID 了（附截圖）</td></tr>
-						</table>
+					<div class="works wrap">
+						<p><span>20 個活動、60 個版本，都是這樣做出來的</span><a id="open" target="_blank" rel="noopener"></a></p>
+						<div class="strip" id="strip"></div>
 					</div>
-					<h3>修改單產生器</h3>
-					<form id="req">
-						<label>哪個活動<input id="f-event" name="event" placeholder="例：聖誕活動" /></label>
-						<label>哪個版本<select id="f-ver" name="ver"><option>三個版本都要</option><option>版本 1</option><option>版本 2</option><option>版本 3</option></select></label>
-						<label>桌機還是手機<select id="f-dev" name="dev"><option>桌機和手機都要</option><option>只有手機</option><option>只有桌機</option></select></label>
-						<label>哪個位置<input id="f-pos" name="pos" placeholder="例：標題下面那行字" /></label>
-						<label class="wide">現在怎樣<textarea id="f-now" name="now" rows="2" placeholder="例：字太淡，看不清楚"></textarea></label>
-						<label class="wide">想要怎樣<textarea id="f-want" name="want" rows="2" placeholder="例：加深色底，字再大一點"></textarea></label>
-					</form>
-					<div class="say" id="out"></div>
-					<h3>改完不喜歡</h3>
-					<div class="say">剛剛那個修改我不喜歡，請改回去，其他的保留。</div>
-				</section>
-
-				<section id="check">
-					<h2>交稿前檢查</h2>
-					<p>先請 AI 檢查，它會說明哪些看過、哪些沒看到。</p>
-					<div class="say">幫我做交稿前檢查，三個版本的桌機和手機都要從頭看到尾。沒檢查到的要明講。</div>
-					<p>下面這些要由你親自看，AI 可能會漏：</p>
-					<ul class="checks">
-						<li><label><input type="checkbox" id="c1" />標題圖片沒有錯字、缺筆畫</label></li>
-						<li><label><input type="checkbox" id="c2" />獎金、日期、客服帳號和原頁一致</label></li>
-						<li><label><input type="checkbox" id="c3" />用自己的手機打開，從頭捲到尾沒有跑版</label></li>
-						<li><label><input type="checkbox" id="c4" />主要按鈕都按過一次</label></li>
-						<li><label><input type="checkbox" id="c5" />右下角的「示意狀態」每個都切過</label></li>
-						<li><label><input type="checkbox" id="c6" />三個版本一眼就看得出差別</label></li>
-						<li><label><input type="checkbox" id="c7" />沒有真實商標、球隊隊徽、名人或真人照片</label></li>
-					</ul>
-					<p class="cap">手機要等上傳之後，用線上連結才打得開。電腦上的 localhost 連結只有你自己的電腦能看。</p>
-				</section>
-
-				<section id="publish">
-					<h2>上傳與分享</h2>
-					<div class="warn"><b>上傳後，任何人都看得到。</b>線上網址和檔案倉庫都是公開的。還不能曝光的活動，先不要上傳，也不要放進密碼、後台網址或會員資料。</div>
-					<ol class="flow">
-						<li><span class="who who--you">你</span><div><b>說要上傳</b><div class="say">上傳這次的修改，完成後給我線上連結。</div></div></li>
-						<li><span class="who who--ai">AI</span><div><b>列出這次改了什麼，問你要不要上傳</b></div></li>
-						<li><span class="who who--you">你</span><div><b>內容沒錯就回覆「好，上傳」</b><p>出現你沒改過的東西，先問清楚再答應。</p></div></li>
-						<li><span class="who who--ai">AI</span><div><b>上傳，確認線上已更新，給你連結</b><p>線上更新要等一下，看到舊畫面時重新整理。</p></div></li>
-						<li><span class="who who--you">你</span><div><b>把連結傳給同事</b><p>選定版本後，告訴工程師活動代號和版本就可以，例如「christmas-event 用版本 2」。</p></div></li>
-					</ol>
-				</section>
-
-				<section id="trouble">
-					<h2>出狀況怎麼辦</h2>
-					<p>每次上傳都會留下一個版本，上傳過的東西都找得回來。先別急著關掉視窗，把看到的畫面截圖給 AI。</p>
-					<div class="table">
-						<table>
-							<tr><th>狀況</th><th>跟 AI 說</th></tr>
-							<tr><td>預覽打不開</td><td>預覽打不開，幫我重新啟動。</td></tr>
-							<tr><td>改了但畫面沒變</td><td>我看到的還是舊畫面，幫我確認有沒有改到，再告訴我怎麼重新整理。</td></tr>
-							<tr><td>越改越糟</td><td>先停。列出最近幾個版本，我要選一個改回去。</td></tr>
-							<tr><td>跟同事改到同一個地方</td><td>先不要動，告訴我是誰改了什麼，我跟他討論。</td></tr>
-							<tr><td>圖片有錯字</td><td>標題第 3 個字錯了，應該是「下」，只重做這張圖。</td></tr>
-							<tr><td>看不懂 AI 在說什麼</td><td>我不懂程式，請用白話再說一次：發生什麼事、影響什麼、我要做什麼。</td></tr>
-							<tr><td>AI 開始用英文，或忘記規則</td><td>請用繁體中文，並重新讀一次 AGENTS.md。</td></tr>
-							<tr><td>電腦變得很慢</td><td>先停下所有工作，檢查有沒有沒關掉的瀏覽器或生圖程式。</td></tr>
-						</table>
-					</div>
-					<p>試兩次還是不行，就找專案管理者，附上截圖和你最後說的那句話。</p>
-				</section>
-
-				<section id="rules">
-					<h2>不能做的事</h2>
+				</header>
+				<div class="menu wrap" id="menu"></div>
+				<div class="keep"><div class="wrap">
+					<h2>開始前先知道</h2>
 					<ul>
-						<li><b>不要把密碼貼進對話。</b>需要登入時，自己在瀏覽器輸入。</li>
-						<li><b>不要自己刪除或改名資料夾。</b>請 AI 處理，它會先列出要刪的檔案給你確認。</li>
-						<li><b>看不懂的詢問不要按同意。</b>先問它要做什麼、能不能復原。</li>
-						<li><b>不要同時開很多個對話一起做。</b>最多兩個，否則電腦會卡住。</li>
-						<li><b>不要放真實的名人、隊徽、商標。</b>有授權的圖片先問專案管理者。</li>
-						<li><b>不要自己改寫條款。</b>條款和獎金以原頁或 PM 提供的為準。</li>
+						<li>不要把密碼打給 AI。</li>
+						<li>上傳以後，全世界都看得到。還要保密的活動先不要上傳。</li>
+						<li>你改的是自己那一份，弄壞也不會影響別人，放心試。</li>
+						<li>想看大家做好的網頁，打開<a href="../index.html">全部活動</a>。</li>
 					</ul>
-					<h3>想改變 AI 的習慣</h3>
-					<p>同一件事提醒過兩次，就請它寫進規則，之後所有人的 AI 都會照做：</p>
-					<div class="say">把這點寫進 AGENTS.md，以後都照這樣做：（寫下你的要求）</div>
-				</section>
+				</div></div>
+			</div>
 
-				<section id="words">
-					<h2>名詞對照</h2>
-					<p>平常用不到，AI 不小心說出來時可以查。</p>
-					<div class="table">
-						<table>
-							<tr><th>名詞</th><th>意思</th></tr>
-							<tr><td>GitHub、repo、倉庫</td><td>放這個專案所有檔案的雲端資料夾</td></tr>
-							<tr><td>pull</td><td>拿最新版，把同事上傳的東西下載回來</td></tr>
-							<tr><td>commit</td><td>存成一個版本，還在你的電腦裡</td></tr>
-							<tr><td>push、推版</td><td>上傳，線上會更新</td></tr>
-							<tr><td>conflict、衝突</td><td>兩個人改到同一個地方，要決定留哪一個</td></tr>
-							<tr><td>localhost</td><td>只有你的電腦看得到的預覽</td></tr>
-							<tr><td>RWD</td><td>桌機和手機各有適合的排版</td></tr>
-							<tr><td>AGENTS.md</td><td>寫給 AI 看的工作規則</td></tr>
-							<tr><td>技能（skill）</td><td>教 AI 做某件事的步驟，它聽到你的需求會自己使用</td></tr>
-						</table>
+			<div class="stage" id="task" hidden><div class="task wrap">
+				<div class="side">
+					<button type="button" class="link" id="back">回到選單</button>
+					<img id="icon" alt="" width="420" height="400" />
+					<b id="name"></b>
+					<ol class="toc" id="toc"></ol>
+				</div>
+				<div class="main">
+					<div class="prog" id="prog" role="img"></div>
+					<div class="step" id="step"></div>
+					<div class="nav">
+						<button type="button" id="prev">上一步</button>
+						<button type="button" class="next" id="next">做好了，下一步</button>
 					</div>
-				</section>
-			</main>
-		</div>
+				</div>
+			</div></div>
+		</main>
 
 		<script>
-			// 每一段「可以直接說的話」都加上複製按鈕
-			document.querySelectorAll('.say').forEach((box) => {
-				const text = document.createElement('span');
-				while (box.firstChild) text.append(box.firstChild);
-				const btn = document.createElement('button');
-				btn.type = 'button';
-				btn.className = 'copy';
-				btn.textContent = '複製';
-				btn.addEventListener('click', async () => {
-					try {
-						await navigator.clipboard.writeText(text.textContent);
-						btn.textContent = '已複製';
-					} catch {
-						// 新寫法被瀏覽器拒絕時，選取文字改用舊寫法；再不行就留著選取讓使用者自己按
-						getSelection().selectAllChildren(text);
-						const ok = document.execCommand('copy');
-						btn.textContent = ok ? '已複製' : '請手動複製';
-						if (ok) getSelection().removeAllRanges();
-					}
-					setTimeout(() => (btn.textContent = '複製'), 1800);
-				});
-				box.append(text, btn);
-			});
+			// 每個任務由很多步組成：t 標題、d 說明（HTML）、img 截圖檔名、say 要貼給 AI 的話（{me} 會換成使用者的帳號）、ok 成功的樣子、form 顯示修改小幫手、ask 要填的題目（見 ASK）、out 顯示用答案組好的提示詞
+			const TASKS = {
+				first: {
+					name: '第一次使用',
+					sub: '申請帳號、準備電腦，只要做一次',
+					steps: [
+						{ t: '申請 GitHub 帳號', d: '<p>GitHub 是放檔案的雲端櫃子。打開 <a href="https://github.com/signup" target="_blank" rel="noopener">申請頁</a>，照號碼填：</p><ol><li>信箱</li><li>密碼：至少 8 個字，要有數字和小寫英文</li><li>帳號名稱：只能用英文和數字，自己取</li><li>按綠色的 Create account</li></ol><p>已經有帳號，就登入後直接按下一步。</p>', img: 'signup', alt: 'GitHub 申請表單，依序標出信箱、密碼、帳號名稱、送出按鈕', ok: '畫面叫你輸入信箱收到的號碼。' },
+						{ t: '去信箱收號碼', d: '<ol><li>打開 GitHub 寄來的信</li><li>把信裡的號碼填回網頁</li></ol><p>找不到信，就看看垃圾信件匣。中間可能會請你做個小測驗，證明你是真人。</p>', ok: '登入 GitHub 了，右上角有你的小圖案。' },
+						{ t: '按 Fork，複製一份', d: '<p>Fork 就是「影印一份」。你改的是自己那一份，<b>弄壞也不會影響別人</b>。</p><p>打開 <a href="https://github.com/wenbatman33/eventSite" target="_blank" rel="noopener">eventSite</a>，按右上方的 <b>Fork</b>。</p>', img: 'fork', alt: 'eventSite 頁面右上方的 Fork 按鈕', ok: '畫面出現 Create a new fork。' },
+						{ t: '按 Create fork', d: '<p>什麼都不用改，直接按右下角的綠色按鈕。</p><p>圖是黑底，你的畫面可能是白底，按鈕位置一樣。</p>', img: 'create-fork', alt: '建立 fork 的畫面，右下角標出綠色的 Create fork 按鈕', ok: '左上角變成「你的帳號 / eventSite」。' },
+						{ t: '按 Settings', d: '<p>接下來要開啟你自己的網站。在你那一份的上面找到 <b>Settings</b>，按下去。</p><p>看不到的話，先確認左上角是不是你的帳號。</p>', img: 'settings', alt: '頁面上方選單最右邊的 Settings', ok: '左邊出現一長排選單。' },
+						{ t: '開啟你的網站', d: '<ol><li>左邊選單按 <b>Pages</b></li><li>把 None 改成 <b>main</b></li><li>按 <b>Save</b></li></ol>', img: 'pages', alt: 'Pages 設定畫面，依序標出 Pages、main、Save', ok: '上面出現「儲存成功」的英文訊息。網站要過幾分鐘才會好，先往下做。' },
+						{ t: '安裝 Codex', d: '<p>Codex 就是幫你做事的 AI。</p><ol><li>打開 <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex 網站</a></li><li>下載電腦版，安裝</li><li>打開它，登入帳號</li></ol><p>想用 Claude 也可以，但 Codex 還是要裝，因為圖片是它畫的。</p>', ok: '看得到一個可以打字的框框。' },
+						{ t: '在桌面建一個空資料夾', d: '<p>名字叫「活動頁」。接著在 Codex 裡選這個資料夾。</p><p>按鈕可能寫 Open folder 或 Add project。找不到就問管理者。</p>', ok: '畫面上看得到「活動頁」這個名字。' },
+						{ t: '請 AI 把檔案搬到你的電腦', d: '<p>先填你的 GitHub 帳號，再按「複製」，貼到打字的框框送出。檔案很多，要等一下。</p>', say: '我沒有寫過程式，請用簡單的中文，一次帶我做一步。\n請把 https://github.com/{me}/eventSite 下載到這個資料夾，這是我自己 fork 的一份。\n下載完，讀裡面的 AGENTS.md，再檢查我的電腦還缺什麼。\n要安裝東西前先問我。', ok: 'AI 說下載好了。' },
+						{ t: '如果 AI 問你問題', d: '<ul><li>照你的意思回答就好</li><li>它說得不清楚時，貼下面這句話問它</li><li>要登入 GitHub 時，自己在跳出來的網頁登入，不要把密碼打給 AI</li></ul>', say: '這是要做什麼？按了會怎樣？請說得簡單一點。', ok: 'AI 說你的電腦都準備好了。' },
+						{ t: '改成打開 eventSite 資料夾', d: '<p>「活動頁」裡面多了一個 eventSite。在 Codex 裡改選它。以後每次都開這一個。</p>', say: '開工', ok: '跳出一個網頁，上面有很多活動。以後想做什麼，直接跟 AI 說就好！' },
+					],
+				},
+				daily: {
+					name: '每天開始做事',
+					sub: '先拿到同事最新的檔案',
+					steps: [
+						{ t: '打開 Codex，選 eventSite', d: '<p>用 Claude 的人，就打開 Claude，選同一個資料夾。</p>', ok: '畫面上看得到 eventSite。' },
+						{ t: '跟它說「開工」', d: '<p>它會自己拿最新的檔案，再打開網頁給你看。</p>', say: '開工', ok: '跳出活動網頁，AI 也告訴你最近改了什麼。' },
+						{ t: '做完要下班時', d: '<p>沒有上傳的東西，只在你的電腦裡，同事看不到。</p>', say: '今天先到這裡。幫我看看有什麼還沒上傳。', ok: 'AI 告訴你還有沒有東西沒上傳。' },
+					],
+				},
+				make: {
+					name: '做一個新活動',
+					sub: 'AI 會做三種樣子給你選',
+					steps: [
+						{ t: '先準備這三樣東西', d: '<ol><li>原本活動頁的截圖，電腦版和手機版都要</li><li>活動的文字和獎金數字</li><li>標題要寫什麼字</li></ol><p>有喜歡的圖片也可以一起準備。</p>', ok: '東西都放在桌面，找得到。' },
+						{ t: '填活動內容', d: '<p>接下來四步，填完就會幫你組好要給 AI 的話。還沒想好的可以留空，AI 會再問你。</p>', ask: ['name', 'title', 'prize', 'cta', 'url'] },
+						{ t: '選玩法', ask: ['play', 'fun'] },
+						{ t: '頁面要放什麼？', ask: ['blocks', 'states'] },
+						{ t: '選三種風格', d: '<p>一種做一個版本。圖是做過的活動，用來參考感覺，不會照抄。選不滿三種，其餘由 AI 提議。</p>', ask: ['styles', 'mood', 'avoid'] },
+						{ t: '複製，貼給 AI', d: '<p>都組好了。按「複製」，貼到打字的框框，把截圖一起拖進去，送出。</p>', out: 'new', ok: 'AI 開始整理需求，或問你還沒填的地方。' },
+						{ t: '一題一題回答', d: '<p>不知道怎麼回答，就貼下面這句話。</p>', say: '這題我不知道，你建議怎麼做？', ok: 'AI 把你的答案整理成一份清單。' },
+						{ t: '檢查清單有沒有寫錯', d: '<p>慢慢看這三個地方：</p><ol><li>標題的字</li><li>獎金數字</li><li>活動日期</li></ol><p>有錯就直接跟它說哪裡錯。</p>', say: '清單沒問題，繼續。', ok: 'AI 說要給你看三種風格。' },
+						{ t: '看三種風格，喜歡嗎？', d: '<p>這時候還沒畫圖，想改最快。不喜歡就說你想要什麼，例如「第二個換成海邊」。</p>', say: '三種風格都可以，開始畫圖。', ok: 'AI 開始畫圖。' },
+						{ t: '等它畫圖', d: '<p>一張大約 1 分鐘，全部大約 30 張。你可以先去做別的事，電腦不要關。</p>', ok: 'AI 拿標題和主圖給你看。' },
+						{ t: '看標題有沒有錯字', d: '<p>把圖放大，一個字一個字看。AI 畫中文字有時會少一筆。</p>', say: '標題和主圖都沒問題，繼續做網頁。', ok: 'AI 給你三個連結。' },
+						{ t: '打開三個連結看看', d: '<p>從最上面滑到最下面，按鈕都按按看。</p><p>想改的地方，回到選單選「改一個地方」。</p>', ok: '三個網頁都看過了。' },
+					],
+				},
+				edit: {
+					name: '改一個地方',
+					sub: '字太小、顏色不對、想換圖',
+					steps: [
+						{ t: '把不喜歡的地方截圖', d: '<p>Mac 按 <b>Command + Shift + 4</b>，Windows 按 <b>Windows 鍵 + Shift + S</b>，再用滑鼠框起來。</p>', ok: '你有一張截圖。' },
+						{ t: '填四個空格', d: '<p>填好後按「複製」。用平常講話的方式寫就好。</p>', form: true, ok: '下面的話讀起來就是你想說的。' },
+						{ t: '貼給 AI，再附上截圖', d: '<p>如果你只負責看稿，就傳給做網頁的同事，這樣就完成了。</p>', ok: 'AI 說改好了，給你一個連結。' },
+						{ t: '打開連結看看', d: '<p>還是不滿意，就繼續跟它說。想變回原本的樣子，就貼這句話。</p>', say: '我不喜歡剛剛改的，請變回原本的樣子，其他地方不要動。', ok: '你覺得可以了。' },
+					],
+				},
+				share: {
+					name: '給同事看',
+					sub: '上傳到網路，拿到連結',
+					steps: [
+						{ t: '先想一下：可以公開嗎？', d: '<p>上傳以後，<b>全世界都看得到</b>。</p><p>如果活動還要保密，先停在這裡，去問管理者。</p>', ok: '確定可以公開。' },
+						{ t: '請 AI 先檢查', d: '<p>它會把電腦版和手機版都看一遍。</p>', say: '幫我檢查這次做的網頁，電腦和手機都要看。沒看到的地方要告訴我。', ok: 'AI 說檢查完了。' },
+						{ t: '你自己也看一次', d: '<ol><li>標題沒有錯字</li><li>獎金和日期是對的</li><li>按鈕按了有反應</li><li>沒有真的明星、球隊標誌、別家公司的商標</li></ol>', ok: '四個都沒問題。' },
+						{ t: '跟 AI 說要上傳', d: '<p>它會先列出這次改了什麼，再問你可不可以。</p>', say: '上傳這次做的東西，好了給我連結。', ok: 'AI 問你要不要上傳。' },
+						{ t: '看一下清單，再答應', d: '<p>清單裡有你沒做過的東西，先不要答應，問它「這是什麼？」</p>', say: '好，上傳。', ok: 'AI 給你一個連結，裡面有你的帳號名稱。' },
+						{ t: '用手機打開連結', d: '<p>要等幾分鐘才會變新的。還是舊的，就過一下再重新整理。</p><p>沒問題，就把連結傳給同事。</p>', ok: '手機上看到新的樣子。完成！' },
+					],
+				},
+				hand: {
+					name: '做完了，交給管理者',
+					sub: '把你做好的活動送回大家共用的那一份',
+					steps: [
+						{ t: '先確認做完了', d: '<p>要先做過「給同事看」，而且大家都說可以了。</p>', ok: '你知道要交哪一個活動、選第幾個版本。' },
+						{ t: '請 AI 幫你送出去', d: '<p>把空格改成你的活動名稱。</p>', say: '把我做好的＿＿＿＿活動送回原本的 eventSite，請管理者收下。只送這個活動，送出前先給我看內容。', ok: 'AI 問你內容對不對。' },
+						{ t: '看一下，沒錯就答應', d: '<p>只能有你做的那個活動。有別的東西，就問它「這是什麼？」</p>', say: '內容沒錯，送出。', ok: 'AI 給你一個 github.com 的連結。' },
+						{ t: '把連結傳給管理者', d: '<p>他看過按下「收下」，你的活動就會出現在大家的網站。他要你改的話，改完再請 AI 重新送一次就好。</p>', ok: '管理者回你「收到了」。' },
+					],
+				},
+				style: {
+					name: '看起來很像 AI 做的',
+					sub: '塑膠感、錯字、每頁都長一樣',
+					steps: [
+						{ t: '先找出哪裡怪', d: '<p>把圖放大，看看有沒有這些：</p><ul><li>字少一筆，或花紋像字又不是字</li><li>表面像塑膠或蠟</li><li>裝飾說不出是什麼東西</li><li>左右兩邊一模一樣</li><li>主圖和按鈕不像同一套</li><li>三個版本只有顏色不同</li></ul>', ok: '你說得出哪一張圖、哪裡怪。' },
+						{ t: '說材質，不要說形容詞', d: '<p>「更高級、更漂亮」AI 只會加更多裝飾。說出像什麼東西，它才畫得準：</p><ul><li>不要說「按鈕高級一點」，改說「像切過的藍寶石，兩端是尖的」</li><li>不要說「背景華麗一點」，改說「上面有紅燈籠，下面留空」</li></ul>', ok: '你想好要像什麼東西。' },
+						{ t: '選要重做的圖', ask: ['spot', 'kind', 'faults', 'wish'] },
+						{ t: '複製，貼給 AI', d: '<p>按「複製」，貼給 AI。有截圖就一起附上。</p>', out: 'image', ok: 'AI 只重做那一張，舊圖還留著。' },
+						{ t: '三個版本排在一起看', d: '<p>瞇起眼睛看，不管顏色，三個版本還分得出來嗎？分不出來，就貼這句話。</p>', say: '三個版本太像了。照 event-style 重新檢查題材、明暗、材質、按鈕造型和排版，先告訴我你打算怎麼拉開差別，我同意再做。', ok: '一眼就看得出是三種風格。' },
+					],
+				},
+				help: {
+					name: '怪怪的，怎麼辦',
+					sub: '網頁打不開、越改越醜、AI 說不清楚',
+					steps: [
+						{ t: '先不要緊張', d: '<p>上傳過的東西都找得回來。不要關視窗，先把畫面截圖。</p>', ok: '你有一張截圖。' },
+						{ t: '選一個最像的情況', pick: [['網頁打不開', '網頁打不開，幫我重新打開。'], ['改了卻沒有變', '我看到的還是舊的，幫我看看是哪裡出問題。'], ['越改越醜', '先停。告訴我最近有哪幾個版本，我要選一個變回去。'], ['標題有錯字', '標題有錯字，正確的是：＿＿＿＿。只重畫這一張。'], ['跟同事改到同一個地方', '先不要動。告訴我是誰改了什麼，我去問他。'], ['AI 說得不清楚', '請換個簡單的說法，再說明一次。'], ['AI 一直說英文', '請用繁體中文，並重新讀一次 AGENTS.md。'], ['電腦變很慢', '先全部停下來，把沒用到的東西關掉。']], ok: 'AI 告訴你發生什麼事，也告訴你怎麼做。' },
+						{ t: '試兩次還是不行', d: '<p>找管理者，給他兩樣東西：</p><ol><li>畫面的截圖</li><li>你最後跟 AI 說的那句話</li></ol>', ok: '有人來幫你了。' },
+					],
+				},
+			};
 
-			// 修改單產生器
-			const form = document.getElementById('req');
-			const out = document.querySelector('#out span');
-			function build() {
-				const f = form.elements;
-				const v = (k, d) => f[k].value.trim() || d;
-				out.textContent = `請修改：${v('event', '（哪個活動）')}，${f.ver.value}，${f.dev.value}\n位置：${v('pos', '（哪個位置）')}\n現在：${v('now', '（現在怎樣）')}\n想要：${v('want', '（想要怎樣）')}\n只改這個地方，改完給我連結。`;
+			const CHECK = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14"/><path d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke-width="3"/></svg>';
+			const $ = (id) => document.getElementById(id);
+			const el = (tag, props = {}, ...kids) => {
+				const n = Object.assign(document.createElement(tag), props);
+				n.append(...kids);
+				return n;
+			};
+
+			// 複製：新寫法被瀏覽器拒絕時改用舊寫法，再不行就選取文字讓使用者自己複製
+			async function copy(node, btn) {
+				const old = btn.textContent;
+				let ok = true;
+				try {
+					await navigator.clipboard.writeText(node.textContent);
+				} catch {
+					getSelection().selectAllChildren(node);
+					ok = document.execCommand('copy');
+					if (ok) getSelection().removeAllRanges();
+				}
+				btn.textContent = ok ? '複製好了' : '請自己複製選起來的字';
+				setTimeout(() => (btn.textContent = old), 1800);
 			}
-			form.addEventListener('input', build);
-			form.addEventListener('submit', (e) => e.preventDefault());
-			build();
+			// 記住使用者填過的 GitHub 帳號，只存在他自己的瀏覽器
+			let me = '';
+			try {
+				me = localStorage.getItem('guide-me') || '';
+			} catch {}
+			function sayBox(text, who = '把這句話貼給 AI') {
+				const p = el('p');
+				const fill = () => (p.textContent = text.replaceAll('{me}', me || '你的帳號'));
+				fill();
+				const b = el('button', { type: 'button', textContent: '複製' });
+				b.addEventListener('click', () => copy(p, b));
+				const box = el('div', { className: 'say' }, el('small', { textContent: who }), p, b);
+				if (!text.includes('{me}')) return box;
+				const i = el('input', { id: 'f-me', value: me, placeholder: '例：amy-design', autocomplete: 'off', spellcheck: false });
+				i.addEventListener('input', () => {
+					me = i.value.trim().replace(/^@/, '');
+					try {
+						localStorage.setItem('guide-me', me);
+					} catch {}
+					fill();
+				});
+				return el('div', { className: 'form' }, el('label', {}, '你的 GitHub 帳號', i), box);
+			}
+
+			// 修改小幫手：四個空格組成一段話；填過的內容在換步驟後保留
+			const ans = { ev: '', where: '', now: '', want: '' };
+			function editForm() {
+				const box = sayBox('');
+				const p = box.querySelector('p');
+				const show = () => (p.textContent = `請幫我改「${ans.ev || '哪個活動、第幾個版本'}」的「${ans.where || '哪個地方'}」。\n現在：${ans.now || '＿＿＿＿'}\n我想要：${ans.want || '＿＿＿＿'}\n其他地方不要動，改好給我連結。`);
+				const row = (key, label, ph) => {
+					const i = el('input', { id: `f-${key}`, value: ans[key], placeholder: ph });
+					i.addEventListener('input', () => ((ans[key] = i.value.trim()), show()));
+					return el('label', {}, label, i);
+				};
+				show();
+				return el('div', { className: 'form' }, row('ev', '哪個活動、第幾個版本？', '例：聖誕活動，版本 3'), row('where', '哪個地方？', '例：手機版，標題下面那行字'), row('now', '現在怎麼了？', '例：字太淡，看不清楚'), row('want', '你想要怎樣？', '例：字大一點、深一點'), box);
+			}
+
+			function pickBox(list) {
+				const sel = el('select', { id: 'f-pick' }, ...list.map(([k]) => el('option', { textContent: k })));
+				const box = sayBox(list[0][1]);
+				sel.addEventListener('change', () => (box.querySelector('p').textContent = list[sel.selectedIndex][1]));
+				return el('div', { className: 'form' }, el('label', {}, '發生什麼事？', sel), box);
+			}
+
+			// ---------- 提示詞產生器：一步填一類，最後組成一整段 ----------
+			const ONE = {
+				play: { 說明型: '看說明、點按鈕領取', 轉盤: '轉盤抽獎', 簽到: '每天簽到', 收集: '收集東西換獎', 紅包: '點開紅包或禮盒', 賽事: '看賽事、排行榜' },
+				kind: { title: '標題字', hero: '主視覺', bg: '背景', btns: '按鈕', plaque: '區塊標題牌', icons: '小圖示', footer: '頁尾裝飾' },
+			};
+			const MANY = {
+				blocks: ['參與流程', '獎勵表', '參加資格', '我的記錄', '倒數時間', '客服或下載', '活動條款'],
+				states: ['未登入', '可以參加', '今天已參加', '資格不符', '活動已結束'],
+				faults: ['有錯字', '像塑膠', '裝飾太亂', '看起來很假', '和其他圖不像同一套', '跟別的版本太像', '像真實商標'],
+			};
+			const PLAY_DETAIL = {
+				說明型: '看完說明後點按鈕領取，重點是流程和獎勵一眼看懂。',
+				轉盤: '點按鈕轉動轉盤，停下後跳出中獎視窗並寫入記錄。獎項文字由程式畫上去，不要畫死在圖裡。',
+				簽到: '每天點一次簽到，今天可簽到的那格要最明顯，連續簽到有額外獎勵。',
+				收集: '每天得到一樣東西，收集冊看得出已有和還缺的，集滿可以兌換。',
+				紅包: '點一下就打開，有打開的動畫，再跳出得到的獎勵。',
+				賽事: '清楚列出對戰組合、時間和排行。隊伍用虛構名稱與圖案，不用真實隊徽。',
+			};
+			// 每種風格：名稱、參考活動的圖、顏色與材質、按鈕造型
+			const STYLES = [
+				['喜慶紅金', 'lunar-new-year-playful/img/v1', '朱紅、鎏金、少量米白；漆器與雕金', '四角如意雲紋的鎏金匾額'],
+				['尊貴黑金', 'vip-specialist/img/v1', '墨黑、香檳金；拉絲金屬與裝飾藝術線條', '四角斜切的雙層金屬牌'],
+				['午夜藍鑽', 'vip-specialist/img/v2', '深藍、冰藍、銀；切面寶石與絲絨', '兩端收尖的切面寶石'],
+				['香檳玫瑰', 'vip-specialist/img/v3', '玫瑰金、粉米、白；緞面與細金線', '四角內凹的細邊標籤牌'],
+				['薄荷清新', 'vip-yeechat-invite/img/v3', '薄荷綠、藍綠、白，少量黃；明亮輕盈', '兩角圓、兩角尖的葉片'],
+				['陽光金橙', 'vip-yeechat-invite/img/v1', '橙、金黃、奶油白；亮面與金邊', '兩端有金幣釘的厚邊長牌'],
+				['冰雪銀藍', 'christmas-event/img/v2', '銀白、冰藍、深夜藍；霜面與冰晶', '有切面的六角冰塊'],
+				['糖果可愛', 'christmas-event/img/v3', '粉紅、薄荷綠、奶白；薑餅與糖霜', '一圈波浪糖霜的餅乾'],
+				['霓虹街機', 'event_sign_in/img/v3', '紫、桃紅、亮青、深底；霓虹燈管', '斜切、有燈管外框的機台牌'],
+				['晴空海島', 'event_sign_in/img/v2', '天藍、沙色、白、珊瑚橘；木頭與海水', '下緣像海浪的木牌'],
+				['桃花國風', 'lunar-new-year-playful/img/v2', '桃粉、嫩綠、米白；宣紙與花瓣', '雲朵波浪邊的花箋'],
+				['叢林寶藏', 'jilifreespin/img/v3', '深綠、古金、石灰；苔石與藤蔓', '邊緣有缺口的石板'],
+				['月夜青瓷', '2026Crab/img/v2', '青瓷綠、月白、深藍；釉面瓷器', '兩端捲成如意雲頭的瓷牌'],
+				['熔岩鍛鐵', 'divine_shields/img/v3', '黑鐵、橘紅、暗金；鍛打金屬與火光', '四角有鉚釘的鍛鐵板'],
+			];
+			// 去除 AI 感的共用段落，完整做法在 event-style 技能
+			const CLEAN = ['寫具體材質和物件，不要只寫「精美、高級」', '要像專業遊戲美術團隊手繪的宣傳圖：造型明確、邊緣俐落', '不要塑膠或蠟的表面、沒有意義的裝飾、扭曲融化的細節、過量光暈', '同一個版本的圖用同一套顏色、材質和光線，像同一個人畫的', '裝飾物每個都要不一樣，不要複製或左右鏡射', '牌子和按鈕中間留空，文字由網頁放上去', '生圖後逐張放大檢查，有錯字、怪東西就重做，不要將就'];
+
+			// 每一題的問法；ph 是文字題的範例，沒有 ph 的是點選題
+			const ASK = {
+				name: { q: '活動名稱', ph: '例：中秋賞月送好禮' },
+				title: { q: '標題圖上的字（簡體）', ph: '例：中秋赏月' },
+				prize: { q: '獎勵是什麼？', ph: '例：最高 888 彩金' },
+				cta: { q: '主要按鈕寫什麼？', ph: '例：立即领取' },
+				url: { q: '原本的活動網址', ph: '沒有就留空' },
+				play: { q: '怎麼玩？' },
+				fun: { q: '想加什麼好玩的效果？', ph: '例：點月亮會掉下很多月餅' },
+				blocks: { q: '要有哪些區塊？（可以選很多個）' },
+				states: { q: '會遇到哪些情況？（可以選很多個）' },
+				styles: { q: '照順序點三種' },
+				mood: { q: '還有什麼想法？', ph: '例：要有月亮和兔子，年輕一點' },
+				avoid: { q: '不要出現什麼？', ph: '例：不要紅色、不要人物' },
+				spot: { q: '哪個活動、第幾個版本？', ph: '例：聖誕活動，版本 2' },
+				kind: { q: '哪一張圖？' },
+				faults: { q: '哪裡不好？（可以選很多個）' },
+				wish: { q: '想要變成什麼樣子？', ph: '例：按鈕像一片冰塊，兩端有小雪花' },
+			};
+			// 答案存在使用者自己的瀏覽器，重新整理不會不見
+			const blank = () => ({ name: '', title: '', prize: '', cta: '', url: '', play: '說明型', fun: '', blocks: ['參與流程', '獎勵表', '活動條款'], states: ['未登入', '可以參加', '活動已結束'], styles: [], mood: '', avoid: '', spot: '', kind: 'title', faults: [], wish: '' });
+			let brief = blank();
+			try {
+				Object.assign(brief, JSON.parse(localStorage.getItem('guide-brief') || '{}'));
+			} catch {}
+			function keep() {
+				try {
+					localStorage.setItem('guide-brief', JSON.stringify(brief));
+				} catch {}
+			}
+
+			function newPrompt() {
+				const ask = [];
+				const line = (label, v) => {
+					if (v) return `- ${label}：${v}\n`;
+					ask.push(label);
+					return '';
+				};
+				const play = brief.play;
+				const list = (name) => brief[name].join('、');
+				let t = '請幫我做一個新的活動頁，依照專案裡的 AGENTS.md、event-new 和 event-style 來做。\n\n【活動內容】\n';
+				t += line('活動名稱', brief.name) + line('標題圖上的字', brief.title && `「${brief.title}」（一個字都不能錯）`) + line('獎勵', brief.prize) + line('主要按鈕', brief.cta && `「${brief.cta}」`);
+				if (brief.url) t += `- 原本的頁面：${brief.url}（文案、數字和條款照原頁，圖片全部重做）\n`;
+				else ask.push('活動文案與條款');
+				if (t.endsWith('【活動內容】\n')) t += '還沒決定，請先問我。\n';
+				t += `\n【玩法】\n${ONE.play[play]}：${PLAY_DETAIL[play]}\n`;
+				if (brief.fun) t += `互動效果：${brief.fun}。按了才有反應，平常保持安靜。\n`;
+				t += `\n【頁面區塊】\n${list('blocks') || '由你建議'}。每個區塊用不同的版型，不要全部都是一樣的卡片。\n`;
+				t += `\n【要做出的情況】\n${list('states') || '由你建議'}。右下角放切換列，讓我看到每一種。\n`;
+				t += '\n【三個版本的風格】\n';
+				brief.styles.forEach((i, n) => (t += `版本 ${n + 1}「${STYLES[i][0]}」：${STYLES[i][2]}。按鈕做成${STYLES[i][3]}。\n`));
+				if (brief.styles.length < 3) t += `${brief.styles.length ? `其餘 ${3 - brief.styles.length} 個` : '三個'}版本請你提議，風格要差很多。\n`;
+				t += '三個版本的題材、明暗、材質、按鈕造型和排版都要不同，不能只換顏色。風格名稱只是方向，畫面要配合這次的活動，不要照抄做過的。\n';
+				if (brief.mood) t += `另外：${brief.mood}。\n`;
+				t += `\n【不要出現】\n${brief.avoid ? `${brief.avoid}；` : ''}真實名人、隊徽、商標，也不要一直飄落的東西。\n`;
+				t += `\n【不要有 AI 做的感覺】\n${CLEAN.map((c) => `- ${c}`).join('\n')}\n`;
+				t += '\n【怎麼進行】\n';
+				const steps = [];
+				if (ask.length) steps.push(`我還沒提供：${ask.join('、')}。請先問我，一次問一題，並給我建議答案。`);
+				steps.push('先用簡單的話說明三個版本各長什麼樣子，我同意後再生圖。', '先給我看標題和主視覺，我確認後再排版。', '電腦版和手機版都從頭看到尾檢查過，再給我三個連結。', '頁面上的字用簡體中文，跟我說話用繁體中文。', '沒有我的同意不要上傳。');
+				return t + steps.map((s, i) => `${i + 1}. ${s}`).join('\n');
+			}
+			const KIND_RULE = {
+				title: '字一個都不能錯，逐字檢查筆畫；除了標題字，圖上不要有別的文字。',
+				hero: '只講一件事，主體佔畫面九成，物件逐一說清楚，不要堆滿裝飾。',
+				bg: '電腦橫式和手機直式都要做，下半部保持平靜，文字放上去才看得清楚。',
+				btns: '主要和次要按鈕一起做，外形一致；不要圓角膠囊形，中間完全留空。',
+				plaque: '中間完全留空，裝飾只放在最左和最右兩端。',
+				icons: '整組一起重做，大小、光線和材質一致，圖上不要有文字。',
+				footer: '每個物件都不一樣，兩側高、中間低，不要左右鏡射。',
+			};
+			function imagePrompt() {
+				const k = brief.kind;
+				const f = brief.faults;
+				let t = `請幫我重做一張圖，依照專案裡的 event-edit 和 event-style 來做。\n\n- 位置：${brief.spot || '（請先問我是哪個活動、第幾個版本）'}\n- 圖片：${ONE.kind[k]}\n`;
+				if (f.length) t += `- 現在的問題：${f.join('、')}\n`;
+				t += `- 想要的樣子：${brief.wish || '請你看過這個版本的其他圖，提議兩種做法讓我選'}\n`;
+				t += `\n【這種圖要注意】\n${KIND_RULE[k]}\n\n【不要有 AI 做的感覺】\n${CLEAN.slice(0, 5).map((c) => `- ${c}`).join('\n')}\n`;
+				return `${t}\n【怎麼進行】\n1. 先看同一個版本的其他圖，顏色、材質和光線要配得起來。\n2. 只重做這一張，其他不要動；舊圖改名留著。\n3. 做好後放大檢查，再放回頁面，電腦版和手機版都看過。\n4. 給我連結，並告訴我改了什麼。沒有我的同意不要上傳。`;
+			}
+
+			// 畫出一題：文字題是輸入框，其他是可以點的方塊
+			function question(key) {
+				const { q, ph } = ASK[key];
+				if (ph) {
+					const i = el('input', { id: `f-${key}`, value: brief[key], placeholder: ph, autocomplete: 'off' });
+					i.addEventListener('input', () => ((brief[key] = i.value.trim()), keep()));
+					return el('label', {}, q, i);
+				}
+				const one = Boolean(ONE[key]);
+				const list = key === 'styles' ? STYLES.map((s, i) => [i, s[0]]) : one ? Object.entries(ONE[key]) : MANY[key].map((t) => [t, t]);
+				const box = el('div', { className: key === 'styles' ? 'styles' : 'chips' });
+				const tags = [];
+				const mark = () => tags.forEach(({ input, em }, i) => {
+					const n = brief.styles.indexOf(i);
+					input.checked = n >= 0;
+					em.hidden = n < 0;
+					em.textContent = `版本 ${n + 1}`;
+				});
+				for (const [value, text] of list) {
+					const input = el('input', { type: one ? 'radio' : 'checkbox', name: key, checked: one ? brief[key] === value : brief[key].includes(value) });
+					const face = el('span', {}, text);
+					const label = el('label', {}, input, face);
+					if (key === 'styles') {
+						const dir = `../${STYLES[value][1]}`;
+						const pic = el('i', {}, el('img', { src: `${dir}/title.png`, alt: '' }));
+						pic.style.backgroundImage = `url(${dir}/bg.jpg)`;
+						face.replaceChildren(pic, el('b', { textContent: text }));
+						const em = el('em');
+						label.append(em);
+						tags.push({ input, em });
+					}
+					input.addEventListener('change', () => {
+						if (one) brief[key] = value;
+						else if (brief[key].includes(value)) brief[key] = brief[key].filter((v) => v !== value);
+						// 風格最多三種，再點新的會換掉最後一種
+						else brief[key] = [...(key === 'styles' ? brief[key].slice(0, 2) : brief[key]), value];
+						mark();
+						keep();
+					});
+					box.append(label);
+				}
+				mark();
+				const wrap = el('div', { className: 'q' }, el('b', { id: `q-${key}`, textContent: q }), box);
+				box.setAttribute('role', one ? 'radiogroup' : 'group');
+				box.setAttribute('aria-labelledby', `q-${key}`);
+				return wrap;
+			}
+			function outBox(kind) {
+				const box = sayBox(kind === 'new' ? newPrompt() : imagePrompt());
+				box.classList.add('long');
+				box.querySelector('p').tabIndex = 0;
+				const clear = el('button', { type: 'button', className: 'link', textContent: '清空，重新填' });
+				clear.addEventListener('click', () => {
+					brief = blank();
+					keep();
+					const [key] = location.hash.slice(1).split('-');
+					go(`${key}-${TASKS[key].steps.findIndex((s) => s.ask) + 1}`);
+				});
+				return el('div', { className: 'form' }, box, clear);
+			}
+
+			// 換步驟：改網址後立刻重畫，不等瀏覽器通知，避免按鈕還停在上一步的動作
+			let shown = null;
+			function go(hash) {
+				location.hash = hash;
+				render();
+			}
+			// 網址井號後面記錄任務與步驟，重新整理或按瀏覽器上一頁都不會迷路
+			function render() {
+				if (shown === location.hash) return;
+				shown = location.hash;
+				const [key, n] = location.hash.slice(1).split('-');
+				const task = TASKS[key];
+				$('home').hidden = Boolean(task);
+				$('task').hidden = !task;
+				if (!task) return;
+				const total = task.steps.length;
+				const i = Math.min(total, Math.max(1, Number(n) || 1));
+				const s = task.steps[i - 1];
+				$('icon').src = `img/icon-${key}.webp`;
+				$('name').textContent = task.name;
+				$('prog').replaceChildren(...task.steps.map((_, x) => el('i', { className: x < i ? 'on' : '' })));
+				$('prog').setAttribute('aria-label', `第 ${i} 步，共 ${total} 步`);
+				$('toc').replaceChildren(
+					...task.steps.map((x, j) => {
+						const b = el('button', { type: 'button' }, el('span', { textContent: j + 1 }), el('span', { textContent: x.t }));
+						if (j + 1 === i) b.setAttribute('aria-current', 'step');
+						b.addEventListener('click', () => go(`${key}-${j + 1}`));
+						return el('li', {}, b);
+					}),
+				);
+				const h = el('h2', { textContent: s.t, tabIndex: -1 });
+				const kids = [h];
+				if (s.d) kids.push(el('div', { innerHTML: s.d }));
+				if (s.img) kids.push(el('img', { className: 'shot', src: `img/${s.img}.jpg`, alt: s.alt }));
+				if (s.say) kids.push(sayBox(s.say, s.who));
+				if (s.form) kids.push(editForm());
+				if (s.pick) kids.push(pickBox(s.pick));
+				if (s.ask) kids.push(el('div', { className: 'form' }, ...s.ask.map(question)));
+				if (s.out) kids.push(outBox(s.out));
+				if (s.ok) kids.push(el('div', { className: 'ok', innerHTML: CHECK }, el('p', { textContent: `這樣就對了：${s.ok}` })));
+				$('step').replaceChildren(...kids);
+				$('prev').textContent = i === 1 ? '回到選單' : '上一步';
+				$('prev').onclick = () => go(i === 1 ? '' : `${key}-${i - 1}`);
+				$('next').textContent = i === total ? '完成，回到選單' : s.ask ? '填好了，下一步' : '做好了，下一步';
+				$('next').onclick = () => go(i === total ? '' : `${key}-${i + 1}`);
+				scrollTo(0, 0);
+				h.focus({ preventScroll: true });
+			}
+
+			// 首頁依工作順序分三欄
+			const GROUPS = { 準備: ['first', 'daily', 'help'], 製作: ['make', 'edit', 'style'], 交件: ['share', 'hand'] };
+			for (const [title, keys] of Object.entries(GROUPS)) {
+				const box = el('section', {}, el('h2', { textContent: title }));
+				for (const key of keys) {
+					const t = TASKS[key];
+					const b = el('button', { type: 'button' }, el('i', {}, el('img', { src: `img/icon-${key}.webp`, alt: '', width: 420, height: 400 })), el('span', {}, el('b', { textContent: t.name }), el('small', { textContent: t.sub })));
+					b.addEventListener('click', () => go(`${key}-1`));
+					box.append(b);
+				}
+				$('menu').append(box);
+			}
+			// 首屏作品：代號、名稱、頁面、底色、亮色；light 代表背景是淺色，文字改深色
+			const WORKS = [
+				['2026Crab', '深秋賞蟹', 'v2-moon.html', '#06282f', '#f2b84b'],
+				['vip-specialist', '尊享線下特邀', 'v2-sapphire.html', '#0a1433', '#b7cbf5'],
+				['lunar-new-year-playful', '喜氣羊羊', 'v2-blossom.html', '#4d1422', '#ffbfb8', 'light'],
+				['nba_trends', 'NBA 賽事', 'v2-neon.html', '#130b2c', '#3fe3cf'],
+				['christmas-event', '聖誕樹', 'index.html', '#2b080a', '#f0b862'],
+				['rebate', '返水活動', 'v3-lagoon.html', '#033d46', '#ffd152'],
+				['easterlottery', '復活節抽獎', 'index.html', '#19120a', '#e6bb6c'],
+				['divine_shields', '神之盾', 'v3-forge.html', '#1d0a06', '#ff9a52'],
+			];
+			function showWork(id, first) {
+				const w = WORKS.find((x) => x[0] === id) || WORKS[0];
+				const [key, name, page, deep, accent, light] = w;
+				const root = document.documentElement.style;
+				root.setProperty('--deep', deep);
+				root.setProperty('--accent', accent);
+				root.setProperty('--art', `url(img/works/${key}-bg.webp)`);
+				root.setProperty('--hero-ink', light ? deep : '#fff');
+				root.setProperty('--cta', light ? deep : accent);
+				root.setProperty('--cta-ink', light ? '#fff' : deep);
+				$('hero').classList.toggle('dark', !light);
+				$('obj').src = `img/works/${key}-hero.webp`;
+				$('open').href = `../${key}/${page}`;
+				$('open').textContent = `打開「${name}」這一頁`;
+				[...$('strip').children].forEach((b, i) => b.setAttribute('aria-pressed', WORKS[i] === w));
+				if (first) return;
+				// 換作品時淡入一次，平常不動
+				for (const n of [$('bg'), $('obj')]) {
+					n.classList.remove('swap');
+					void n.offsetWidth;
+					n.classList.add('swap');
+				}
+				try {
+					localStorage.setItem('guide-work', key);
+				} catch {}
+			}
+			for (const [key, name] of WORKS) {
+				const b = el('button', { type: 'button', title: name }, el('img', { src: `img/works/${key}-thumb.webp`, alt: name, width: 320, height: 200 }));
+				b.addEventListener('click', () => showWork(key));
+				$('strip').append(b);
+			}
+			let saved = '';
+			try {
+				saved = localStorage.getItem('guide-work') || '';
+			} catch {}
+			showWork(saved, true);
+			// 滑鼠移動時前後景錯開一點點，做出景深；觸控與減少動態時不啟用
+			if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+				$('hero').addEventListener('pointermove', (e) => {
+					$('hero').style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));
+					$('hero').style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
+				});
+			}
+			$('go-make').addEventListener('click', () => go('make-1'));
+			$('go-first').addEventListener('click', () => go('first-1'));
+			$('back').addEventListener('click', () => go(''));
+			addEventListener('hashchange', render);
+			render();
 		</script>
 	</body>
 </html>

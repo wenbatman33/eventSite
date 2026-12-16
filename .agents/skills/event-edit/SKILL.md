@@ -17,7 +17,7 @@ description: 修改已存在的活動頁，或把改壞的東西復原。使用�
    | 某版本的顏色 | `scripts/build_pages.py` 該版本的 `vars`，再重跑 |
    | 間距、大小、排列 | `page.css` |
    | 互動、獎勵數字、假資料 | `assets/` 裡該活動的腳本 |
-   | 圖片 | `scripts/theme_manifest.json` 調提示詞後重生；舊圖改名保留在 `raw/` |
+   | 圖片 | `scripts/theme_manifest.json` 照 `event-style` 調提示詞後重生；舊圖改名保留在 `raw/` |
 
    重跑 `build_pages.py` 前，先確認產出的 HTML 沒有被人手改過（重跑後看差異是否只有預期的部分）。較早的活動若沒有範本，直接改 HTML，並告訴使用者。
 4. **只改被要求的**。看到其他問題就列出來問，不要順手改掉。
