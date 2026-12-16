@@ -5,8 +5,10 @@
 這個專案用來製作活動頁的改版靜態設計稿：先用靜態 HTML 做出數個版本讓使用者挑選，選定後才回到正式專案實作。
 `event0061/` 是第一個完成的活動；說明型活動頁（沒有轉盤這類主要道具）以較新的 `vip-specialist/`、`vip-yeechat-invite/` 為參考實作，新活動照它們的結構與流程做。
 
-- 正式專案（Nuxt）：`/Users/batman_work/workspace3.0/globe/pwa_nuxt_source`
-- 遠端倉庫：https://github.com/wenbatman33/eventSite
+- 正式專案（Nuxt）：`/Users/batman_work/workspace3.0/globe/pwa_nuxt_source`（只有部分電腦有；路徑不存在時，改請使用者提供原頁截圖與文案）
+- 遠端倉庫：https://github.com/wenbatman33/eventSite（公開）
+- 線上預覽：https://wenbatman33.github.io/eventSite/ ，推送到 `main` 後自動更新，任何人都看得到
+- 給設計師與 PM 的教學：`guide/index.html`
 
 ## 資料夾結構
 
@@ -15,6 +17,9 @@
 ├── index.html              總覽頁，每個活動一段，列出該活動的所有版本
 ├── AGENTS.md               本規則檔（Codex 讀取）
 ├── CLAUDE.md               只有一行，引用 AGENTS.md（Claude Code 讀取）
+├── guide/                  給設計師與 PM 的操作教學頁
+├── .agents/skills/         工作技能（Codex 讀取，內容只改這裡）
+├── .claude/skills/         同名技能，只引用上面那份（Claude Code 讀取）
 └── event00XX/              每個活動一個資料夾，以正式專案的活動代號命名
     ├── index.html          版本 1
     ├── v2-<主題>.html      版本 2、3…（由範本產生，不要手改）
@@ -103,6 +108,30 @@
 - 刪除檔案前先列出「刪」與「留」，用檔案級別指令逐一刪除；圖片替換時舊的原圖改名保留在 `raw/`。
 - commit 與 push 都要先問過使用者，不可自行推版。
 - `.DS_Store` 與生圖紀錄檔（`*.out`）不進版控。
+
+## 工作技能
+
+| 使用者會說 | 技能 |
+|---|---|
+| 開工、拿最新版、檢查環境 | `event-start` |
+| 做新活動 | `event-new` |
+| 修改、換圖、改回去 | `event-edit` |
+| 檢查、可以交了嗎 | `event-check` |
+| 上傳、推版、給同事看 | `event-publish` |
+
+使用者不需要記技能名稱，聽到對應的需求就主動使用。流程有變時改 `.agents/skills/`；名稱或 description 有變時，`.claude/skills/` 的同名檔案要一起改。
+
+## 與設計師、PM 協作
+
+這個專案由不寫程式的設計師與 PM 維護，預設對方不懂 Git、終端機與程式碼。
+
+- **用白話回報**：說「存成一個版本」「上傳」「拿最新版」，不要說 commit、push、rebase；說「聖誕活動的手機版」，不要只丟檔名。不要貼程式碼或整段錯誤訊息，改說發生什麼事、影響什麼、接下來怎麼做。
+- **不要叫使用者打指令**：能代做的直接做。只有登入、授權、付費、輸入密碼要請對方自己來，並說明要按哪裡。
+- **問題一次問完**，附上建議選項；能自己合理決定的就決定，並在回報時說明。
+- **改之前說要改什麼，改完給連結**，讓對方用看的確認，不要請對方讀程式碼。
+- **先保住東西再動手**：不可使用 `rm -rf`、`git reset --hard`、`git clean`、`git push --force`。看到不認得的檔案或修改，可能是別人做到一半的，先問。
+- **一個活動同時只由一個人改**。開工先拿最新版，收工前上傳。
+- **沒做到的要講**：沒看過的畫面、沒測過的功能、自己補上的文案，都要明確告訴對方。
 
 ## 溝通
 

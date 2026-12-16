@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh-Hant">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>活動頁製作教學</title>
+		<style>
+			/* 版面：左側目錄固定、右側單欄內文；紅色代表「你」、藍色代表「AI」 */
+			:root {
+				color-scheme: light;
+				--bg: #eef1f4;
+				--paper: #ffffff;
+				--ink: #16212c;
+				--soft: #566473;
+				--line: #d3dae1;
+				--you: #c8321f;
+				--you-bg: #fdeeea;
+				--ai: #1c5aa8;
+				--ai-bg: #e8f0fa;
+				--font: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+			}
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			html {
+				scroll-behavior: smooth;
+				scroll-padding-top: 24px;
+			}
+			body {
+				font: 16px/1.75 var(--font);
+				color: var(--ink);
+				background: var(--bg);
+			}
+			a {
+				color: var(--ai);
+			}
+			:focus-visible {
+				outline: 3px solid var(--ai);
+				outline-offset: 2px;
+			}
+			.page {
+				display: grid;
+				grid-template-columns: 200px minmax(0, 780px);
+				justify-content: center;
+				gap: 56px;
+				padding: 48px 24px 96px;
+			}
+			.toc {
+				position: sticky;
+				top: 32px;
+				align-self: start;
+				display: grid;
+				gap: 2px;
+				font-size: 15px;
+			}
+			.toc a {
+				padding: 5px 12px;
+				border-left: 3px solid var(--line);
+				color: var(--soft);
+				text-decoration: none;
+			}
+			.toc a:hover {
+				border-color: var(--ai);
+				color: var(--ink);
+			}
+			main {
+				display: grid;
+				gap: 64px;
+				min-width: 0;
+			}
+			section {
+				display: grid;
+				gap: 18px;
+				min-width: 0;
+			}
+			h1 {
+				font-size: 38px;
+				line-height: 1.3;
+				font-weight: 800;
+				text-wrap: balance;
+			}
+			h2 {
+				padding-top: 14px;
+				border-top: 3px solid var(--ink);
+				font-size: 26px;
+				line-height: 1.4;
+				font-weight: 800;
+			}
+			h3 {
+				margin-top: 10px;
+				font-size: 18px;
+			}
+			.lead {
+				font-size: 18px;
+				color: var(--soft);
+			}
+			ul,
+			ol {
+				padding-left: 1.4em;
+			}
+			li + li {
+				margin-top: 6px;
+			}
+			.shots {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 12px;
+			}
+			.shots a {
+				display: grid;
+				place-items: center;
+				aspect-ratio: 3 / 2;
+				border-radius: 8px;
+				background-position: top center;
+				background-size: cover;
+			}
+			.shots img {
+				width: 78%;
+			}
+			.cap {
+				font-size: 14px;
+				color: var(--soft);
+			}
+			.roles {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 16px;
+			}
+			.roles > div {
+				display: grid;
+				align-content: start;
+				gap: 8px;
+				padding: 20px;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				background: var(--paper);
+			}
+			.roles h3 {
+				margin: 0;
+			}
+			/* 可以直接複製給 AI 的話 */
+			.say {
+				position: relative;
+				padding: 16px 84px 16px 18px;
+				border-left: 4px solid var(--you);
+				background: var(--paper);
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+			.copy {
+				position: absolute;
+				top: 12px;
+				right: 12px;
+			}
+			button {
+				padding: 5px 14px;
+				border: 1px solid var(--ink);
+				border-radius: 6px;
+				background: var(--paper);
+				font: 700 14px/1.6 var(--font);
+				color: var(--ink);
+				cursor: pointer;
+			}
+			button:hover {
+				background: var(--ink);
+				color: #fff;
+			}
+			/* 流程：每一步標出誰做 */
+			.flow {
+				display: grid;
+				gap: 0;
+				padding: 0;
+				list-style: none;
+				counter-reset: s;
+				border-top: 1px solid var(--line);
+			}
+			.flow li {
+				display: grid;
+				grid-template-columns: 34px 52px minmax(0, 1fr);
+				gap: 12px;
+				margin: 0;
+				padding: 16px 0;
+				border-bottom: 1px solid var(--line);
+			}
+			.flow li::before {
+				counter-increment: s;
+				content: counter(s);
+				font-size: 22px;
+				line-height: 1.25;
+				font-weight: 800;
+				font-variant-numeric: tabular-nums;
+			}
+			.flow p {
+				color: var(--soft);
+			}
+			.who {
+				align-self: start;
+				border-radius: 4px;
+				text-align: center;
+				font-size: 14px;
+				font-weight: 700;
+			}
+			.who--you {
+				background: var(--you-bg);
+				color: var(--you);
+			}
+			.who--ai {
+				background: var(--ai-bg);
+				color: var(--ai);
+			}
+			.table {
+				overflow-x: auto;
+			}
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				background: var(--paper);
+			}
+			th,
+			td {
+				padding: 11px 14px;
+				border: 1px solid var(--line);
+				text-align: left;
+				vertical-align: top;
+			}
+			th {
+				background: #e2e8ee;
+				font-size: 15px;
+				white-space: nowrap;
+			}
+			.warn {
+				padding: 16px 18px;
+				border: 2px solid var(--you);
+				border-radius: 8px;
+				background: var(--you-bg);
+			}
+			form {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 14px;
+				padding: 20px;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				background: var(--paper);
+			}
+			label {
+				display: grid;
+				gap: 4px;
+				font-size: 15px;
+				font-weight: 700;
+			}
+			.wide {
+				grid-column: 1 / -1;
+			}
+			input,
+			select,
+			textarea {
+				width: 100%;
+				padding: 9px 11px;
+				border: 1px solid #9aa7b4;
+				border-radius: 6px;
+				background: #fff;
+				font: 16px/1.5 var(--font);
+				color: var(--ink);
+			}
+			.checks {
+				padding: 0;
+				list-style: none;
+			}
+			.checks label {
+				display: flex;
+				gap: 10px;
+				font-size: 16px;
+				font-weight: 400;
+			}
+			.checks input {
+				flex: none;
+				width: 20px;
+				height: 20px;
+				margin-top: 4px;
+			}
+			@media (max-width: 900px) {
+				.page {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 32px;
+					padding: 28px 16px 64px;
+				}
+				.toc {
+					position: static;
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+			}
+			@media (max-width: 560px) {
+				h1 {
+					font-size: 29px;
+				}
+				.roles,
+				form {
+					grid-template-columns: minmax(0, 1fr);
+				}
+				.say {
+					padding: 54px 14px 16px;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="page">
+			<nav class="toc" aria-label="目錄">
+				<a href="#role">先選你的角色</a>
+				<a href="#setup">第一次設定</a>
+				<a href="#daily">每天開工與收工</a>
+				<a href="#new">做一個新活動</a>
+				<a href="#edit">提出修改</a>
+				<a href="#check">交稿前檢查</a>
+				<a href="#publish">上傳與分享</a>
+				<a href="#trouble">出狀況怎麼辦</a>
+				<a href="#rules">不能做的事</a>
+				<a href="#words">名詞對照</a>
+			</nav>
+
+			<main>
+				<section>
+					<h1>不會寫程式，也能做活動頁</h1>
+					<p class="lead">你負責決定要做什麼、看成品好不好；AI 負責生圖、寫程式、檢查和上傳。你只需要用中文跟它說話。</p>
+					<div class="shots">
+						<a href="../christmas-event/index.html" style="background-image: url(../christmas-event/img/v1/bg.jpg)"><img src="../christmas-event/img/v1/title.png" alt="聖誕活動版本 1：壁爐紅金" /></a>
+						<a href="../christmas-event/v2-frost.html" style="background-image: url(../christmas-event/img/v2/bg.jpg)"><img src="../christmas-event/img/v2/title.png" alt="聖誕活動版本 2：冰雪銀藍" /></a>
+						<a href="../christmas-event/v3-candy.html" style="background-image: url(../christmas-event/img/v3/bg.jpg)"><img src="../christmas-event/img/v3/title.png" alt="聖誕活動版本 3：糖果工坊" /></a>
+					</div>
+					<p class="cap">每個活動都做三個風格不同的版本，挑一個再交給工程師。點圖可以看實際頁面，全部活動在<a href="../index.html">總覽頁</a>。</p>
+				</section>
+
+				<section id="role">
+					<h2>先選你的角色</h2>
+					<div class="roles">
+						<div>
+							<h3>我只看稿、提意見</h3>
+							<p>不用安裝任何東西，也不用 GitHub 帳號。打開<a href="../index.html">總覽頁</a>看稿，再用「<a href="#edit">提出修改</a>」的表單整理意見，傳給負責製作的同事。</p>
+						</div>
+						<div>
+							<h3>我要自己動手做</h3>
+							<p>從「<a href="#setup">第一次設定</a>」開始，只要做一次。之後每天照「<a href="#daily">開工與收工</a>」走。</p>
+						</div>
+					</div>
+					<h3>Claude 和 Codex 用哪一個？</h3>
+					<p>兩個讀的是同一份規則，挑習慣的就好，做到一半也能換。差別只有生圖：圖片都是由 Codex 產生的，所以<b>用 Claude 的人，電腦上也要安裝並登入 Codex</b>。</p>
+				</section>
+
+				<section id="setup">
+					<h2>第一次設定</h2>
+					<p>建議找專案管理者陪你做這一次。</p>
+					<ol class="flow">
+						<li><span class="who who--you">你</span><div><b>申請 GitHub 帳號，把帳號名稱傳給專案管理者</b><p>GitHub 是放檔案的雲端。管理者把你加入後，到信箱收邀請信並按接受。</p></div></li>
+						<li><span class="who who--you">你</span><div><b>安裝 Claude 桌面版或 Codex，並登入</b><p>用 Claude 的人，Codex 也要裝。</p></div></li>
+						<li><span class="who who--you">你</span><div><b>在「文件」裡建一個空資料夾，用 Claude 或 Codex 打開它</b><p>Claude 桌面版請切到 Code 分頁再選資料夾。</p></div></li>
+						<li><span class="who who--you">你</span><div><b>貼上這段話</b><div class="say">我不會寫程式，請全程用中文和白話帶我。
+請把 https://github.com/wenbatman33/eventSite 下載到這個資料夾裡，讀完裡面的 AGENTS.md，再照 event-start 檢查這台電腦缺什麼。
+要安裝東西前先告訴我用途；需要我登入的步驟，告訴我要按哪裡。</div></div></li>
+						<li><span class="who who--ai">AI</span><div><b>下載檔案、檢查電腦、安裝缺少的工具</b><p>檔案很多，下載需要等一下。跳出詢問視窗時先看說明，看不懂就問它「這是要做什麼？」</p></div></li>
+						<li><span class="who who--you">你</span><div><b>改為打開下載好的 eventSite 資料夾，說「開工」</b><p>之後每次都開這個資料夾，AI 才讀得到專案規則。看到預覽頁打開，就設定完成了。</p></div></li>
+					</ol>
+				</section>
+
+				<section id="daily">
+					<h2>每天開工與收工</h2>
+					<h3>開工時</h3>
+					<div class="say">開工。拿最新版，打開預覽，告訴我最近改了什麼。</div>
+					<h3>收工時</h3>
+					<div class="say">今天先到這裡。幫我檢查，再整理今天改了什麼，問我要不要上傳。</div>
+					<p>沒有上傳的修改只存在你的電腦裡，同事看不到。<b>同一個活動，同一時間只由一個人改</b>，開始前先在群組說一聲。</p>
+					<p>換一個活動時，開一個新的對話。對話太長，AI 容易忘記前面說過的事。</p>
+				</section>
+
+				<section id="new">
+					<h2>做一個新活動</h2>
+					<p>把需求單填好貼給 AI。寫不出來的欄位留空，它會問你。</p>
+					<div class="say">做新活動，需求如下：
+
+活動名稱：
+活動代號（英文）：
+原頁網址（或附上桌機和手機截圖）：
+標題要寫的字（簡體，一字不差）：
+活動文案與條款：
+獎勵數字：
+有哪些狀態（例：未登入、可參加、已領取、已結束）：
+喜歡的風格、參考圖：
+不要出現的東西：
+希望完成日期：</div>
+					<ol class="flow">
+						<li><span class="who who--you">你</span><div><b>貼上需求單，附截圖</b><p>截圖可以直接拖進對話框。</p></div></li>
+						<li><span class="who who--ai">AI</span><div><b>把需求整理一遍，唸回給你</b></div></li>
+						<li><span class="who who--you">你</span><div><b>確認一：數字、標題、條款有沒有錯</b><p>標題會做成圖片，錯一個字就要重做。</p></div></li>
+						<li><span class="who who--ai">AI</span><div><b>提出三個美術方向</b></div></li>
+						<li><span class="who who--you">你</span><div><b>確認二：方向對不對</b><p>還沒生圖，這時候改最省事。三個方向要真的不一樣，不能只是換顏色。</p></div></li>
+						<li><span class="who who--ai">AI</span><div><b>生圖</b><p>一張約 1 分鐘，一個活動約 27 張，可以先去做別的事。</p></div></li>
+						<li><span class="who who--you">你</span><div><b>確認三：標題有沒有錯字、主視覺喜不喜歡</b><p>請把標題放大，一個字一個字看。</p></div></li>
+						<li><span class="who who--ai">AI</span><div><b>排版、做互動、檢查桌機和手機</b></div></li>
+						<li><span class="who who--you">你</span><div><b>打開三個連結看成品，提修改</b></div></li>
+					</ol>
+				</section>
+
+				<section id="edit">
+					<h2>提出修改</h2>
+					<p>說清楚「哪裡、現在怎樣、想要怎樣」，AI 通常一次就能改對。不用說像素，說感覺也可以，附截圖更好。</p>
+					<div class="table">
+						<table>
+							<tr><th>不容易懂</th><th>一聽就懂</th></tr>
+							<tr><td>按鈕怪怪的</td><td>三個版本的按鈕都長一樣，我希望每個版本造型不同</td></tr>
+							<tr><td>聖誕樹再有趣一點</td><td>點聖誕樹時，樹要抖動，還要掉很多份禮物，不是只掉一個</td></tr>
+							<tr><td>手機版壞了</td><td>版本 3 的手機版，複製按鈕蓋到領取 ID 了（附截圖）</td></tr>
+						</table>
+					</div>
+					<h3>修改單產生器</h3>
+					<form id="req">
+						<label>哪個活動<input id="f-event" name="event" placeholder="例：聖誕活動" /></label>
+						<label>哪個版本<select id="f-ver" name="ver"><option>三個版本都要</option><option>版本 1</option><option>版本 2</option><option>版本 3</option></select></label>
+						<label>桌機還是手機<select id="f-dev" name="dev"><option>桌機和手機都要</option><option>只有手機</option><option>只有桌機</option></select></label>
+						<label>哪個位置<input id="f-pos" name="pos" placeholder="例：標題下面那行字" /></label>
+						<label class="wide">現在怎樣<textarea id="f-now" name="now" rows="2" placeholder="例：字太淡，看不清楚"></textarea></label>
+						<label class="wide">想要怎樣<textarea id="f-want" name="want" rows="2" placeholder="例：加深色底，字再大一點"></textarea></label>
+					</form>
+					<div class="say" id="out"></div>
+					<h3>改完不喜歡</h3>
+					<div class="say">剛剛那個修改我不喜歡，請改回去，其他的保留。</div>
+				</section>
+
+				<section id="check">
+					<h2>交稿前檢查</h2>
+					<p>先請 AI 檢查，它會說明哪些看過、哪些沒看到。</p>
+					<div class="say">幫我做交稿前檢查，三個版本的桌機和手機都要從頭看到尾。沒檢查到的要明講。</div>
+					<p>下面這些要由你親自看，AI 可能會漏：</p>
+					<ul class="checks">
+						<li><label><input type="checkbox" id="c1" />標題圖片沒有錯字、缺筆畫</label></li>
+						<li><label><input type="checkbox" id="c2" />獎金、日期、客服帳號和原頁一致</label></li>
+						<li><label><input type="checkbox" id="c3" />用自己的手機打開，從頭捲到尾沒有跑版</label></li>
+						<li><label><input type="checkbox" id="c4" />主要按鈕都按過一次</label></li>
+						<li><label><input type="checkbox" id="c5" />右下角的「示意狀態」每個都切過</label></li>
+						<li><label><input type="checkbox" id="c6" />三個版本一眼就看得出差別</label></li>
+						<li><label><input type="checkbox" id="c7" />沒有真實商標、球隊隊徽、名人或真人照片</label></li>
+					</ul>
+					<p class="cap">手機要等上傳之後，用線上連結才打得開。電腦上的 localhost 連結只有你自己的電腦能看。</p>
+				</section>
+
+				<section id="publish">
+					<h2>上傳與分享</h2>
+					<div class="warn"><b>上傳後，任何人都看得到。</b>線上網址和檔案倉庫都是公開的。還不能曝光的活動，先不要上傳，也不要放進密碼、後台網址或會員資料。</div>
+					<ol class="flow">
+						<li><span class="who who--you">你</span><div><b>說要上傳</b><div class="say">上傳這次的修改，完成後給我線上連結。</div></div></li>
+						<li><span class="who who--ai">AI</span><div><b>列出這次改了什麼，問你要不要上傳</b></div></li>
+						<li><span class="who who--you">你</span><div><b>內容沒錯就回覆「好，上傳」</b><p>出現你沒改過的東西，先問清楚再答應。</p></div></li>
+						<li><span class="who who--ai">AI</span><div><b>上傳，確認線上已更新，給你連結</b><p>線上更新要等一下，看到舊畫面時重新整理。</p></div></li>
+						<li><span class="who who--you">你</span><div><b>把連結傳給同事</b><p>選定版本後，告訴工程師活動代號和版本就可以，例如「christmas-event 用版本 2」。</p></div></li>
+					</ol>
+				</section>
+
+				<section id="trouble">
+					<h2>出狀況怎麼辦</h2>
+					<p>每次上傳都會留下一個版本，上傳過的東西都找得回來。先別急著關掉視窗，把看到的畫面截圖給 AI。</p>
+					<div class="table">
+						<table>
+							<tr><th>狀況</th><th>跟 AI 說</th></tr>
+							<tr><td>預覽打不開</td><td>預覽打不開，幫我重新啟動。</td></tr>
+							<tr><td>改了但畫面沒變</td><td>我看到的還是舊畫面，幫我確認有沒有改到，再告訴我怎麼重新整理。</td></tr>
+							<tr><td>越改越糟</td><td>先停。列出最近幾個版本，我要選一個改回去。</td></tr>
+							<tr><td>跟同事改到同一個地方</td><td>先不要動，告訴我是誰改了什麼，我跟他討論。</td></tr>
+							<tr><td>圖片有錯字</td><td>標題第 3 個字錯了，應該是「下」，只重做這張圖。</td></tr>
+							<tr><td>看不懂 AI 在說什麼</td><td>我不懂程式，請用白話再說一次：發生什麼事、影響什麼、我要做什麼。</td></tr>
+							<tr><td>AI 開始用英文，或忘記規則</td><td>請用繁體中文，並重新讀一次 AGENTS.md。</td></tr>
+							<tr><td>電腦變得很慢</td><td>先停下所有工作，檢查有沒有沒關掉的瀏覽器或生圖程式。</td></tr>
+						</table>
+					</div>
+					<p>試兩次還是不行，就找專案管理者，附上截圖和你最後說的那句話。</p>
+				</section>
+
+				<section id="rules">
+					<h2>不能做的事</h2>
+					<ul>
+						<li><b>不要把密碼貼進對話。</b>需要登入時，自己在瀏覽器輸入。</li>
+						<li><b>不要自己刪除或改名資料夾。</b>請 AI 處理，它會先列出要刪的檔案給你確認。</li>
+						<li><b>看不懂的詢問不要按同意。</b>先問它要做什麼、能不能復原。</li>
+						<li><b>不要同時開很多個對話一起做。</b>最多兩個，否則電腦會卡住。</li>
+						<li><b>不要放真實的名人、隊徽、商標。</b>有授權的圖片先問專案管理者。</li>
+						<li><b>不要自己改寫條款。</b>條款和獎金以原頁或 PM 提供的為準。</li>
+					</ul>
+					<h3>想改變 AI 的習慣</h3>
+					<p>同一件事提醒過兩次，就請它寫進規則，之後所有人的 AI 都會照做：</p>
+					<div class="say">把這點寫進 AGENTS.md，以後都照這樣做：（寫下你的要求）</div>
+				</section>
+
+				<section id="words">
+					<h2>名詞對照</h2>
+					<p>平常用不到，AI 不小心說出來時可以查。</p>
+					<div class="table">
+						<table>
+							<tr><th>名詞</th><th>意思</th></tr>
+							<tr><td>GitHub、repo、倉庫</td><td>放這個專案所有檔案的雲端資料夾</td></tr>
+							<tr><td>pull</td><td>拿最新版，把同事上傳的東西下載回來</td></tr>
+							<tr><td>commit</td><td>存成一個版本，還在你的電腦裡</td></tr>
+							<tr><td>push、推版</td><td>上傳，線上會更新</td></tr>
+							<tr><td>conflict、衝突</td><td>兩個人改到同一個地方，要決定留哪一個</td></tr>
+							<tr><td>localhost</td><td>只有你的電腦看得到的預覽</td></tr>
+							<tr><td>RWD</td><td>桌機和手機各有適合的排版</td></tr>
+							<tr><td>AGENTS.md</td><td>寫給 AI 看的工作規則</td></tr>
+							<tr><td>技能（skill）</td><td>教 AI 做某件事的步驟，它聽到你的需求會自己使用</td></tr>
+						</table>
+					</div>
+				</section>
+			</main>
+		</div>
+
+		<script>
+			// 每一段「可以直接說的話」都加上複製按鈕
+			document.querySelectorAll('.say').forEach((box) => {
+				const text = document.createElement('span');
+				while (box.firstChild) text.append(box.firstChild);
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'copy';
+				btn.textContent = '複製';
+				btn.addEventListener('click', async () => {
+					try {
+						await navigator.clipboard.writeText(text.textContent);
+						btn.textContent = '已複製';
+					} catch {
+						// 新寫法被瀏覽器拒絕時，選取文字改用舊寫法；再不行就留著選取讓使用者自己按
+						getSelection().selectAllChildren(text);
+						const ok = document.execCommand('copy');
+						btn.textContent = ok ? '已複製' : '請手動複製';
+						if (ok) getSelection().removeAllRanges();
+					}
+					setTimeout(() => (btn.textContent = '複製'), 1800);
+				});
+				box.append(text, btn);
+			});
+
+			// 修改單產生器
+			const form = document.getElementById('req');
+			const out = document.querySelector('#out span');
+			function build() {
+				const f = form.elements;
+				const v = (k, d) => f[k].value.trim() || d;
+				out.textContent = `請修改：${v('event', '（哪個活動）')}，${f.ver.value}，${f.dev.value}\n位置：${v('pos', '（哪個位置）')}\n現在：${v('now', '（現在怎樣）')}\n想要：${v('want', '（想要怎樣）')}\n只改這個地方，改完給我連結。`;
+			}
+			form.addEventListener('input', build);
+			form.addEventListener('submit', (e) => e.preventDefault());
+			build();
+		</script>
+	</body>
+</html>
