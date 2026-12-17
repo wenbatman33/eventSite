@@ -13,7 +13,7 @@ description: 活動網頁專案的開工準備。使用者說「開工」「開�
 2. **確認連到公司的倉庫**：`git remote get-url origin` 要和 `guide/site.js` 的 `repo` 是同一個倉庫（結尾有沒有 `.git` 不用管）。不一樣就先停，請使用者找管理者。
 3. **拿最新版**：`git fetch origin`。有未推版的修改時，先問要不要推版，不要為了更新蓋掉他的東西。
    - 人在 `main`：`git pull --ff-only origin main`。
-   - 人在自己的分支：先看上次做的活動上線了沒。還沒就 `git merge origin/main`，繼續做；已經上線就切回 `main` 拿最新版。兩邊改到同一處時 `git merge --abort`，說明後讓使用者決定。
+   - 人在自己的分支：先看上次做的活動定稿了沒（併進 `main` 了沒）。還沒就 `git merge origin/main`，繼續做；已經定稿就切回 `main` 拿最新版。兩邊改到同一處時 `git merge --abort`，說明後讓使用者決定。
    - 用 `git branch -r --no-merged origin/main` 看誰正在做哪個活動，一起回報。
 4. **檢查工具**，只回報缺的：
    | 工具 | 檢查 | 缺了會怎樣 |
@@ -29,6 +29,8 @@ description: 活動網頁專案的開工準備。使用者說「開工」「開�
    - Windows 打 `python` 卻跳出 Microsoft Store，代表還沒安裝 Python：徵得同意後用 `winget install Python.Python.3.13` 安裝，裝完要重新打開 AI 才抓得到。
 
 第一次使用的人要安裝或登入時，一次只帶一步，等他說好了再講下一步。
+
+使用者要確認設計技能時，看 `.agents/skills/` 裡的六個資料夾（event-start、event-new、event-edit、event-style、event-check、event-publish）是否都有 `SKILL.md`，並確認現在打開的是專案根目錄；各用一句白話說明用途。技能跟著專案走，缺少時用「拿最新版」補回，不要從別處下載。
 
 ## 回報格式
 
