@@ -518,6 +518,13 @@
 			.q > b {
 				font-weight: 600;
 			}
+			.q summary {
+				font-weight: 600;
+				cursor: pointer;
+			}
+			.q[open] summary {
+				margin-bottom: 14px;
+			}
 			.chips {
 				display: flex;
 				flex-wrap: wrap;
@@ -555,7 +562,7 @@
 				outline: 3px solid var(--accent);
 				outline-offset: 2px;
 			}
-			/* 風格：直接用做過的活動圖當預覽 */
+			/* 做過的風格：直接用活動圖當預覽 */
 			.styles {
 				display: grid;
 				grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -851,15 +858,15 @@
 				},
 				make: {
 					name: '做新活動',
-					sub: 'AI 會做三種風格給你選',
+					sub: 'AI 想新風格，你來挑',
 					steps: [
 						{ t: '準備資料', d: '<ol><li>原本活動頁的截圖，電腦版和手機版</li><li>活動文字、獎金、日期</li></ol>', ok: '資料都在桌面。' },
 						{ t: '填活動內容', d: '<p>沒想好的先留空，AI 會再問你。</p>', ask: ['name', 'title', 'prize', 'cta', 'url'] },
 						{ t: '選玩法', ask: ['play', 'fun'] },
 						{ t: '選頁面內容', ask: ['blocks', 'states'] },
-						{ t: '選三種風格', d: '<p>圖是做過的活動，只參考感覺，不會照抄。</p>', ask: ['styles', 'mood', 'avoid'] },
-						{ t: '貼給 AI', d: '<p>按「複製」，貼給 AI，把截圖一起拖進去。</p><p>它會問你幾題。不會答，就說「你建議怎麼做？」</p>', out: 'new', ok: 'AI 說明三種風格各長什麼樣子。' },
-						{ t: '同意後開始畫圖', d: '<p>先看標題、獎金、日期對不對。要改就直接說，畫圖前改最快。</p><p>全部約 30 張，一張約 1 分鐘，電腦不要關。</p>', say: '內容和風格都可以，開始畫圖。', ok: 'AI 拿標題和主圖給你看。' },
+						{ t: '說你想要的感覺', d: '<p>AI 會照你說的，想 6 個沒做過的新風格給你挑。</p><p>看到喜歡的圖、電影、遊戲，先截圖，下一步一起貼給 AI。</p>', ask: ['feel', 'mood', 'avoid', 'refs'] },
+						{ t: '貼給 AI', d: '<p>按「複製」，貼給 AI，把截圖一起拖進去。</p><p>它會問你幾題。不會答，就說「你建議怎麼做？」</p>', out: 'new', ok: 'AI 列出 6 個新風格。' },
+						{ t: '挑 3 個，開始畫圖', d: '<p>都不喜歡，就說「再想 6 個」。也可以混搭，例如「第 1 個的顏色，配第 4 個的場景」。</p><p>標題、獎金、日期也要看對不對。全部約 30 張圖，一張約 1 分鐘，電腦不要關。</p>', say: '我選第＿個、第＿個、第＿個。內容沒問題，開始畫圖。', ok: 'AI 拿標題和主圖給你看。' },
 						{ t: '檢查錯字', d: '<p>把標題圖放大，一個字一個字看。</p>', say: '標題和主圖都沒問題，繼續做網頁。', ok: 'AI 給你三個連結。' },
 						{ t: '看三個版本', d: '<p>從頭滑到尾，按鈕都按按看。</p><p>要改，回選單選「修改」。可以了，選「給同事看」。</p>', ok: '三個版本都看過了。' },
 					],
@@ -980,6 +987,7 @@
 				kind: { title: '標題字', hero: '主視覺', bg: '背景', btns: '按鈕', plaque: '區塊標題牌', icons: '小圖示', footer: '頁尾裝飾' },
 			};
 			const MANY = {
+				feel: ['熱鬧喜慶', '尊貴精緻', '可愛療癒', '清爽明亮', '神祕奇幻', '熱血帥氣', '復古懷舊', '未來科技', '溫暖手作'],
 				blocks: ['參與流程', '獎勵表', '參加資格', '我的記錄', '倒數時間', '客服或下載', '活動條款'],
 				states: ['未登入', '可以參加', '今天已參加', '資格不符', '活動已結束'],
 				faults: ['有錯字', '像塑膠', '裝飾太亂', '看起來很假', '和其他圖不像同一套', '跟別的版本太像', '像真實商標'],
@@ -992,22 +1000,22 @@
 				紅包: '點一下就打開，有打開的動畫，再跳出得到的獎勵。',
 				賽事: '清楚列出對戰組合、時間和排行。隊伍用虛構名稱與圖案，不用真實隊徽。',
 			};
-			// 每種風格：名稱、參考活動的圖、顏色與材質、按鈕造型
+			// 做過的風格：預設要避開，點了才當參考。依序是名稱、活動的圖、顏色與材質
 			const STYLES = [
-				['喜慶紅金', 'lunar-new-year-playful/img/v1', '朱紅、鎏金、少量米白；漆器與雕金', '四角如意雲紋的鎏金匾額'],
-				['尊貴黑金', 'vip-specialist/img/v1', '墨黑、香檳金；拉絲金屬與裝飾藝術線條', '四角斜切的雙層金屬牌'],
-				['午夜藍鑽', 'vip-specialist/img/v2', '深藍、冰藍、銀；切面寶石與絲絨', '兩端收尖的切面寶石'],
-				['香檳玫瑰', 'vip-specialist/img/v3', '玫瑰金、粉米、白；緞面與細金線', '四角內凹的細邊標籤牌'],
-				['薄荷清新', 'vip-yeechat-invite/img/v3', '薄荷綠、藍綠、白，少量黃；明亮輕盈', '兩角圓、兩角尖的葉片'],
-				['陽光金橙', 'vip-yeechat-invite/img/v1', '橙、金黃、奶油白；亮面與金邊', '兩端有金幣釘的厚邊長牌'],
-				['冰雪銀藍', 'christmas-event/img/v2', '銀白、冰藍、深夜藍；霜面與冰晶', '有切面的六角冰塊'],
-				['糖果可愛', 'christmas-event/img/v3', '粉紅、薄荷綠、奶白；薑餅與糖霜', '一圈波浪糖霜的餅乾'],
-				['霓虹街機', 'event_sign_in/img/v3', '紫、桃紅、亮青、深底；霓虹燈管', '斜切、有燈管外框的機台牌'],
-				['晴空海島', 'event_sign_in/img/v2', '天藍、沙色、白、珊瑚橘；木頭與海水', '下緣像海浪的木牌'],
-				['桃花國風', 'lunar-new-year-playful/img/v2', '桃粉、嫩綠、米白；宣紙與花瓣', '雲朵波浪邊的花箋'],
-				['叢林寶藏', 'jilifreespin/img/v3', '深綠、古金、石灰；苔石與藤蔓', '邊緣有缺口的石板'],
-				['月夜青瓷', '2026Crab/img/v2', '青瓷綠、月白、深藍；釉面瓷器', '兩端捲成如意雲頭的瓷牌'],
-				['熔岩鍛鐵', 'divine_shields/img/v3', '黑鐵、橘紅、暗金；鍛打金屬與火光', '四角有鉚釘的鍛鐵板'],
+				['喜慶紅金', 'lunar-new-year-playful/img/v1', '朱紅、鎏金、少量米白；漆器與雕金'],
+				['尊貴黑金', 'vip-specialist/img/v1', '墨黑、香檳金；拉絲金屬與裝飾藝術線條'],
+				['午夜藍鑽', 'vip-specialist/img/v2', '深藍、冰藍、銀；切面寶石與絲絨'],
+				['香檳玫瑰', 'vip-specialist/img/v3', '玫瑰金、粉米、白；緞面與細金線'],
+				['薄荷清新', 'vip-yeechat-invite/img/v3', '薄荷綠、藍綠、白，少量黃；明亮輕盈'],
+				['陽光金橙', 'vip-yeechat-invite/img/v1', '橙、金黃、奶油白；亮面與金邊'],
+				['冰雪銀藍', 'christmas-event/img/v2', '銀白、冰藍、深夜藍；霜面與冰晶'],
+				['糖果可愛', 'christmas-event/img/v3', '粉紅、薄荷綠、奶白；薑餅與糖霜'],
+				['霓虹街機', 'event_sign_in/img/v3', '紫、桃紅、亮青、深底；霓虹燈管'],
+				['晴空海島', 'event_sign_in/img/v2', '天藍、沙色、白、珊瑚橘；木頭與海水'],
+				['桃花國風', 'lunar-new-year-playful/img/v2', '桃粉、嫩綠、米白；宣紙與花瓣'],
+				['叢林寶藏', 'jilifreespin/img/v3', '深綠、古金、石灰；苔石與藤蔓'],
+				['月夜青瓷', '2026Crab/img/v2', '青瓷綠、月白、深藍；釉面瓷器'],
+				['熔岩鍛鐵', 'divine_shields/img/v3', '黑鐵、橘紅、暗金；鍛打金屬與火光'],
 			];
 			// 去除 AI 感的共用段落，完整做法在 event-style 技能
 			const CLEAN = ['寫具體材質和物件，不要只寫「精美、高級」', '要像專業遊戲美術團隊手繪的宣傳圖：造型明確、邊緣俐落', '不要塑膠或蠟的表面、沒有意義的裝飾、扭曲融化的細節、過量光暈', '同一個版本的圖用同一套顏色、材質和光線，像同一個人畫的', '裝飾物每個都要不一樣，不要複製或左右鏡射', '牌子和按鈕中間留空，文字由網頁放上去', '生圖後逐張放大檢查，有錯字、怪東西就重做，不要將就'];
@@ -1023,8 +1031,9 @@
 				fun: { q: '想加什麼好玩的效果？', ph: '例：點月亮會掉下很多月餅' },
 				blocks: { q: '要有哪些區塊？（可以選很多個）' },
 				states: { q: '會遇到哪些情況？（可以選很多個）' },
-				styles: { q: '照順序點三種' },
-				mood: { q: '還有什麼想法？', ph: '例：要有月亮和兔子，年輕一點' },
+				feel: { q: '想要什麼感覺？（可以選很多個）' },
+				mood: { q: '畫面裡想看到什麼？', ph: '例：月亮、兔子、夜市，像繪本一樣' },
+				refs: { q: '想參考做過的風格？（可以不選）' },
 				avoid: { q: '不要出現什麼？', ph: '例：不要紅色、不要人物' },
 				spot: { q: '哪個活動、第幾個版本？', ph: '例：聖誕活動，版本 2' },
 				kind: { q: '哪一張圖？' },
@@ -1032,7 +1041,7 @@
 				wish: { q: '想要變成什麼樣子？', ph: '例：按鈕像一片冰塊，兩端有小雪花' },
 			};
 			// 答案存在使用者自己的瀏覽器，重新整理不會不見
-			const blank = () => ({ name: '', title: '', prize: '', cta: '', url: '', play: '說明型', fun: '', blocks: ['參與流程', '獎勵表', '活動條款'], states: ['未登入', '可以參加', '活動已結束'], styles: [], mood: '', avoid: '', spot: '', kind: 'title', faults: [], wish: '' });
+			const blank = () => ({ name: '', title: '', prize: '', cta: '', url: '', play: '說明型', fun: '', blocks: ['參與流程', '獎勵表', '活動條款'], states: ['未登入', '可以參加', '活動已結束'], feel: [], mood: '', refs: [], avoid: '', spot: '', kind: 'title', faults: [], wish: '' });
 			let brief = blank();
 			try {
 				Object.assign(brief, JSON.parse(localStorage.getItem('guide-brief') || '{}'));
@@ -1062,16 +1071,18 @@
 				t += `\n【頁面區塊】\n${list('blocks') || '由你建議'}。每個區塊用不同的版型，不要全部都是一樣的卡片。\n`;
 				t += `\n【要做出的情況】\n${list('states') || '由你建議'}。右下角放切換列，讓我看到每一種。\n`;
 				t += '\n【三個版本的風格】\n';
-				brief.styles.forEach((i, n) => (t += `版本 ${n + 1}「${STYLES[i][0]}」：${STYLES[i][2]}。按鈕做成${STYLES[i][3]}。\n`));
-				if (brief.styles.length < 3) t += `${brief.styles.length ? `其餘 ${3 - brief.styles.length} 個` : '三個'}版本請你提議，風格要差很多。\n`;
-				t += '三個版本的題材、明暗、材質、按鈕造型和排版都要不同，不能只換顏色。風格名稱只是方向，畫面要配合這次的活動，不要照抄做過的。\n';
-				if (brief.mood) t += `另外：${brief.mood}。\n`;
+				t += '請照 event-style 的「想出新風格」，為這個活動想 6 個全新的風格，讓我挑 3 個。\n';
+				if (brief.feel.length) t += `- 想要的感覺：${list('feel')}\n`;
+				if (brief.mood) t += `- 畫面裡想看到：${brief.mood}\n`;
+				t += '- 如果我有附參考圖：先說你看到哪些顏色、材質和氣氛，只取感覺，不要照抄\n';
+				if (brief.refs.length) t += `- 可以參考做過的：${brief.refs.map((i) => `「${STYLES[i][0]}」（${STYLES[i][2]}）`).join('、')}。只延續感覺，場景、物件、按鈕和排版都要換新\n`;
+				t += '- 先看過專案裡每個活動用過的風格，不要重複\n- 6 個的場景、明暗、材質、按鈕造型和排版都要不同，不能只換顏色\n';
 				t += `\n【不要出現】\n${brief.avoid ? `${brief.avoid}；` : ''}真實名人、隊徽、商標，也不要一直飄落的東西。\n`;
 				t += `\n【不要有 AI 做的感覺】\n${CLEAN.map((c) => `- ${c}`).join('\n')}\n`;
 				t += '\n【怎麼進行】\n';
 				const steps = [];
 				if (ask.length) steps.push(`我還沒提供：${ask.join('、')}。請先問我，一次問一題，並給我建議答案。`);
-				steps.push('先用簡單的話說明三個版本各長什麼樣子，我同意後再生圖。', '先給我看標題和主視覺，我確認後再排版。', '電腦版和手機版都從頭看到尾檢查過，再給我三個連結。', '頁面上的字用簡體中文，跟我說話用繁體中文。', '沒有我的同意不要上傳。');
+				steps.push('先用簡單的話說明 6 個風格各長什麼樣子、和做過的差在哪，我挑好 3 個再生圖。', '先給我看標題和主視覺，我確認後再排版。', '電腦版和手機版都從頭看到尾檢查過，再給我三個連結。', '頁面上的字用簡體中文，跟我說話用繁體中文。', '沒有我的同意不要上傳。');
 				return t + steps.map((s, i) => `${i + 1}. ${s}`).join('\n');
 			}
 			const KIND_RULE = {
@@ -1102,40 +1113,35 @@
 					return el('label', {}, q, i);
 				}
 				const one = Boolean(ONE[key]);
-				const list = key === 'styles' ? STYLES.map((s, i) => [i, s[0]]) : one ? Object.entries(ONE[key]) : MANY[key].map((t) => [t, t]);
-				const box = el('div', { className: key === 'styles' ? 'styles' : 'chips' });
+				const list = key === 'refs' ? STYLES.map((s, i) => [i, s[0]]) : one ? Object.entries(ONE[key]) : MANY[key].map((t) => [t, t]);
+				const box = el('div', { className: key === 'refs' ? 'styles' : 'chips' });
 				const tags = [];
-				const mark = () => tags.forEach(({ input, em }, i) => {
-					const n = brief.styles.indexOf(i);
-					input.checked = n >= 0;
-					em.hidden = n < 0;
-					em.textContent = `版本 ${n + 1}`;
-				});
+				const mark = () => tags.forEach((em, i) => (em.hidden = !brief.refs.includes(i)));
 				for (const [value, text] of list) {
 					const input = el('input', { type: one ? 'radio' : 'checkbox', name: key, checked: one ? brief[key] === value : brief[key].includes(value) });
 					const face = el('span', {}, text);
 					const label = el('label', {}, input, face);
-					if (key === 'styles') {
+					if (key === 'refs') {
 						const dir = `../${STYLES[value][1]}`;
 						const pic = el('i', {}, el('img', { src: `${dir}/title.png`, alt: '' }));
 						pic.style.backgroundImage = `url(${dir}/bg.jpg)`;
 						face.replaceChildren(pic, el('b', { textContent: text }));
-						const em = el('em');
+						const em = el('em', { textContent: '參考' });
 						label.append(em);
-						tags.push({ input, em });
+						tags.push(em);
 					}
 					input.addEventListener('change', () => {
 						if (one) brief[key] = value;
 						else if (brief[key].includes(value)) brief[key] = brief[key].filter((v) => v !== value);
-						// 風格最多三種，再點新的會換掉最後一種
-						else brief[key] = [...(key === 'styles' ? brief[key].slice(0, 2) : brief[key]), value];
+						else brief[key] = [...brief[key], value];
 						mark();
 						keep();
 					});
 					box.append(label);
 				}
 				mark();
-				const wrap = el('div', { className: 'q' }, el('b', { id: `q-${key}`, textContent: q }), box);
+				// 做過的風格先收起來，避免一進來就照著舊的選
+				const wrap = key === 'refs' ? el('details', { className: 'q', open: brief.refs.length > 0 }, el('summary', { id: `q-${key}`, textContent: q }), box) : el('div', { className: 'q' }, el('b', { id: `q-${key}`, textContent: q }), box);
 				box.setAttribute('role', one ? 'radiogroup' : 'group');
 				box.setAttribute('aria-labelledby', `q-${key}`);
 				return wrap;
