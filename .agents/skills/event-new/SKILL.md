@@ -32,7 +32,7 @@ description: 製作一個全新的活動頁設計稿（三個美術版本）。�
 
 0. 還在 `main` 就先開這個活動的分支（命名見 `AGENTS.md`）。已有同事在做同一個活動就先問。
 1. 從最接近的活動複製骨架：說明型活動用 `vip-yeechat-invite/`，有轉盤或主要道具的用 `event0061/`。只複製 `scripts/` 的腳本、範本與清單，以及 `page.css`、`assets/`；不要複製 `img/`、`metrics.json`、`*.out`。
-2. 改寫 `scripts/theme_manifest.json`。清掉前一個活動的文字與主題，每個主題都要有自己的 `btn_shape`。
+2. 改寫 `scripts/theme_manifest.json`。清掉前一個活動的文字與主題，每個主題都要有自己的 `btn_shape`，欄位照 `event-style` 的完整範例填滿。有轉盤、紅包、簽到這類玩法時，道具從同一份的「特殊道具」挑。
 3. 先只生一個版本的標題字與主視覺，看過沒問題再生其他的。
 4. 全部生完後逐張放大看，照 `event-style`「看圖時」的表檢查。有問題就把舊圖改名保留、調整提示詞後重生。
 

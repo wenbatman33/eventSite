@@ -5,7 +5,7 @@ description: 活動頁的美術風格與去除 AI 感的做法。產生或重做
 
 # 活動頁風格
 
-這份技能讓不同人、不同 AI 做出來的活動頁維持同樣水準。`AGENTS.md` 的設計規則優先；各類圖片實際用過的提示詞在 [references/prompts.md](references/prompts.md)，生圖前先讀。
+這份技能讓不同人、不同 AI 做出來的活動頁維持同樣水準。`AGENTS.md` 的設計規則優先；各類圖片實際用過的提示詞在 [references/prompts.md](references/prompts.md)，生圖前先讀。轉盤、紅包、簽到、砸蛋這類道具也在裡面，有範本就從範本改，不要重新寫。
 
 ## 先定風格，再生圖
 
